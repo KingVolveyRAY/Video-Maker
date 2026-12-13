@@ -1,0 +1,15 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+**/out/
+.remotion/
+
+# OS & environment files
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+
+# Avoid duplicating the full 6MB audio copy already kept in die-for-you-typography/
+die-for-you-typography/public/die-for-you.mp3
