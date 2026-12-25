@@ -1,26 +1,73 @@
-# Video Maker — IG Story & Reels Motion Typography
+# Video Maker — IG Story & Reels Creative Studio
 
-Koleksi project motion video Remotion dan hasil render siap upload untuk Instagram Story / Reels.
+Koleksi project produksi video vertikal **1080×1920** berbasis **Remotion**, **Three.js (`@remotion/three`)**, dan **FFmpeg** beserta hasil render final siap upload untuk **Instagram Story & Reels** — mencakup animasi 3D *cel-shaded*, animasi cerita karakter 2D (*Lagu Jadi Cerita*), montage sinematik 60 FPS, hingga *Music UI & Kinetic Typography*.
 
-## Hasil Video Siap Download
+## Katalog Video Siap Download
 
-1. **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** — *Keraton Langit Nusantara 2099: Sinyal dari Selatan* (2 menit / 120 detik, 1080×1920, **30 FPS**, 40.7 MB, animasi 3D *cel-shaded* remaster pesawat tempur Garuda-X bermata kanopi & 5 mecha Nusantara di Three.js + Remotion berlatar Indonesia futuristik: Gerbang Candi Bentar langit, Geladak Batik, dan Pendopo Agung Langit lengkap dengan *voice acting* multi-karakter Bahasa Indonesia via Gemini 3.8 Flash TTS, radio ATC, skor orkestra, dan subtitle sinematik)
-2. **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** — *Bleachers – Merry Christmas, Please Don't Call (Lagu Jadi Cerita)* (59.5 detik, 1080×1920, **30 FPS**, 21.4 MB, animasi cerita 2D karakter bertema winter-noir bergaya `@lagujadicerita1`: Golden Ticket & heavy gaze, Christmas Carousel, frosted hourglass, lorong haunted home, Golden Boy sendirian di bawah lampu jalan, decline panggilan telepon Natal, hingga penutup Aurora & Snow-Globe dentingan piano Natal + lirik karaoke Inggris & terjemahan Indonesia)
-3. **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** — *For Revenge – Serana (Lagu Jadi Cerita)* (60 detik, 1080×1920, **30 FPS**, 22.1 MB, animasi cerita 2D karakter bergaya `@lagujadicerita1` dengan 8 adegan alur cerita lengkap dari hujan senja, kafe, sang pengganti & hati retak, cermin dewasa, lentera langit perahu kertas, hingga fajar sembuh + lirik karaoke per kata & terjemahan, IG Story safe zone)
-4. **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** — *Please Welcome — Arak-Arakan Wisudawan* (32.5 detik, 1080×1920, **60 FPS**, konsep 35mm Anamorphic Phonk Cinema Montage, lagu *Heavenly Jumpstyle* tanpa teks lirik, dynamic letterbox, beat-locked velocity cuts, anamorphic 2/3-panel triptychs, & golden-smoke finale)
-5. **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** — *Merry Christmas, Please Don't Call — Bleachers* (28 detik, 1080×1920, **60 FPS**, Multi-UI ala AE dengan transisi Dark ↔ Light, IG Story safe zone, full audio + real-time 60fps FFT equalizer)
-6. **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** — *Die For You — The Weeknd* (30 detik, 1080×1920, 30 fps, tema `starboy-crimson`, IG Story safe zone, full audio + real-time FFT equalizer)
+| # | Judul & Link Download | Kategori / Gaya | Durasi | FPS | Ukuran |
+| :-: | :--- | :--- | :-: | :-: | :-: |
+| 1 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
+| 2 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
+| 3 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
+| 4 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
+| 5 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
+| 6 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
 
 > **Tip download di HP:** Buka file `.mp4` di aplikasi GitHub Mobile atau browser HP, lalu tap tombol **Download** / **View raw**.
 
-## Struktur Project
+## Highlight Konten
 
-- `pesawat-futuristic-indonesia/` — Project Remotion + Three.js (`@remotion/three`) animasi 3D *cel-shaded* *Keraton Langit Nusantara 2099* + hasil render (`Keraton-Langit-Nusantara-2099-IG.mp4`) + latar Indonesia futuristik & audio master + folder `referensi/` (`konten pesawat.mp4`)
-- `merry-christmas-lagu-jadi-cerita/` — Project Remotion animasi cerita karakter 2D winter-noir *Bleachers – Merry Christmas, Please Don't Call* + hasil render (`Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4`) + lagu asli Bleachers
-- `serana-lagu-jadi-cerita/` — Project Remotion animasi cerita karakter 2D *For Revenge – Serana* + hasil render (`Serana-Lagu-Jadi-Cerita-IG.mp4`) + lagu asli *Serana* + folder `referensi/` (`lagu jadi cerita.mp4`)
-- `arak-arakan-wisudawan-cinematic/` — Project Remotion 35mm Anamorphic Phonk Cinema + hasil render (`Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4`) + lagu asli *Heavenly Jumpstyle* + folder `referensi/` (4 klip WhatsApp asli)
-- `Merry-Christmas-Music-UI-IG-60fps.mp4` — Video final *Merry Christmas, Please Don't Call* (60 FPS)
-- `merry-christmas-music-ui/` — Project Remotion Multi-UI 60 FPS + lagu asli Bleachers
-- `Die-For-You-Typography-IG.mp4` — Video final *Die For You* (30 fps)
-- `die-for-you-typography/` — Project Remotion 3D Code-Editor + lagu asli The Weeknd
-- `Typography Konten/`, `Kinetic Typography/`, `Music UI Ala AE/`, `PMV Birthday/` — Folder referensi gaya motion
+### 1. Animasi 3D Cel-Shaded Sci-Fi
+- **Keraton Langit Nusantara 2099: Sinyal dari Selatan** (`pesawat-futuristic-indonesia/`)  
+  Film pendek 2 menit dengan 3D *cel-shaded* pesawat tempur **Garuda-X** bermata kanopi & 5 mecha Nusantara (**Prabu Garuda, Komandan Elang-1, Jenderal Rajawali, Laksamana Srikandi, Bayangan Bima**) di Three.js + Remotion. Berlatar Indonesia futuristik (Gerbang Candi Bentar langit, Geladak Batik, dan Pendopo Agung Langit), lengkap dengan *voice acting* multi-karakter Bahasa Indonesia via Gemini 3.8 Flash TTS, radio ATC, skor orkestra, dan subtitle sinematik.
+
+### 2. Animasi Cerita Karakter 2D (*Lagu Jadi Cerita*)
+- **Bleachers – Merry Christmas, Please Don't Call** (`merry-christmas-lagu-jadi-cerita/`)  
+  Animasi cerita 2D bertema *winter-noir*: *Golden Ticket*, *Christmas Carousel*, *frosted hourglass*, lorong *haunted home*, *Golden Boy* di bawah lampu jalan, panggilan Natal yang ditolak, hingga penutup *Aurora & Snow-Globe* dengan lirik karaoke Inggris & terjemahan Indonesia.
+- **For Revenge – Serana** (`serana-lagu-jadi-cerita/`)  
+  Animasi cerita 2D berdurasi 1 menit dalam 8 adegan berkesinambungan dari hujan senja, kafe, sang pengganti & hati retak, cermin dewasa, lentera langit perahu kertas, hingga fajar sembuh lengkap dengan lirik karaoke per kata & terjemahan.
+
+### 3. Montage Sinematik 60 FPS
+- **Please Welcome — Arak-Arakan Wisudawan** (`arak-arakan-wisudawan-cinematic/`)  
+  Konsep *35mm Anamorphic Phonk Cinema Montage* 60 FPS dengan audio *Heavenly Jumpstyle*, *dynamic letterbox*, *beat-locked velocity cuts*, triptych 2/3 panel anamorphic, dan penutup *golden-smoke*.
+
+### 4. Music UI & Kinetic Typography
+- **Merry Christmas, Please Don't Call — Bleachers** (`merry-christmas-music-ui/`)  
+  Multi-UI bergaya After Effects 60 FPS dengan transisi *Dark ↔ Light*, real-time FFT equalizer, dan framing IG Story safe zone.
+- **Die For You — The Weeknd** (`die-for-you-typography/`)  
+  Visualisasi *3D Code-Editor* bertema `starboy-crimson` dengan kinetic typography sinkron lirik dan real-time FFT equalizer.
+
+## Standar Produksi & Encoding
+
+Seluruh video final diproduksi mengikuti standar yang sama agar siap langsung diunggah ke Instagram tanpa pecah atau terpotong UI:
+- **Kanvas & Safe Zone:** Vertikal `1080×1920` dengan elemen utama dan subtitle berada aman di dalam IG Story safe zone (`y = 250px` s.d. `y = 1660px`).
+- **Encoding Mobile & GitHub Ready:** `H.264 High Profile`, `yuv420p`, `+faststart`, audio stereo `AAC`, dan ukuran file `< 45 MB`.
+- **QA Pra-Render:** Inspeksi media dengan `ffprobe` serta pengecekan visual frame kunci sebelum render penuh.
+
+## Struktur Repository
+
+```text
+Video-Maker/
+├── pesawat-futuristic-indonesia/       # 3D Cel-Shaded Keraton Langit Nusantara 2099 (Remotion + Three.js)
+├── merry-christmas-lagu-jadi-cerita/   # 2D Character Storytelling — Bleachers
+├── serana-lagu-jadi-cerita/            # 2D Character Storytelling — For Revenge
+├── arak-arakan-wisudawan-cinematic/    # 35mm Anamorphic Phonk Cinema Montage 60 FPS
+├── merry-christmas-music-ui/           # Multi-UI Music Visualizer 60 FPS
+├── die-for-you-typography/             # 3D Code-Editor Kinetic Typography
+├── Typography Konten/                  # Referensi gaya kinetic typography
+├── Kinetic Typography/                 # Referensi gaya kinetic typography
+├── Music UI Ala AE/                    # Referensi gaya Music UI
+├── PMV Birthday/                       # Referensi gaya PMV montage
+├── AGENTS.md                           # Panduan produksi & standar render workspace
+└── README.md                           # Katalog video & dokumentasi repository
+```
+
+## Menjalankan Preview & Render Ulang
+
+Masuk ke salah satu folder project (contoh `pesawat-futuristic-indonesia`), lalu jalankan:
+
+```bash
+npm install
+npm run dev          # Preview interaktif di Remotion Studio
+npx remotion render  # Render ulang video ke MP4
+```
