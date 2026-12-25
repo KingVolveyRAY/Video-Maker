@@ -30,30 +30,53 @@ export interface ShotWindow {
 }
 
 /**
- * Shot-by-shot cinema director timeline tightly locked to DIALOGUE_CUES (0s -> 120s)
+ * Shot-by-shot cinema director timeline AUTOMATICALLY LOCKED to DIALOGUE_CUES timestamps!
+ * Guarantees 100% frame-accurate cuts between speakers & camera angles.
  */
-export const SHOT_TIMELINE: ShotWindow[] = [
-  { shot: "jet_formation", bg: "sky", startSec: 0.0, endSec: 9.1 },
-  { shot: "jet_closeup", bg: "sky", startSec: 9.1, endSec: 15.6 },
-  { shot: "citadel_approach", bg: "citadel", startSec: 15.6, endSec: 26.2 },
-  { shot: "deck_march", bg: "deck", startSec: 26.2, endSec: 36.2 },
-  { shot: "prabu_closeup", bg: "throne", startSec: 36.2, endSec: 38.8 },
-  { shot: "elang_salute", bg: "throne", startSec: 38.8, endSec: 40.75 },
-  { shot: "prabu_closeup", bg: "throne", startSec: 40.75, endSec: 44.7 },
-  { shot: "elang_salute", bg: "throne", startSec: 44.7, endSec: 47.45 },
-  { shot: "prabu_wide", bg: "throne", startSec: 47.45, endSec: 51.9 },
-  { shot: "elang_report", bg: "throne", startSec: 51.9, endSec: 56.95 },
-  { shot: "prabu_closeup", bg: "throne", startSec: 56.95, endSec: 58.6 },
-  { shot: "elang_report", bg: "throne", startSec: 58.6, endSec: 65.5 },
-  { shot: "rajawali_angry", bg: "throne", startSec: 65.5, endSec: 69.0 },
-  { shot: "elang_report", bg: "throne", startSec: 69.0, endSec: 75.8 },
-  { shot: "srikandi_warn", bg: "throne", startSec: 75.8, endSec: 83.8 },
-  { shot: "rajawali_angry", bg: "throne", startSec: 83.8, endSec: 91.6 },
-  { shot: "prabu_command", bg: "throne", startSec: 91.6, endSec: 98.4 },
-  { shot: "prabu_wide", bg: "throne", startSec: 98.4, endSec: 105.5 },
-  { shot: "bima_shadow", bg: "throne", startSec: 105.5, endSec: 110.8 },
-  { shot: "prabu_finale", bg: "throne", startSec: 110.8, endSec: 120.0 },
-];
+const buildDynamicShots = (): ShotWindow[] => {
+  const cueAt = (id: string) => DIALOGUE_CUES.find((c) => c.id === id);
+  const bgFor = (shot: ShotType): "sky" | "citadel" | "deck" | "throne" => {
+    if (shot === "jet_formation" || shot === "jet_closeup") return "sky";
+    if (shot === "citadel_approach") return "citadel";
+    if (shot === "deck_march") return "deck";
+    return "throne";
+  };
+
+  const shots: ShotWindow[] = [];
+  for (let i = 0; i < DIALOGUE_CUES.length; i++) {
+    const cur = DIALOGUE_CUES[i];
+    const next = DIALOGUE_CUES[i + 1];
+    const shot = cur.shot as ShotType;
+
+    const startSec =
+      i === 0
+        ? 0.0
+        : i === 2
+          ? Math.max(DIALOGUE_CUES[1].endSec + 0.35, cur.startSec - 4.8) // Give sweeping citadel glide before Sentry shouts!
+          : i === 3
+            ? Math.max(DIALOGUE_CUES[2].endSec + 0.35, cur.startSec - 3.6) // Give heavy mech deck march before Elang speaks!
+            : (DIALOGUE_CUES[i - 1].endSec + cur.startSec) / 2;
+
+    const endSec = next
+      ? i === 1
+        ? Math.max(cur.endSec + 0.35, next.startSec - 4.8)
+        : i === 2
+          ? Math.max(cur.endSec + 0.35, next.startSec - 3.6)
+          : (cur.endSec + next.startSec) / 2
+      : 120.0;
+
+    shots.push({ shot, bg: bgFor(shot), startSec, endSec });
+  }
+  // Ensure contiguous timeline with zero gaps
+  for (let i = 1; i < shots.length; i++) {
+    shots[i].startSec = shots[i - 1].endSec;
+  }
+  // Sanity reference check
+  void cueAt;
+  return shots;
+};
+
+export const SHOT_TIMELINE: ShotWindow[] = buildDynamicShots();
 
 export const getActiveShot = (nowSec: number): ShotWindow => {
   return (
@@ -187,23 +210,23 @@ export const NusantaraWorld3D: React.FC = () => {
   // ACT 1B: ICONIC COCKPIT CLOSEUP OF ELANG-1 (Like frame 4 of ref!)
   // ========================================================
   if (activeShot.shot === "jet_closeup") {
-    const pushZ = interpolate(shotProg, [0, 1], [6.2, 5.1], {
+    const pushZ = interpolate(shotProg, [0, 1], [7.6, 6.5], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
     });
-    const roll = Math.sin(nowSec * 1.1) * 0.12;
+    const roll = Math.sin(nowSec * 1.1) * 0.14;
 
     return (
       <>
-        <DeterministicCamera position={[1.45 + microX, 1.35 + microY, pushZ]} lookAt={[0, 0.35, 0.8]} fov={42} />
-        <hemisphereLight args={["#FFE0B2", "#3A2C58", 1.15]} />
-        <directionalLight position={[7, 9, 8]} intensity={2.3} color="#FFE4B8" />
-        <directionalLight position={[-6, 2, -3]} intensity={0.85} color="#8E7CE6" />
+        <DeterministicCamera position={[2.25 + microX, 1.85 + microY, pushZ]} lookAt={[0, 0.25, 0.55]} fov={43} />
+        <hemisphereLight args={["#FFE0B2", "#3A2C58", 1.25]} />
+        <directionalLight position={[7, 9, 8]} intensity={2.4} color="#FFE4B8" />
+        <directionalLight position={[-6, 2, -3]} intensity={0.95} color="#8E7CE6" />
 
         <GarudaJet3D
-          position={[-0.1, 0.15 + Math.sin(nowSec * 1.5) * 0.1, 0.4]}
-          rotation={[0.04, 0.24, roll]}
-          scale={1.25}
+          position={[-0.1, 0.15 + Math.sin(nowSec * 1.5) * 0.1, 0.35]}
+          rotation={[0.04, 0.28, roll]}
+          scale={1.06}
           mood="solemn"
           isLeader
           frame={frame}

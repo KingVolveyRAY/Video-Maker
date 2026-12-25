@@ -2,19 +2,18 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 
 /**
- * Shared 3-band crisp cel-shading gradient map (NearestFilter, no mipmaps)
- * Produces the iconic stylized Borderlands / Sky Kingdom stepped toon look!
+ * Shared 4-band crisp cel-shading gradient map (NearestFilter, no mipmaps)
+ * Delivers rich Borderlands / Sky Kingdom stepped anime lighting with crisp shadow cutoffs!
  */
 let cachedGradient: THREE.DataTexture | null = null;
 
 export const getCelGradientMap = (): THREE.DataTexture => {
   if (cachedGradient) return cachedGradient;
-  // 4-step warm toon ramp: deep shadow -> mid shadow -> lit -> bright rim
   const data = new Uint8Array([
-    85, 85, 98, 255,
-    158, 158, 170, 255,
-    226, 224, 230, 255,
-    255, 252, 246, 255,
+    82, 82, 98, 255,
+    154, 156, 172, 255,
+    224, 224, 232, 255,
+    255, 253, 248, 255,
   ]);
   const tex = new THREE.DataTexture(data, 4, 1, THREE.RGBAFormat);
   tex.minFilter = THREE.NearestFilter;
@@ -25,27 +24,29 @@ export const getCelGradientMap = (): THREE.DataTexture => {
   return tex;
 };
 
-export const INK_COLOR = "#161124";
+export const INK_COLOR = "#141022";
 
 export const NUSANTARA_COLORS = {
-  obsidian: "#2A2C40",
-  obsidianLight: "#3F435E",
-  gunmetal: "#4A5268",
-  gold: "#E6A93C",
-  goldBright: "#FFD76E",
-  emerald: "#1F8A70",
-  emeraldGlow: "#46F0C8",
-  crimson: "#C73A50",
-  silver: "#C8CDD9",
-  silverDark: "#878EA3",
-  bronze: "#8A6B4A",
-  bronzeLight: "#B58D60",
-  hoodViolet: "#362C47",
-  visorDark: "#141926",
+  obsidian: "#333852",
+  obsidianLight: "#4B5275",
+  gunmetal: "#566280",
+  gunmetalLight: "#7280A3",
+  gold: "#E8AA3B",
+  goldBright: "#FFDA73",
+  emerald: "#1B8F74",
+  emeraldGlow: "#48F5CE",
+  crimson: "#D13B55",
+  silver: "#D4DAE6",
+  silverDark: "#8992AA",
+  bronze: "#8E6B47",
+  bronzeLight: "#BE9362",
+  hoodViolet: "#342947",
+  visorDark: "#121724",
+  glassTint: "#1C2942",
 };
 
 /**
- * Cel-shaded Box with crisp dark ink panel-line outlines
+ * Cel-shaded Box with crisp dark ink panel-line edges
  */
 export const CelBox: React.FC<{
   args: [number, number, number];
@@ -67,7 +68,7 @@ export const CelBox: React.FC<{
   const grad = useMemo(() => getCelGradientMap(), []);
   const edgesGeom = useMemo(() => {
     const b = new THREE.BoxGeometry(args[0], args[1], args[2]);
-    const e = new THREE.EdgesGeometry(b, 20);
+    const e = new THREE.EdgesGeometry(b, 22);
     b.dispose();
     return e;
   }, [args[0], args[1], args[2]]);
@@ -93,7 +94,216 @@ export const CelBox: React.FC<{
 };
 
 /**
- * Cel-shaded Cylinder / Prism with crisp ink outlines
+ * Smooth Curved Cel-Shaded Sphere / Ellipsoid with inverted-hull comic ink outline!
+ * Ideal for teardrop glass canopies, sculpted domed helmets, shoulder/knee joints, and curved intakes.
+ */
+export const CelSphere: React.FC<{
+  radius?: number;
+  scale?: [number, number, number];
+  color: string;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  emissive?: string;
+  emissiveIntensity?: number;
+  hullScale?: number;
+  outline?: boolean;
+  segments?: number;
+}> = ({
+  radius = 0.5,
+  scale = [1, 1, 1],
+  color,
+  position = [0, 0, 0],
+  rotation = [0, 0, 0],
+  emissive = "#000000",
+  emissiveIntensity = 0,
+  hullScale = 1.055,
+  outline = true,
+  segments = 24,
+}) => {
+  const grad = useMemo(() => getCelGradientMap(), []);
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      {outline && (
+        <mesh scale={[hullScale, hullScale, hullScale]}>
+          <sphereGeometry args={[radius, segments, 18]} />
+          <meshBasicMaterial color={INK_COLOR} side={THREE.BackSide} />
+        </mesh>
+      )}
+      <mesh>
+        <sphereGeometry args={[radius, segments, 18]} />
+        <meshToonMaterial
+          color={color}
+          gradientMap={grad}
+          emissive={emissive}
+          emissiveIntensity={emissiveIntensity}
+        />
+      </mesh>
+    </group>
+  );
+};
+
+/**
+ * Smooth Rounded Aerospace Capsule Limb with inverted-hull comic ink outline!
+ */
+export const CelCapsule: React.FC<{
+  radius: number;
+  length: number;
+  color: string;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: [number, number, number];
+  hullPad?: number;
+}> = ({
+  radius,
+  length,
+  color,
+  position = [0, 0, 0],
+  rotation = [0, 0, 0],
+  scale = [1, 1, 1],
+  hullPad = 0.036,
+}) => {
+  const grad = useMemo(() => getCelGradientMap(), []);
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      <mesh>
+        <capsuleGeometry args={[radius + hullPad, length, 8, 18]} />
+        <meshBasicMaterial color={INK_COLOR} side={THREE.BackSide} />
+      </mesh>
+      <mesh>
+        <capsuleGeometry args={[radius, length, 8, 18]} />
+        <meshToonMaterial color={color} gradientMap={grad} />
+      </mesh>
+    </group>
+  );
+};
+
+/**
+ * Smooth Sculpted Lathe Profile (Aerodynamic Nose Cones, Curved Jet Fuselages, Jet Engine Nacelles!)
+ */
+export const CelLathe: React.FC<{
+  profile: [number, number][]; // [radius, y] pairs
+  color: string;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: [number, number, number];
+  segments?: number;
+  hullScale?: number;
+  outline?: boolean;
+}> = ({
+  profile,
+  color,
+  position = [0, 0, 0],
+  rotation = [0, 0, 0],
+  scale = [1, 1, 1],
+  segments = 24,
+  hullScale = 1.045,
+  outline = true,
+}) => {
+  const grad = useMemo(() => getCelGradientMap(), []);
+  const geom = useMemo(() => {
+    const pts = profile.map(([r, y]) => new THREE.Vector2(r, y));
+    return new THREE.LatheGeometry(pts, segments);
+  }, [profile, segments]);
+
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      {outline && (
+        <mesh geometry={geom} scale={[hullScale, 1.015, hullScale]}>
+          <meshBasicMaterial color={INK_COLOR} side={THREE.BackSide} />
+        </mesh>
+      )}
+      <mesh geometry={geom}>
+        <meshToonMaterial color={color} gradientMap={grad} />
+      </mesh>
+    </group>
+  );
+};
+
+/**
+ * Smoothly Beveled Extruded Armor / Stealth Wing Plate with crisp dark outline!
+ */
+export const CelBevelPlate: React.FC<{
+  points: [number, number][];
+  depth: number;
+  color: string;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  scale?: [number, number, number];
+  bevelSize?: number;
+  bevelThickness?: number;
+  emissive?: string;
+  emissiveIntensity?: number;
+  outline?: boolean;
+}> = ({
+  points,
+  depth,
+  color,
+  position = [0, 0, 0],
+  rotation = [0, 0, 0],
+  scale = [1, 1, 1],
+  bevelSize = 0.04,
+  bevelThickness = 0.04,
+  emissive = "#000000",
+  emissiveIntensity = 0,
+  outline = true,
+}) => {
+  const grad = useMemo(() => getCelGradientMap(), []);
+  const { geom, hullGeom, edges } = useMemo(() => {
+    const shape = new THREE.Shape();
+    points.forEach(([x, y], idx) => {
+      if (idx === 0) shape.moveTo(x, y);
+      else shape.lineTo(x, y);
+    });
+    shape.closePath();
+
+    const g = new THREE.ExtrudeGeometry(shape, {
+      depth,
+      bevelEnabled: true,
+      bevelThickness,
+      bevelSize,
+      bevelSegments: 3,
+    });
+    g.translate(0, 0, -depth / 2);
+
+    const h = new THREE.ExtrudeGeometry(shape, {
+      depth: depth + 0.05,
+      bevelEnabled: true,
+      bevelThickness: bevelThickness + 0.032,
+      bevelSize: bevelSize + 0.032,
+      bevelSegments: 2,
+    });
+    h.translate(0, 0, -(depth + 0.05) / 2);
+
+    const e = new THREE.EdgesGeometry(g, 28);
+    return { geom: g, hullGeom: h, edges: e };
+  }, [points, depth, bevelSize, bevelThickness]);
+
+  return (
+    <group position={position} rotation={rotation} scale={scale}>
+      {outline && (
+        <mesh geometry={hullGeom}>
+          <meshBasicMaterial color={INK_COLOR} side={THREE.BackSide} />
+        </mesh>
+      )}
+      <mesh geometry={geom}>
+        <meshToonMaterial
+          color={color}
+          gradientMap={grad}
+          emissive={emissive}
+          emissiveIntensity={emissiveIntensity}
+        />
+      </mesh>
+      {outline && (
+        <lineSegments geometry={edges}>
+          <lineBasicMaterial color={INK_COLOR} transparent opacity={0.65} />
+        </lineSegments>
+      )}
+    </group>
+  );
+};
+
+/**
+ * Cel-shaded Cylinder with crisp ink outlines
  */
 export const CelCylinder: React.FC<{
   args: [number, number, number, number?];
@@ -113,16 +323,15 @@ export const CelCylinder: React.FC<{
   outline = true,
 }) => {
   const grad = useMemo(() => getCelGradientMap(), []);
-  const segs = args[3] ?? 12;
-  const edgesGeom = useMemo(() => {
-    const g = new THREE.CylinderGeometry(args[0], args[1], args[2], segs);
-    const e = new THREE.EdgesGeometry(g, 24);
-    g.dispose();
-    return e;
-  }, [args[0], args[1], args[2], segs]);
-
+  const segs = args[3] ?? 18;
   return (
     <group position={position} rotation={rotation}>
+      {outline && (
+        <mesh scale={[1.055, 1.02, 1.055]}>
+          <cylinderGeometry args={[args[0], args[1], args[2], segs]} />
+          <meshBasicMaterial color={INK_COLOR} side={THREE.BackSide} />
+        </mesh>
+      )}
       <mesh>
         <cylinderGeometry args={[args[0], args[1], args[2], segs]} />
         <meshToonMaterial
@@ -132,65 +341,6 @@ export const CelCylinder: React.FC<{
           emissiveIntensity={emissiveIntensity}
         />
       </mesh>
-      {outline && (
-        <lineSegments geometry={edgesGeom}>
-          <lineBasicMaterial color={INK_COLOR} />
-        </lineSegments>
-      )}
-    </group>
-  );
-};
-
-/**
- * Cel-shaded Extruded Wing / Armor Fin Plate with crisp dark outlines
- */
-export const CelExtrude: React.FC<{
-  points: [number, number][];
-  depth: number;
-  color: string;
-  position?: [number, number, number];
-  rotation?: [number, number, number];
-  emissive?: string;
-  emissiveIntensity?: number;
-}> = ({
-  points,
-  depth,
-  color,
-  position = [0, 0, 0],
-  rotation = [0, 0, 0],
-  emissive = "#000000",
-  emissiveIntensity = 0,
-}) => {
-  const grad = useMemo(() => getCelGradientMap(), []);
-  const { geom, edges } = useMemo(() => {
-    const shape = new THREE.Shape();
-    points.forEach(([x, y], idx) => {
-      if (idx === 0) shape.moveTo(x, y);
-      else shape.lineTo(x, y);
-    });
-    shape.closePath();
-    const g = new THREE.ExtrudeGeometry(shape, {
-      depth,
-      bevelEnabled: false,
-    });
-    g.translate(0, 0, -depth / 2);
-    const e = new THREE.EdgesGeometry(g, 20);
-    return { geom: g, edges: e };
-  }, [points, depth]);
-
-  return (
-    <group position={position} rotation={rotation}>
-      <mesh geometry={geom}>
-        <meshToonMaterial
-          color={color}
-          gradientMap={grad}
-          emissive={emissive}
-          emissiveIntensity={emissiveIntensity}
-        />
-      </mesh>
-      <lineSegments geometry={edges}>
-        <lineBasicMaterial color={INK_COLOR} />
-      </lineSegments>
     </group>
   );
 };
@@ -198,8 +348,7 @@ export const CelExtrude: React.FC<{
 export type EyeMood = "calm" | "serious" | "angry" | "solemn" | "alert" | "commanding";
 
 /**
- * SIGNATURE EXPRESSIVE 3D CARTOON EYES ON COCKPIT CANOPY / MECH VISOR!
- * Matches the exact iconic style of konten pesawat.mp4 (rounded expressive eyes + tilted brow eyelids + periodic blink!)
+ * SIGNATURE EXPRESSIVE 3D CARTOON EYES ON CURVED COCKPIT CANOPY & MECH VISORS!
  */
 export const ExpressiveVisorEyes3D: React.FC<{
   position?: [number, number, number];
@@ -234,7 +383,6 @@ export const ExpressiveVisorEyes3D: React.FC<{
     blinkOpen = 1 - (u < 0.5 ? u * 2 : (1 - u) * 2) * 0.92;
   }
 
-  // Eyelid tilt angle based on character emotion
   const browAngle =
     mood === "angry"
       ? 0.34
@@ -263,51 +411,45 @@ export const ExpressiveVisorEyes3D: React.FC<{
 
   const irisGlow =
     eyeColor === "#FFD659" || eyeColor === "#4AF2D0" || eyeColor === "#FF8A3D"
-      ? 0.75
-      : 0.25;
+      ? 0.78
+      : 0.3;
 
   return (
     <group position={position} rotation={rotation} scale={scale}>
-      {/* Left & Right Eye sockets */}
       {[-0.24, 0.24].map((ex, idx) => {
         const isLeft = idx === 0;
         const tilt = isLeft ? -browAngle : browAngle;
         return (
           <group key={idx} position={[ex, 0, 0]}>
-            {/* Eye sclera white/glowing oval */}
-            <mesh scale={[1, Math.max(0.08, blinkOpen), 0.35]}>
-              <sphereGeometry args={[0.17, 16, 12]} />
+            <mesh scale={[1.04, Math.max(0.08, blinkOpen), 0.38]}>
+              <sphereGeometry args={[0.175, 18, 14]} />
               <meshStandardMaterial
                 color={eyeColor}
                 emissive={eyeColor}
                 emissiveIntensity={irisGlow}
-                roughness={0.2}
+                roughness={0.18}
               />
             </mesh>
-            {/* Dark iris + pupil */}
             {blinkOpen > 0.25 && (
-              <group position={[gazeX * 0.055, gazeY * 0.04, 0.052]}>
-                <mesh scale={[1, 1, 0.4]}>
-                  <sphereGeometry args={[0.075, 14, 12]} />
+              <group position={[gazeX * 0.055, gazeY * 0.04, 0.058]}>
+                <mesh scale={[1, 1, 0.42]}>
+                  <sphereGeometry args={[0.078, 14, 12]} />
                   <meshBasicMaterial color={pupilColor} />
                 </mesh>
-                {/* Specular catchlight */}
-                <mesh position={[-0.025, 0.03, 0.025]}>
-                  <sphereGeometry args={[0.024, 8, 8]} />
+                <mesh position={[-0.025, 0.032, 0.028]}>
+                  <sphereGeometry args={[0.026, 8, 8]} />
                   <meshBasicMaterial color="#FFFFFF" />
                 </mesh>
               </group>
             )}
-            {/* Articulated dark armored upper eyelid / eyebrow bar */}
             <mesh
-              position={[0, 0.145 - lidDrop * 0.55 - (1 - blinkOpen) * 0.12, 0.055]}
+              position={[0, 0.145 - lidDrop * 0.55 - (1 - blinkOpen) * 0.12, 0.062]}
               rotation={[0, 0, tilt]}
             >
-              <boxGeometry args={[0.37, 0.11, 0.06]} />
+              <boxGeometry args={[0.38, 0.11, 0.06]} />
               <meshBasicMaterial color={INK_COLOR} />
             </mesh>
-            {/* Subtle lower eyelid rim */}
-            <mesh position={[0, -0.155, 0.04]}>
+            <mesh position={[0, -0.155, 0.045]}>
               <boxGeometry args={[0.34, 0.04, 0.05]} />
               <meshBasicMaterial color={INK_COLOR} />
             </mesh>
