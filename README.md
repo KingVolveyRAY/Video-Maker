@@ -6,12 +6,13 @@ Koleksi project produksi video vertikal **1080×1920** berbasis **Remotion**, **
 
 | # | Judul & Link Download | Kategori / Gaya | Durasi | FPS | Ukuran |
 | :-: | :--- | :--- | :-: | :-: | :-: |
-| 1 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
-| 2 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
-| 3 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
-| 4 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
-| 5 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
-| 6 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
+| 1 | **[Duka-Lagu-Jadi-Cerita-IG-60fps.mp4](./duka-lagu-jadi-cerita/Duka-Lagu-Jadi-Cerita-IG-60fps.mp4)** | 2D Character Storytelling (10 Adegan Kontinu) | 120.0 dtk | 60 | 39.5 MB |
+| 2 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
+| 3 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
+| 4 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
+| 5 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
+| 6 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
+| 7 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
 
 > **Tip download di HP:** Buka file `.mp4` di aplikasi GitHub Mobile atau browser HP, lalu tap tombol **Download** / **View raw**.
 
@@ -22,6 +23,8 @@ Koleksi project produksi video vertikal **1080×1920** berbasis **Remotion**, **
   Film pendek 2 menit dengan 3D *cel-shaded* pesawat tempur **Garuda-X** bermata kanopi & 5 mecha Nusantara (**Prabu Garuda, Komandan Elang-1, Jenderal Rajawali, Laksamana Srikandi, Bayangan Bima**) di Three.js + Remotion. Berlatar Indonesia futuristik (Gerbang Candi Bentar langit, Geladak Batik, dan Pendopo Agung Langit), lengkap dengan *voice acting* multi-karakter Bahasa Indonesia via Gemini 3.8 Flash TTS, radio ATC, skor orkestra, dan subtitle sinematik.
 
 ### 2. Animasi Cerita Karakter 2D (*Lagu Jadi Cerita*)
+- **Last Child – Duka** (`duka-lagu-jadi-cerita/`)  
+  Animasi cerita karakter 2D berdurasi 2 menit penuh (120.0 detik, 60 FPS / 7.200 frame mulus tanpa jeda atau *jump cut*) dalam 10 bab kontinu: dari balkon hujan & lentera hati kaca, retaknya hati, air mata & ukiran perih, lonceng perpisahan, sayap cahaya yang patah, konstelasi bintang, terjaga dari mimpi, danau cermin kenangan, kilas balik *canda tawamu*, hingga penutup hati *kintsugi* di bawah aurora dengan lirik karaoke per kata & terjemahan.
 - **Bleachers – Merry Christmas, Please Don't Call** (`merry-christmas-lagu-jadi-cerita/`)  
   Animasi cerita 2D bertema *winter-noir*: *Golden Ticket*, *Christmas Carousel*, *frosted hourglass*, lorong *haunted home*, *Golden Boy* di bawah lampu jalan, panggilan Natal yang ditolak, hingga penutup *Aurora & Snow-Globe* dengan lirik karaoke Inggris & terjemahan Indonesia.
 - **For Revenge – Serana** (`serana-lagu-jadi-cerita/`)  
@@ -48,6 +51,7 @@ Seluruh video final diproduksi mengikuti standar yang sama agar siap langsung di
 
 ```text
 Video-Maker/
+├── duka-lagu-jadi-cerita/              # 2D Character Storytelling 60 FPS (2 Menit) — Last Child
 ├── pesawat-futuristic-indonesia/       # 3D Cel-Shaded Keraton Langit Nusantara 2099 (Remotion + Three.js)
 ├── merry-christmas-lagu-jadi-cerita/   # 2D Character Storytelling — Bleachers
 ├── serana-lagu-jadi-cerita/            # 2D Character Storytelling — For Revenge
