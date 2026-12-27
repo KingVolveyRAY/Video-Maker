@@ -6,15 +6,16 @@ Koleksi project produksi video vertikal **1080×1920** berbasis **Remotion**, **
 
 | # | Judul & Link Download | Kategori / Gaya | Durasi | FPS | Ukuran |
 | :-: | :--- | :--- | :-: | :-: | :-: |
-| 1 | **[Pulang-Lagu-Jadi-Cerita-IG.mp4](./pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
-| 2 | **[Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4](./untuk-siapa-lagu-jadi-cerita/Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Full Song (12 Adegan) | 190.0 dtk | 30 | 40.8 MB |
-| 3 | **[Duka-Lagu-Jadi-Cerita-IG-60fps.mp4](./duka-lagu-jadi-cerita/Duka-Lagu-Jadi-Cerita-IG-60fps.mp4)** | 2D Character Storytelling (10 Adegan Kontinu) | 120.0 dtk | 60 | 39.5 MB |
-| 4 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
-| 5 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
-| 6 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
-| 7 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
-| 8 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
-| 9 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
+| 1 | **[Kota-Ini-Tak-Sama-Tanpamu-IG.mp4](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/Kota-Ini-Tak-Sama-Tanpamu-IG.mp4)** | 2D Romantic City Storytelling (8 Adegan) | 120.0 dtk | 30 | 36.9 MB |
+| 2 | **[Pulang-Lagu-Jadi-Cerita-IG.mp4](./pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
+| 3 | **[Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4](./untuk-siapa-lagu-jadi-cerita/Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Full Song (12 Adegan) | 190.0 dtk | 30 | 40.8 MB |
+| 4 | **[Duka-Lagu-Jadi-Cerita-IG-60fps.mp4](./duka-lagu-jadi-cerita/Duka-Lagu-Jadi-Cerita-IG-60fps.mp4)** | 2D Character Storytelling (10 Adegan Kontinu) | 120.0 dtk | 60 | 39.5 MB |
+| 5 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
+| 6 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
+| 7 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
+| 8 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
+| 9 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
+| 10 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
 
 > **Tip download di HP:** Buka file `.mp4` di aplikasi GitHub Mobile atau browser HP, lalu tap tombol **Download** / **View raw**.
 
@@ -25,6 +26,8 @@ Koleksi project produksi video vertikal **1080×1920** berbasis **Remotion**, **
   Film pendek 2 menit dengan 3D *cel-shaded* pesawat tempur **Garuda-X** bermata kanopi & 5 mecha Nusantara (**Prabu Garuda, Komandan Elang-1, Jenderal Rajawali, Laksamana Srikandi, Bayangan Bima**) di Three.js + Remotion. Berlatar Indonesia futuristik (Gerbang Candi Bentar langit, Geladak Batik, dan Pendopo Agung Langit), lengkap dengan *voice acting* multi-karakter Bahasa Indonesia via Gemini 3.8 Flash TTS, radio ATC, skor orkestra, dan subtitle sinematik.
 
 ### 2. Animasi Cerita Karakter 2D (*Lagu Jadi Cerita*)
+- **Nadhif Basalamah – Kota Ini Tak Sama Tanpamu** (`kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/`)  
+  Animasi cerita karakter 2D romantis bernuansa senja kota pastel berdurasi 2 menit (120.0 detik, 30 FPS / 3.600 frame kontinu) dalam 8 bab: Aldi & Lara menggenggam tangan di rooftop senja, menyusuri jalan kafe, berkeliling dengan Vespa mint saat solo gitar, ngopi bistro, jembatan lentera langit, kartu pos *+4 hari lagi*, menari di bawah lampu kota, hingga penutup *"Atau mungkin selamanya, rumahku hanyalah kita"*.
 - **For Revenge – Pulang** (`pulang-lagu-jadi-cerita/`)  
   Animasi cerita karakter 2D bagian klimaks berdurasi 2 menit (120.0 detik, 30 FPS / 3.600 frame kontinu) dalam 8 bab: perjalanan Kai dari hutan hujan menuju cahaya suara yang memanggil pulang, kompas arah rumah, jalan lentera, pintu cahaya terbuka, berlari menuju fajar, ambang pintu hangat, hingga pelukan di beranda rumah dengan lirik karaoke per kata & terjemahan.
 - **For Revenge – Untuk Siapa?** (`untuk-siapa-lagu-jadi-cerita/`)  
@@ -57,6 +60,7 @@ Seluruh video final diproduksi mengikuti standar yang sama agar siap langsung di
 
 ```text
 Video-Maker/
+├── kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/ # 2D Romantic City Storytelling 30 FPS (2 Menit) — Nadhif Basalamah
 ├── pulang-lagu-jadi-cerita/            # 2D Character Storytelling Klimaks 30 FPS (2 Menit) — For Revenge
 ├── untuk-siapa-lagu-jadi-cerita/       # 2D Character Storytelling Full Song 30 FPS (3m10s) — For Revenge
 ├── duka-lagu-jadi-cerita/              # 2D Character Storytelling 60 FPS (2 Menit) — Last Child
