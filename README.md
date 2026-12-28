@@ -15,7 +15,7 @@ Ubah audio lagu, lirik, atau rekaman mentah menjadi konten visual *beat-synced*,
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-141016?style=for-the-badge&logo=typescript&logoColor=FFB038&labelColor=0B0A0D&color=271C20)
 ![Three.js](https://img.shields.io/badge/Three.js-3D%20Cel--Shaded-141016?style=for-the-badge&logo=threedotjs&logoColor=F6F2EB&labelColor=0B0A0D&color=271C20)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-H.264%20BT.709-141016?style=for-the-badge&logo=ffmpeg&logoColor=22C55E&labelColor=0B0A0D&color=271C20)
-![Ready Videos](https://img.shields.io/badge/Ready%20Reels-13%20MP4-141016?style=for-the-badge&labelColor=0B0A0D&color=FFB038)
+![Ready Videos](https://img.shields.io/badge/Ready%20Reels-14%20MP4-141016?style=for-the-badge&labelColor=0B0A0D&color=FFB038)
 
 <br />
 
@@ -79,12 +79,13 @@ Repository ini berfungsi sebagai **modular content maker**: setiap folder proyek
 
 | Mode / Engine | Karakter Visual & Hook | Ritme & Audio Sync | Contoh Project Aktif |
 | :--- | :--- | :--- | :--- |
-| **1. 90s Lofi Golden-Hour R&B Anime (60 FPS)** | Palet *sunset peach, velvet plum & amber gold*, karakter **Nadia & Dion**, camcorder analog, alarm interaktif *Don't Snooze*, *droptop highway ride*, & piringan vinyl | 60 FPS *silky dissolve* 42-frame (`0,70s`), 12-band FFT 60 FPS, 14 babak cepat tanpa jeda diam | [`snooze-sza-lofi-story/`](./snooze-sza-lofi-story/) |
-| **2. Webtoon Editorial Story + Interactive POV** | Karakter bergaya *Webtoon / Anime Editorial* (**Sera, Bima, Raka**) dengan *crimson-amber rim light* dipadukan UI melayang (*IG Poll*, *Split-Screen Call*, *Hidden Polaroid*, *Unsent Draft*, *Dual ECG*) | Transisi cepat tiap 3–8 detik tanpa jeda diam, 12-band FFT per frame sinkron 120 BPM | [`moth-to-a-flame-interactive-pov/`](./moth-to-a-flame-interactive-pov/) |
-| **3. 2D Character Storytelling** | Ilustrasi karakter 2D bercerita lintas babak kontinu tanpa *jump cut*, karaoke per kata + terjemahan Indonesia | Kamera & partikel kontinu berbasis `globalSec`, transisi *cubic dissolve* | [`negoro-angin-lagu-jadi-cerita/`](./negoro-angin-lagu-jadi-cerita/), [`kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/`](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/) |
-| **4. 3D Cel-Shaded Cinema** | Mecha & pesawat tempur 3D bergaya anime/cel-shaded di `@remotion/three`, *voice acting* multi-karakter TTS, skor orkestra | *Camera rig* sinematik + subtitle drama layar lebar | [`pesawat-futuristic-indonesia/`](./pesawat-futuristic-indonesia/) |
-| **5. 35mm Anamorphic Montage** | *Velocity edits*, *dynamic letterbox*, panel triptych 2/3 layar, dan *beat-locked cuts* dari rekaman asli | 60 FPS *beat-locked* dengan inspeksi CFR & rotasi `ffprobe` | [`arak-arakan-wisudawan-cinematic/`](./arak-arakan-wisudawan-cinematic/) |
-| **6. Music UI & 3D Kinetic Type** | *Dark ↔ Light* player ala After Effects, piringan hitam berputar, *3D Code-Editor* dengan equalizer spektrum | 30 / 60 FPS real-time FFT visualizer | [`merry-christmas-music-ui/`](./merry-christmas-music-ui/), [`die-for-you-typography/`](./die-for-you-typography/) |
+| **1. Sunlit Botanical Storybook & Scrapbook (60 FPS)** | Palet *warm ivory paper, sage eucalyptus & sunlit honey gold*, karakter **Arya & Kina**, bubble *Request Penonton*, payung kuning hujan ke padang rumput cerah, stempel lilin `SAH!` | 60 FPS *cubic dissolve* 39-frame (`0,65s`), 12-band FFT 60 FPS, 13 babak hangat tanpa jeda diam | [`akad-payung-teduh-story/`](./akad-payung-teduh-story/) |
+| **2. 90s Lofi Golden-Hour R&B Anime (60 FPS)** | Palet *sunset peach, velvet plum & amber gold*, karakter **Nadia & Dion**, camcorder analog, alarm interaktif *Don't Snooze*, *droptop highway ride*, & piringan vinyl | 60 FPS *silky dissolve* 42-frame (`0,70s`), 12-band FFT 60 FPS, 14 babak cepat tanpa jeda diam | [`snooze-sza-lofi-story/`](./snooze-sza-lofi-story/) |
+| **3. Webtoon Editorial Story + Interactive POV** | Karakter bergaya *Webtoon / Anime Editorial* (**Sera, Bima, Raka**) dengan *crimson-amber rim light* dipadukan UI melayang (*IG Poll*, *Split-Screen Call*, *Hidden Polaroid*, *Unsent Draft*, *Dual ECG*) | Transisi cepat tiap 3–8 detik tanpa jeda diam, 12-band FFT per frame sinkron 120 BPM | [`moth-to-a-flame-interactive-pov/`](./moth-to-a-flame-interactive-pov/) |
+| **4. 2D Character Storytelling** | Ilustrasi karakter 2D bercerita lintas babak kontinu tanpa *jump cut*, karaoke per kata + terjemahan Indonesia | Kamera & partikel kontinu berbasis `globalSec`, transisi *cubic dissolve* | [`negoro-angin-lagu-jadi-cerita/`](./negoro-angin-lagu-jadi-cerita/), [`kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/`](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/) |
+| **5. 3D Cel-Shaded Cinema** | Mecha & pesawat tempur 3D bergaya anime/cel-shaded di `@remotion/three`, *voice acting* multi-karakter TTS, skor orkestra | *Camera rig* sinematik + subtitle drama layar lebar | [`pesawat-futuristic-indonesia/`](./pesawat-futuristic-indonesia/) |
+| **6. 35mm Anamorphic Montage** | *Velocity edits*, *dynamic letterbox*, panel triptych 2/3 layar, dan *beat-locked cuts* dari rekaman asli | 60 FPS *beat-locked* dengan inspeksi CFR & rotasi `ffprobe` | [`arak-arakan-wisudawan-cinematic/`](./arak-arakan-wisudawan-cinematic/) |
+| **7. Music UI & 3D Kinetic Type** | *Dark ↔ Light* player ala After Effects, piringan hitam berputar, *3D Code-Editor* dengan equalizer spektrum | 30 / 60 FPS real-time FFT visualizer | [`merry-christmas-music-ui/`](./merry-christmas-music-ui/), [`die-for-you-typography/`](./die-for-you-typography/) |
 
 ---
 
@@ -112,19 +113,20 @@ Seluruh file di bawah sudah melalui normalisasi `H.264 High Profile`, `yuv420p`,
 
 | # | Judul & Link Download | Engine / Gaya Visual | Durasi | FPS | Ukuran |
 | :-: | :--- | :--- | :-: | :-: | :-: |
-| 1 | **[Snooze-Lofi-Story-IG-60fps.mp4](./snooze-sza-lofi-story/Snooze-Lofi-Story-IG-60fps.mp4)** | 90s Lofi Golden-Hour R&B Anime Story (14 Babak, 60 FPS) | 77.0 dtk | 60 | 21.6 MB |
-| 2 | **[Moth-To-A-Flame-Interactive-POV-IG.mp4](./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Webtoon Editorial Character Story + 3AM Interactive POV (18 Babak) | 115.0 dtk | 30 | 32.5 MB |
-| 3 | **[Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4](./negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4)** | 2D Dutch Winter LDR Storytelling (8 Adegan) | 124.0 dtk | 30 | 37.6 MB |
-| 4 | **[Kota-Ini-Tak-Sama-Tanpamu-IG.mp4](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/Kota-Ini-Tak-Sama-Tanpamu-IG.mp4)** | 2D Romantic City Storytelling (8 Adegan) | 120.0 dtk | 30 | 36.9 MB |
-| 5 | **[Pulang-Lagu-Jadi-Cerita-IG.mp4](./pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
-| 6 | **[Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4](./untuk-siapa-lagu-jadi-cerita/Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Full Song (12 Adegan) | 190.0 dtk | 30 | 40.8 MB |
-| 7 | **[Duka-Lagu-Jadi-Cerita-IG-60fps.mp4](./duka-lagu-jadi-cerita/Duka-Lagu-Jadi-Cerita-IG-60fps.mp4)** | 2D Character Storytelling (10 Adegan Kontinu) | 120.0 dtk | 60 | 39.5 MB |
-| 8 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
-| 9 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
-| 10 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
-| 11 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
-| 12 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
-| 13 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
+| 1 | **[Akad-Payung-Teduh-Story-IG-60fps.mp4](./akad-payung-teduh-story/Akad-Payung-Teduh-Story-IG-60fps.mp4)** | Sunlit Botanical Storybook + Request Penonton (13 Babak, 60 FPS) | 84.0 dtk | 60 | 22.5 MB |
+| 2 | **[Snooze-Lofi-Story-IG-60fps.mp4](./snooze-sza-lofi-story/Snooze-Lofi-Story-IG-60fps.mp4)** | 90s Lofi Golden-Hour R&B Anime Story (14 Babak, 60 FPS) | 77.0 dtk | 60 | 21.6 MB |
+| 3 | **[Moth-To-A-Flame-Interactive-POV-IG.mp4](./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Webtoon Editorial Character Story + 3AM Interactive POV (18 Babak) | 115.0 dtk | 30 | 32.5 MB |
+| 4 | **[Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4](./negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4)** | 2D Dutch Winter LDR Storytelling (8 Adegan) | 124.0 dtk | 30 | 37.6 MB |
+| 5 | **[Kota-Ini-Tak-Sama-Tanpamu-IG.mp4](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/Kota-Ini-Tak-Sama-Tanpamu-IG.mp4)** | 2D Romantic City Storytelling (8 Adegan) | 120.0 dtk | 30 | 36.9 MB |
+| 6 | **[Pulang-Lagu-Jadi-Cerita-IG.mp4](./pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
+| 7 | **[Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4](./untuk-siapa-lagu-jadi-cerita/Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Full Song (12 Adegan) | 190.0 dtk | 30 | 40.8 MB |
+| 8 | **[Duka-Lagu-Jadi-Cerita-IG-60fps.mp4](./duka-lagu-jadi-cerita/Duka-Lagu-Jadi-Cerita-IG-60fps.mp4)** | 2D Character Storytelling (10 Adegan Kontinu) | 120.0 dtk | 60 | 39.5 MB |
+| 9 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
+| 10 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
+| 11 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
+| 12 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
+| 13 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
+| 14 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
 
 > [!TIP]
 > **Download langsung ke HP:** Tap link `.mp4` di atas melalui aplikasi GitHub Mobile atau browser HP, lalu pilih **Download** atau **View raw** agar video tersimpan dengan kualitas penuh tanpa kompresi ulang.
@@ -134,9 +136,11 @@ Seluruh file di bawah sudah melalui normalisasi `H.264 High Profile`, `yuv420p`,
 ## Arsip Detail Produksi
 
 <details open>
-<summary><b>1. 90s Lofi Golden-Hour R&amp;B Anime 60 FPS &amp; Webtoon Interactive POV (2 Projects)</b></summary>
+<summary><b>1. Sunlit Botanical Storybook, 90s Lofi Anime (60 FPS) &amp; Webtoon Interactive POV (3 Projects)</b></summary>
 <br />
 
+- **Payung Teduh - Akad** (`akad-payung-teduh-story/`)  
+  Cerita karakter bergaya **Sunlit Botanical Storybook &amp; Vintage Scrapbook** serba terang pertama di studio, super mulus **60 FPS** (`84 detik` / `5.040 frame`, dissolve 39-frame tanpa jeda, 12-band FFT 60 FPS) dalam 13 babak cerita. Dibuka langsung dengan hook bubble komentar **Request Penonton** (*"Kak request Akad dong, bagian berlarian ke sana kemari dan tertawa!"*), mengikuti **Arya &amp; Kina** dari bangku taman eucalyptus, catatan kecil penenang, undangan *Save The Date*, buket melati, transisi matahari ke hujan di bawah payung kuning *Payung Teduh*, babak sorotan **★ REQUEST PENONTON** berlarian tertawa melintasi bukit hijau dengan kupu-kupu dan bunga liar (`36,2s–42,1s`), pelukan hangat senja di bawah kanopi, jeda sunyi lamaran kotak cincin menuju lirik *"Istriku"* dengan stempel lilin `DITERIMA ✓ • SAH!`, hingga selebrasi trompet penutup lengkap dengan prompt *"Next lagu apa lagi? Tulis di komentar!"*.
 - **SZA - Snooze** (`snooze-sza-lofi-story/`)  
   Cerita karakter bergaya **90s Lofi Golden-Hour R&amp;B Anime** super mulus **60 FPS** (`77 detik` / `4.620 frame`, dissolve 42-frame tanpa jeda, 12-band FFT 60 FPS) dalam 14 babak cepat. Mengikuti **Nadia &amp; Dion** melewati pertengkaran senja di apartemen (*"POV: udah paling tulus berjuang, tapi tetap kamu yang disalahin"*), *split-screen* `TRYIN' vs LYIN'`, tangis di ambang pintu, gulungan pita film analog di balkon, Dion menurunkan ego dan meraih tangan Nadia, ledakan *Golden Hour* pelukan kening, kartu alarm interaktif `06:30 AM` (*SNOOZE* dicoret jadi `STAYING AWAKE ✓`), berkendara mobil *droptop* `SNOOZE 99` menyusuri highway palem, dansa rooftop, piringan vinyl berputar, hingga penutup *sunrise* bersama prompt *"Don't snooze on the one who'd touch fire for you."*
 - **Swedish House Mafia &amp; The Weeknd - Moth To A Flame** (`moth-to-a-flame-interactive-pov/`)  
@@ -247,6 +251,7 @@ Video-Maker/
 ├── docs/                                        # Hero banner SVG & galeri preview README
 │   ├── banner.svg
 │   └── previews/
+├── akad-payung-teduh-story/                     # Sunlit Botanical Storybook 60 FPS (1m24s, Request Penonton) - Payung Teduh
 ├── snooze-sza-lofi-story/                       # 90s Lofi Golden-Hour R&B Anime Story (60 FPS, 1m17s) - SZA
 ├── moth-to-a-flame-interactive-pov/             # Webtoon Editorial Story + Interactive 3AM POV (30 FPS, 1m55s)
 ├── negoro-angin-lagu-jadi-cerita/               # 2D Dutch Winter LDR Storytelling (30 FPS, 2m04s)
