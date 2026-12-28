@@ -1,12 +1,117 @@
-# Video Maker — IG Story & Reels Creative Studio
+<div align="center">
 
-Koleksi project produksi video vertikal **1080×1920** berbasis **Remotion**, **Three.js (`@remotion/three`)**, dan **FFmpeg** beserta hasil render final siap upload untuk **Instagram Story & Reels** — mencakup animasi 3D *cel-shaded*, animasi cerita karakter 2D (*Lagu Jadi Cerita*), montage sinematik 60 FPS, hingga *Music UI & Kinetic Typography*.
+<img src="./docs/banner.svg" alt="Video Maker Studio Banner" width="100%" />
+
+<br />
+<br />
+
+**Studio produksi video vertikal (`1080×1920`) berbasis kode untuk Instagram Reels & Story.**  
+Ubah audio lagu, lirik, atau rekaman mentah menjadi konten visual *beat-synced*, interaktif, dan siap unggah dengan **Remotion**, **React**, **Three.js**, analisis **FFT/BPM**, dan mastering **FFmpeg BT.709**.
+
+<br />
+
+![Format 9:16](https://img.shields.io/badge/Canvas-1080×1920%20(9%3A16)-141016?style=for-the-badge&labelColor=0B0A0D&color=E8283B)
+![Remotion](https://img.shields.io/badge/Remotion-4.x-141016?style=for-the-badge&logo=react&logoColor=FFB038&labelColor=0B0A0D&color=271C20)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.x-141016?style=for-the-badge&logo=typescript&logoColor=FFB038&labelColor=0B0A0D&color=271C20)
+![Three.js](https://img.shields.io/badge/Three.js-3D%20Cel--Shaded-141016?style=for-the-badge&logo=threedotjs&logoColor=F6F2EB&labelColor=0B0A0D&color=271C20)
+![FFmpeg](https://img.shields.io/badge/FFmpeg-H.264%20BT.709-141016?style=for-the-badge&logo=ffmpeg&logoColor=22C55E&labelColor=0B0A0D&color=271C20)
+![Ready Videos](https://img.shields.io/badge/Ready%20Reels-12%20MP4-141016?style=for-the-badge&labelColor=0B0A0D&color=FFB038)
+
+<br />
+
+[Galeri Gaya](#galeri-gaya-visual) •
+[Engine Template](#engine-template-konten) •
+[Pipeline Produksi](#arsitektur-pipeline-content-maker) •
+[Katalog Download](#katalog-video-siap-download) •
+[Quick Start](#quick-start--workflow-produksi) •
+[Safe Zone & Mastering](#standar-safe-zone--mastering)
+
+</div>
+
+---
+
+## Galeri Gaya Visual
+
+Setiap konten diproduksi menggunakan gaya visual yang dibedakan agar *feed* Instagram tetap segar, langsung menangkap *hook* di 2 detik pertama, dan tetap aman di dalam area layar ponsel.
+
+<table>
+  <tr>
+    <td align="center" width="25%">
+      <a href="./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4">
+        <img src="./docs/previews/01-interactive-pov.jpg" alt="Interactive 3AM Phone POV" width="100%" />
+      </a>
+      <br />
+      <b>Interactive 3AM POV</b><br />
+      <sub><i>Moth To A Flame</i> (18 Babak Cepat)</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="./negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4">
+        <img src="./docs/previews/02-2d-storytelling.jpg" alt="2D Character Storytelling" width="100%" />
+      </a>
+      <br />
+      <b>2D Story &amp; Karaoke</b><br />
+      <sub><i>Negoro Angin</i> (Delft-Frost LDR)</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4">
+        <img src="./docs/previews/03-3d-celshaded.jpg" alt="3D Cel-Shaded Sci-Fi" width="100%" />
+      </a>
+      <br />
+      <b>3D Cel-Shaded Sci-Fi</b><br />
+      <sub><i>Keraton Langit 2099</i> (Three.js + TTS)</sub>
+    </td>
+    <td align="center" width="25%">
+      <a href="./Merry-Christmas-Music-UI-IG-60fps.mp4">
+        <img src="./docs/previews/04-music-ui.jpg" alt="Music UI 60 FPS" width="100%" />
+      </a>
+      <br />
+      <b>Music UI &amp; FFT 60 FPS</b><br />
+      <sub><i>Merry Christmas</i> (Multi-UI AE Style)</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Engine Template Konten
+
+Repository ini berfungsi sebagai **modular content maker**: setiap folder proyek adalah *template* mandiri yang bisa langsung di-*preview*, di-*clone*, diganti audio/lirik, dan dirender ulang untuk lagu atau cerita baru.
+
+| Mode / Engine | Karakter Visual & Hook | Ritme & Audio Sync | Contoh Project Aktif |
+| :--- | :--- | :--- | :--- |
+| **1. Midnight Editorial & Interactive POV** | *Dark crimson-amber noir*, tipografi `Syne` + `Instrument Serif`, simulasi iPhone UI interaktif (*Incoming Call*, *IG Poll*, *Hidden Album*, *Unsent Draft*, *Dual ECG*) | Transisi cepat tiap 2–4 detik, 12-band FFT per frame sinkron 120 BPM | [`moth-to-a-flame-interactive-pov/`](./moth-to-a-flame-interactive-pov/) |
+| **2. 2D Character Storytelling** | Ilustrasi karakter 2D bercerita lintas babak kontinu tanpa *jump cut*, karaoke per kata + terjemahan Indonesia | Kamera & partikel kontinu berbasis `globalSec`, transisi *cubic dissolve* | [`negoro-angin-lagu-jadi-cerita/`](./negoro-angin-lagu-jadi-cerita/), [`kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/`](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/) |
+| **3. 3D Cel-Shaded Cinema** | Mecha & pesawat tempur 3D bergaya anime/cel-shaded di `@remotion/three`, *voice acting* multi-karakter TTS, skor orkestra | *Camera rig* sinematik + subtitle drama layar lebar | [`pesawat-futuristic-indonesia/`](./pesawat-futuristic-indonesia/) |
+| **4. 35mm Anamorphic Montage** | *Velocity edits*, *dynamic letterbox*, panel triptych 2/3 layar, dan *beat-locked cuts* dari rekaman asli | 60 FPS *beat-locked* dengan inspeksi CFR & rotasi `ffprobe` | [`arak-arakan-wisudawan-cinematic/`](./arak-arakan-wisudawan-cinematic/) |
+| **5. Music UI & 3D Kinetic Type** | *Dark ↔ Light* player ala After Effects, piringan hitam berputar, *3D Code-Editor* dengan equalizer spektrum | 30 / 60 FPS real-time FFT visualizer | [`merry-christmas-music-ui/`](./merry-christmas-music-ui/), [`die-for-you-typography/`](./die-for-you-typography/) |
+
+---
+
+## Arsitektur Pipeline Content Maker
+
+Setiap video baru melewati 5 tahap terukur agar hasil akhirnya tajam di layar HP, tidak memiliki frame yang loncat, dan ukurannya tetap ramah GitHub (`< 45 MB`).
+
+```mermaid
+flowchart LR
+    A["1. Media Pre-Flight\nffprobe + BPM + 12-Band FFT"] --> B["2. Storyboard & Hook\nCut Klimaks + Cue Lirik/ms"]
+    B --> C["3. Scene Engine\nRemotion + React + Three.js"]
+    C --> D["4. Visual QA Gate\nStills + Strip Transisi + Lint"]
+    D --> E["5. IG & GitHub Mastering\nH.264 High · BT.709 · +faststart"]
+```
+
+- **Analisis Audio Real-Time:** Ekstraksi BPM, energi RMS, dan spektrum 12-band FFT per frame langsung dari file audio asli sehingga equalizer, api, detak ECG, dan *camera punch* bergerak mengikuti *kick drum* asli.
+- **Zero-Jump Motion Architecture:** Seluruh gerak kamera, salju/bara api, dan transisi dihitung dari `globalSec` kontinu + *overlap tail buffer* dan diperiksa dengan *motion flicker linter* sebelum render penuh.
+- **Pre-Render Visual QA Gate:** Sebelum merender ribuan frame, 8–12 frame kunci dari setiap babak plus strip transisi 7-frame dirender dan dicek secara visual untuk menghindari teks terpotong, *orphan word*, atau tabrakan UI.
+
+---
 
 ## Katalog Video Siap Download
 
-| # | Judul & Link Download | Kategori / Gaya | Durasi | FPS | Ukuran |
+Seluruh file di bawah sudah melalui normalisasi `H.264 High Profile`, `yuv420p`, warna `BT.709`, `+faststart`, dan audio stereo `AAC 48 kHz`.
+
+| # | Judul & Link Download | Engine / Gaya Visual | Durasi | FPS | Ukuran |
 | :-: | :--- | :--- | :-: | :-: | :-: |
-| 1 | **[Moth-To-A-Flame-Interactive-POV-IG.mp4](./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Midnight Flame Editorial & Interactive 3AM Phone POV (18 Babak Cepat) | 115.0 dtk | 30 | 35.4 MB |
+| 1 | **[Moth-To-A-Flame-Interactive-POV-IG.mp4](./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Midnight Flame Editorial & Interactive 3AM Phone POV (18 Babak) | 115.0 dtk | 30 | 35.4 MB |
 | 2 | **[Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4](./negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4)** | 2D Dutch Winter LDR Storytelling (8 Adegan) | 124.0 dtk | 30 | 37.6 MB |
 | 3 | **[Kota-Ini-Tak-Sama-Tanpamu-IG.mp4](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/Kota-Ini-Tak-Sama-Tanpamu-IG.mp4)** | 2D Romantic City Storytelling (8 Adegan) | 120.0 dtk | 30 | 36.9 MB |
 | 4 | **[Pulang-Lagu-Jadi-Cerita-IG.mp4](./pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
@@ -19,81 +124,143 @@ Koleksi project produksi video vertikal **1080×1920** berbasis **Remotion**, **
 | 11 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
 | 12 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
 
-> **Tip download di HP:** Buka file `.mp4` di aplikasi GitHub Mobile atau browser HP, lalu tap tombol **Download** / **View raw**.
+> [!TIP]
+> **Download langsung ke HP:** Tap link `.mp4` di atas melalui aplikasi GitHub Mobile atau browser HP, lalu pilih **Download** atau **View raw** agar video tersimpan dengan kualitas penuh tanpa kompresi ulang.
 
-## Highlight Konten
+---
 
-### 1. Midnight Flame Editorial & Interactive 3AM Phone POV
-- **Swedish House Mafia & The Weeknd – Moth To A Flame** (`moth-to-a-flame-interactive-pov/`)  
-  Format IG Reels *high-retention* bergaya *dark crimson-amber noir* dan tipografi editorial (`Syne` + `Instrument Serif` + `Plus Jakarta Sans`) tanpa jeda statis (18 babak cepat dalam 115 detik, 30 FPS / 3.450 frame, audio-reaktif 12-band FFT 120 BPM). Dibuka hook 0-detik *"POV: dia pacar sempurna... tapi jam 2 pagi masih cari kamu"*, lalu melaju lewat kartu *Green Flag* yang terbelah oleh ngengat api, *IG Story Poll* interaktif, panggilan rahasia `02:47 AM` (*slide-to-answer* + spektrum suara aktif), *FaceID Hidden Album (47)* & swipe Polaroid, draft DM yang diketik lalu dihapus (*unsent draft*), *Dual ECG 68 vs 146 BPM*, radar lokasi `0.00 KM`, *Radial Flame EQ* pada synth drop, hingga kartu prompt penutup *"Be honest. Who just crossed your mind?"*.
+## Arsip Detail Produksi
 
-### 2. Animasi 3D Cel-Shaded Sci-Fi
+<details open>
+<summary><b>1. Midnight Flame Editorial &amp; Interactive 3AM Phone POV (1 Project)</b></summary>
+<br />
+
+- **Swedish House Mafia &amp; The Weeknd - Moth To A Flame** (`moth-to-a-flame-interactive-pov/`)  
+  Format IG Reels *high-retention* berdurasi 115 detik (`3.450 frame` @ 30 FPS) dalam 18 babak cepat tanpa jeda statis, ditenagai ekstraksi 12-band FFT 120 BPM. Dibuka hook 0-detik *"POV: dia pacar sempurna... tapi jam 2 pagi masih cari kamu"*, melaju ke kartu *Green Flag* yang retak oleh ngengat api, *IG Story Poll* interaktif, panggilan `02:47 AM` (*slide-to-answer* + spektrum suara aktif), *FaceID Hidden Album (47)* &amp; swipe Polaroid, *Unsent Draft* yang diketik lalu dihapus huruf demi huruf, *Dual ECG 68 vs 146 BPM*, radar lokasi `0.00 KM`, *24-bar Radial Flame EQ* saat synth drop, hingga prompt penutup *"Be honest. Who just crossed your mind?"*.
+
+</details>
+
+<details>
+<summary><b>2. Animasi 3D Cel-Shaded Sci-Fi (1 Project)</b></summary>
+<br />
+
 - **Keraton Langit Nusantara 2099: Sinyal dari Selatan** (`pesawat-futuristic-indonesia/`)  
-  Film pendek 2 menit dengan 3D *cel-shaded* pesawat tempur **Garuda-X** bermata kanopi & 5 mecha Nusantara (**Prabu Garuda, Komandan Elang-1, Jenderal Rajawali, Laksamana Srikandi, Bayangan Bima**) di Three.js + Remotion. Berlatar Indonesia futuristik (Gerbang Candi Bentar langit, Geladak Batik, dan Pendopo Agung Langit), lengkap dengan *voice acting* multi-karakter Bahasa Indonesia via Gemini 3.8 Flash TTS, radio ATC, skor orkestra, dan subtitle sinematik.
+  Film pendek 2 menit dengan 3D *cel-shaded* pesawat tempur **Garuda-X** dan 5 mecha Nusantara (**Prabu Garuda, Komandan Elang-1, Jenderal Rajawali, Laksamana Srikandi, Bayangan Bima**) di Three.js + Remotion. Berlatar Indonesia futuristik (Gerbang Candi Bentar langit, Geladak Batik, dan Pendopo Agung Langit), lengkap dengan *voice acting* multi-karakter Bahasa Indonesia via Gemini TTS, radio ATC, skor orkestra, dan subtitle sinematik.
 
-### 3. Animasi Cerita Karakter 2D (*Lagu Jadi Cerita*)
-- **Denny Caknan – Negoro Angin** (`negoro-angin-lagu-jadi-cerita/`)  
-  Animasi cerita karakter 2D bertema musim dingin Belanda (*Delft-frost*, kincir angin, dan taman tulip) berdurasi 2 menit 4 detik (124.0 detik, 30 FPS / 3.720 frame kontinu) dalam 8 bab: Bagas menempuh 11.000 km di suhu `-1°C` mengenang Rara, terbang di atas awan menuju Belanda, berdiri di depan kincir angin *Negara Angin*, jembatan kanal rumah Belanda saat sang kekasih menjadi *wong liya*, taman tulip beku, lampu jalan malam dengan hati retak, jeda biola rembulan, hingga penutup piano sunyi *"Goblogku, isih sayang awakmu"* lengkap dengan karaoke per kata Jawa dan terjemahan Bahasa Indonesia.
-- **Nadhif Basalamah – Kota Ini Tak Sama Tanpamu** (`kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/`)  
-  Animasi cerita karakter 2D romantis bernuansa senja kota pastel berdurasi 2 menit (120.0 detik, 30 FPS / 3.600 frame kontinu) dalam 8 bab: Aldi & Lara menggenggam tangan di rooftop senja, menyusuri jalan kafe, berkeliling dengan Vespa mint saat solo gitar, ngopi bistro, jembatan lentera langit, kartu pos *+4 hari lagi*, menari di bawah lampu kota, hingga penutup *"Atau mungkin selamanya, rumahku hanyalah kita"*.
-- **For Revenge – Pulang** (`pulang-lagu-jadi-cerita/`)  
-  Animasi cerita karakter 2D bagian klimaks berdurasi 2 menit (120.0 detik, 30 FPS / 3.600 frame kontinu) dalam 8 bab: perjalanan Kai dari hutan hujan menuju cahaya suara yang memanggil pulang, kompas arah rumah, jalan lentera, pintu cahaya terbuka, berlari menuju fajar, ambang pintu hangat, hingga pelukan di beranda rumah dengan lirik karaoke per kata & terjemahan.
-- **For Revenge – Untuk Siapa?** (`untuk-siapa-lagu-jadi-cerita/`)  
-  Animasi cerita karakter 2D versi penuh (*full song* 3 menit 10 detik, 30 FPS / 5.700 frame kontinu) dalam 12 bab: mulai dari lilin di ruang sunyi, menjaga nyala cahaya, cermin refleksi memudar, menukar tempat saat *dia* hadir, ledakan mawar merekah, badai jeritan *Aa-aa-aa*, bola dunia yang terlepas, hingga penutup lilin padam pada bisikan *"Untuk siapa?"* lengkap dengan lirik karaoke per kata & terjemahan.
-- **Last Child – Duka** (`duka-lagu-jadi-cerita/`)  
-  Animasi cerita karakter 2D berdurasi 2 menit penuh (120.0 detik, 60 FPS / 7.200 frame mulus tanpa jeda atau *jump cut*) dalam 10 bab kontinu: dari balkon hujan & lentera hati kaca, retaknya hati, air mata & ukiran perih, lonceng perpisahan, sayap cahaya yang patah, konstelasi bintang, terjaga dari mimpi, danau cermin kenangan, kilas balik *canda tawamu*, hingga penutup hati *kintsugi* di bawah aurora dengan lirik karaoke per kata & terjemahan.
-- **Bleachers – Merry Christmas, Please Don't Call** (`merry-christmas-lagu-jadi-cerita/`)  
-  Animasi cerita 2D bertema *winter-noir*: *Golden Ticket*, *Christmas Carousel*, *frosted hourglass*, lorong *haunted home*, *Golden Boy* di bawah lampu jalan, panggilan Natal yang ditolak, hingga penutup *Aurora & Snow-Globe* dengan lirik karaoke Inggris & terjemahan Indonesia.
-- **For Revenge – Serana** (`serana-lagu-jadi-cerita/`)  
-  Animasi cerita 2D berdurasi 1 menit dalam 8 adegan berkesinambungan dari hujan senja, kafe, sang pengganti & hati retak, cermin dewasa, lentera langit perahu kertas, hingga fajar sembuh lengkap dengan lirik karaoke per kata & terjemahan.
+</details>
 
-### 4. Montage Sinematik 60 FPS
-- **Please Welcome — Arak-Arakan Wisudawan** (`arak-arakan-wisudawan-cinematic/`)  
-  Konsep *35mm Anamorphic Phonk Cinema Montage* 60 FPS dengan audio *Heavenly Jumpstyle*, *dynamic letterbox*, *beat-locked velocity cuts*, triptych 2/3 panel anamorphic, dan penutup *golden-smoke*.
+<details>
+<summary><b>3. Animasi Cerita Karakter 2D / Lagu Jadi Cerita (7 Projects)</b></summary>
+<br />
 
-### 5. Music UI & Kinetic Typography
-- **Merry Christmas, Please Don't Call — Bleachers** (`merry-christmas-music-ui/`)  
-  Multi-UI bergaya After Effects 60 FPS dengan transisi *Dark ↔ Light*, real-time FFT equalizer, dan framing IG Story safe zone.
-- **Die For You — The Weeknd** (`die-for-you-typography/`)  
-  Visualisasi *3D Code-Editor* bertema `starboy-crimson` dengan kinetic typography sinkron lirik dan real-time FFT equalizer.
+- **Denny Caknan - Negoro Angin** (`negoro-angin-lagu-jadi-cerita/`)  
+  Cerita LDR musim dingin Belanda (*Delft-frost*, kincir angin, dan taman tulip) berdurasi 124 detik (`3.720 frame`, 30 FPS) dalam 8 bab kontinu: stasiun `-1°C`, penerbangan `11.000 km`, kincir angin, jembatan kanal Amsterdam, taman tulip beku, lampu jalan &amp; hati retak, jeda biola rembulan, hingga penutup piano sunyi lengkap dengan karaoke per kata Jawa + terjemahan Indonesia.
+- **Nadhif Basalamah - Kota Ini Tak Sama Tanpamu** (`kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/`)  
+  Cerita romantis senja kota pastel berdurasi 120 detik (`3.600 frame`, 30 FPS) dalam 8 bab: rooftop senja, jalan kafe, berkendara Vespa mint saat solo gitar, ngopi bistro, jembatan lentera, kartu pos `+4 hari lagi`, dansa malam, hingga penutup *"Atau mungkin selamanya, rumahku hanyalah kita"*.
+- **For Revenge - Pulang** (`pulang-lagu-jadi-cerita/`)  
+  Klimaks 120 detik (`3.600 frame`, 30 FPS) dalam 8 bab: perjalanan dari hutan hujan menuju cahaya panggilan pulang, kompas arah rumah, jalan lentera, pintu cahaya, berlari ke fajar, hingga pelukan di beranda rumah.
+- **For Revenge - Untuk Siapa?** (`untuk-siapa-lagu-jadi-cerita/`)  
+  Versi penuh (*full song* 190 detik / `5.700 frame`, 30 FPS) dalam 12 bab: lilin di ruang sunyi, cermin refleksi, menukar tempat saat *dia* hadir, ledakan mawar, badai *Aa-aa-aa*, bola dunia terlepas, hingga bisikan penutup *"Untuk siapa?"*.
+- **Last Child - Duka** (`duka-lagu-jadi-cerita/`)  
+  Animasi 120 detik super mulus **60 FPS** (`7.200 frame`) dalam 10 bab kontinu: balkon hujan, lentera hati kaca, sayap patah, konstelasi bintang, danau kenangan, kilas balik *canda tawamu*, hingga hati *kintsugi* di bawah aurora.
+- **Bleachers - Merry Christmas, Please Don't Call** (`merry-christmas-lagu-jadi-cerita/`)  
+  Cerita *winter-noir* 59,5 detik: *Golden Ticket*, *Christmas Carousel*, *frosted hourglass*, lorong *haunted home*, panggilan Natal yang ditolak, hingga penutup *Aurora &amp; Snow-Globe*.
+- **For Revenge - Serana** (`serana-lagu-jadi-cerita/`)  
+  Cerita 60 detik dalam 8 adegan berkesinambungan dari hujan senja, kafe, hati retak, cermin dewasa, lentera perahu kertas, hingga fajar sembuh.
 
-## Standar Produksi & Encoding
+</details>
 
-Seluruh video final diproduksi mengikuti standar yang sama agar siap langsung diunggah ke Instagram tanpa pecah atau terpotong UI:
-- **Kanvas & Safe Zone:** Vertikal `1080×1920` dengan elemen utama dan subtitle berada aman di dalam IG Story safe zone (`y = 250px` s.d. `y = 1660px`).
-- **Encoding Mobile & GitHub Ready:** `H.264 High Profile`, `yuv420p`, `+faststart`, audio stereo `AAC`, dan ukuran file `< 45 MB`.
-- **QA Pra-Render:** Inspeksi media dengan `ffprobe` serta pengecekan visual frame kunci sebelum render penuh.
+<details>
+<summary><b>4. Montage Sinematik 60 FPS &amp; Music UI / Kinetic Typography (3 Projects)</b></summary>
+<br />
 
-## Struktur Repository
+- **Please Welcome: Arak-Arakan Wisudawan** (`arak-arakan-wisudawan-cinematic/`)  
+  *35mm Anamorphic Phonk Cinema Montage* 60 FPS dengan *dynamic letterbox*, *beat-locked velocity cuts*, triptych 2/3 panel, dan penutup *golden-smoke*.
+- **Merry Christmas, Please Don't Call - Bleachers** (`merry-christmas-music-ui/`)  
+  Multi-UI bergaya After Effects 60 FPS dengan transisi *Dark ↔ Light*, piringan hitam berputar, dan real-time FFT equalizer.
+- **Die For You - The Weeknd** (`die-for-you-typography/`)  
+  Visualisasi *3D Code-Editor* bertema `starboy-crimson` dengan *kinetic typography* sinkron lirik dan FFT equalizer.
+
+</details>
+
+---
+
+## Quick Start & Workflow Produksi
+
+### 1. Prasyarat
+- **Node.js** `20.19+` / `22+` / `24+`
+- **FFmpeg & FFprobe** tersedia di `PATH`
+
+### 2. Preview Interaktif & Render di Remotion Studio
+Masuk ke folder template yang ingin digunakan (misalnya `moth-to-a-flame-interactive-pov`):
+
+```bash
+cd moth-to-a-flame-interactive-pov
+npm install
+
+# Buka preview interaktif di browser (timeline scrubber, inspect layer)
+npm run dev
+
+# Cek tipe TypeScript sebelum render
+npx tsc --noEmit
+
+# Render 1 frame QA (contoh frame ke-84)
+npx remotion still src/index.ts MothToAFlameInteractivePOV qa-frame.png --frame=84
+
+# Render video mentah penuh
+npx remotion render src/index.ts MothToAFlameInteractivePOV raw.mp4 --codec=h264 --pixel-format=yuv420p --crf=20 --audio-codec=aac --audio-bitrate=192k
+```
+
+### 3. Mastering Akhir Standar Instagram & GitHub (BT.709 + Faststart)
+Normalisasikan hasil render Remotion agar warna akurat di iOS/Android dan streaming langsung terbuka tanpa buffering:
+
+```bash
+ffmpeg -y -i raw.mp4 \
+  -vf "scale=in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p" \
+  -c:v libx264 -profile:v high -level:v 4.1 -pix_fmt yuv420p \
+  -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -crf 20 -preset medium -movflags +faststart -c:a copy Output-IG.mp4
+```
+
+---
+
+## Standar Safe Zone & Mastering
+
+| Parameter | Spesifikasi Baku Workspace | Tujuan |
+| :--- | :--- | :--- |
+| **Resolusi Kanvas** | `1080 × 1920` (Vertikal `9:16`) | Native full-screen Instagram Reels &amp; Story |
+| **IG Story Safe Zone** | `y = 250px` s.d. `y = 1660px` | Bebas dari overlay profil atas &amp; kolom balas bawah |
+| **Video Codec &amp; Warna** | `H.264 High Profile`, `yuv420p`, `BT.709` (`tv` range) | Anti *washed-out* dan anti gagal decode di HP |
+| **Streaming &amp; Audio** | `+faststart`, stereo `AAC 48 kHz` (`192 kbps`) | Putar instan dan suara jernih di speaker ponsel |
+| **Batas Ukuran File** | `< 45 MB` (di bawah batas peringatan 50 MB GitHub) | Mudah disimpan, di-push, dan diunduh ulang |
+
+---
+
+## Struktur Workspace
 
 ```text
 Video-Maker/
-├── moth-to-a-flame-interactive-pov/    # Midnight Flame Editorial & Interactive 3AM Phone POV (30 FPS, 1m55s) — SHM & The Weeknd
-├── negoro-angin-lagu-jadi-cerita/      # 2D Dutch Winter LDR Storytelling 30 FPS (2m04s) — Denny Caknan
-├── kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/ # 2D Romantic City Storytelling 30 FPS (2 Menit) — Nadhif Basalamah
-├── pulang-lagu-jadi-cerita/            # 2D Character Storytelling Klimaks 30 FPS (2 Menit) — For Revenge
-├── untuk-siapa-lagu-jadi-cerita/       # 2D Character Storytelling Full Song 30 FPS (3m10s) — For Revenge
-├── duka-lagu-jadi-cerita/              # 2D Character Storytelling 60 FPS (2 Menit) — Last Child
-├── pesawat-futuristic-indonesia/       # 3D Cel-Shaded Keraton Langit Nusantara 2099 (Remotion + Three.js)
-├── merry-christmas-lagu-jadi-cerita/   # 2D Character Storytelling — Bleachers
-├── serana-lagu-jadi-cerita/            # 2D Character Storytelling — For Revenge
-├── arak-arakan-wisudawan-cinematic/    # 35mm Anamorphic Phonk Cinema Montage 60 FPS
-├── merry-christmas-music-ui/           # Multi-UI Music Visualizer 60 FPS
-├── die-for-you-typography/             # 3D Code-Editor Kinetic Typography
-├── Typography Konten/                  # Referensi gaya kinetic typography
-├── Kinetic Typography/                 # Referensi gaya kinetic typography
-├── Music UI Ala AE/                    # Referensi gaya Music UI
-├── PMV Birthday/                       # Referensi gaya PMV montage
-├── AGENTS.md                           # Panduan produksi & standar render workspace
-└── README.md                           # Katalog video & dokumentasi repository
+├── docs/                                        # Hero banner SVG & galeri preview README
+│   ├── banner.svg
+│   └── previews/
+├── moth-to-a-flame-interactive-pov/             # Midnight Flame Editorial & Interactive 3AM POV (30 FPS, 1m55s)
+├── negoro-angin-lagu-jadi-cerita/               # 2D Dutch Winter LDR Storytelling (30 FPS, 2m04s)
+├── kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/  # 2D Romantic City Storytelling (30 FPS, 2m00s)
+├── pulang-lagu-jadi-cerita/                     # 2D Character Storytelling Klimaks (30 FPS, 2m00s)
+├── untuk-siapa-lagu-jadi-cerita/                # 2D Character Storytelling Full Song (30 FPS, 3m10s)
+├── duka-lagu-jadi-cerita/                       # 2D Character Storytelling (60 FPS, 2m00s)
+├── pesawat-futuristic-indonesia/                # 3D Cel-Shaded Keraton Langit Nusantara 2099 (Three.js + TTS)
+├── merry-christmas-lagu-jadi-cerita/            # 2D Winter-Noir Storytelling (30 FPS, 59.5s)
+├── serana-lagu-jadi-cerita/                     # 2D Character Storytelling (30 FPS, 60s)
+├── arak-arakan-wisudawan-cinematic/             # 35mm Anamorphic Phonk Cinema Montage (60 FPS, 32.5s)
+├── merry-christmas-music-ui/                    # Multi-UI Music Visualizer ala AE (60 FPS, 28s)
+├── die-for-you-typography/                      # 3D Code-Editor Kinetic Typography (30 FPS, 30s)
+├── AGENTS.md                                    # Aturan produksi & QA standar studio
+└── README.md                                    # Dokumentasi & katalog studio
 ```
 
-## Menjalankan Preview & Render Ulang
+---
 
-Masuk ke salah satu folder project (contoh `pesawat-futuristic-indonesia`), lalu jalankan:
-
-```bash
-npm install
-npm run dev          # Preview interaktif di Remotion Studio
-npx remotion render  # Render ulang video ke MP4
-```
+<div align="center">
+  <sub>Dibangun dengan Remotion, React, Three.js, dan FFmpeg • Standar produksi terdokumentasi di <a href="./AGENTS.md">AGENTS.md</a></sub>
+</div>
