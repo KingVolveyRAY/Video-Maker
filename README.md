@@ -247,7 +247,7 @@ Video-Maker/
 ├── docs/                                        # Hero banner SVG & galeri preview README
 │   ├── banner.svg
 │   └── previews/
-├── snooze-sza-lofi-story/                       # 90s Lofi Golden-Hour R&B Anime Story (60 FPS, 1m17s) — SZA
+├── snooze-sza-lofi-story/                       # 90s Lofi Golden-Hour R&B Anime Story (60 FPS, 1m17s) - SZA
 ├── moth-to-a-flame-interactive-pov/             # Webtoon Editorial Story + Interactive 3AM POV (30 FPS, 1m55s)
 ├── negoro-angin-lagu-jadi-cerita/               # 2D Dutch Winter LDR Storytelling (30 FPS, 2m04s)
 ├── kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/  # 2D Romantic City Storytelling (30 FPS, 2m00s)
