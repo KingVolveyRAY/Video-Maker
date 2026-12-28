@@ -41,7 +41,7 @@ Setiap konten diproduksi menggunakan gaya visual yang dibedakan agar *feed* Inst
         <img src="./docs/previews/01-interactive-pov.jpg" alt="Interactive 3AM Phone POV" width="100%" />
       </a>
       <br />
-      <b>Interactive 3AM POV</b><br />
+      <b>Webtoon Story + 3AM POV</b><br />
       <sub><i>Moth To A Flame</i> (18 Babak Cepat)</sub>
     </td>
     <td align="center" width="25%">
@@ -79,7 +79,7 @@ Repository ini berfungsi sebagai **modular content maker**: setiap folder proyek
 
 | Mode / Engine | Karakter Visual & Hook | Ritme & Audio Sync | Contoh Project Aktif |
 | :--- | :--- | :--- | :--- |
-| **1. Midnight Editorial & Interactive POV** | *Dark crimson-amber noir*, tipografi `Syne` + `Instrument Serif`, simulasi iPhone UI interaktif (*Incoming Call*, *IG Poll*, *Hidden Album*, *Unsent Draft*, *Dual ECG*) | Transisi cepat tiap 2–4 detik, 12-band FFT per frame sinkron 120 BPM | [`moth-to-a-flame-interactive-pov/`](./moth-to-a-flame-interactive-pov/) |
+| **1. Webtoon Editorial Story + Interactive POV** | Karakter bergaya *Webtoon / Anime Editorial* (**Sera, Bima, Raka**) dengan *crimson-amber rim light* dipadukan UI melayang (*IG Poll*, *Split-Screen Call*, *Hidden Polaroid*, *Unsent Draft*, *Dual ECG*) | Transisi cepat tiap 3–8 detik tanpa jeda diam, 12-band FFT per frame sinkron 120 BPM | [`moth-to-a-flame-interactive-pov/`](./moth-to-a-flame-interactive-pov/) |
 | **2. 2D Character Storytelling** | Ilustrasi karakter 2D bercerita lintas babak kontinu tanpa *jump cut*, karaoke per kata + terjemahan Indonesia | Kamera & partikel kontinu berbasis `globalSec`, transisi *cubic dissolve* | [`negoro-angin-lagu-jadi-cerita/`](./negoro-angin-lagu-jadi-cerita/), [`kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/`](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/) |
 | **3. 3D Cel-Shaded Cinema** | Mecha & pesawat tempur 3D bergaya anime/cel-shaded di `@remotion/three`, *voice acting* multi-karakter TTS, skor orkestra | *Camera rig* sinematik + subtitle drama layar lebar | [`pesawat-futuristic-indonesia/`](./pesawat-futuristic-indonesia/) |
 | **4. 35mm Anamorphic Montage** | *Velocity edits*, *dynamic letterbox*, panel triptych 2/3 layar, dan *beat-locked cuts* dari rekaman asli | 60 FPS *beat-locked* dengan inspeksi CFR & rotasi `ffprobe` | [`arak-arakan-wisudawan-cinematic/`](./arak-arakan-wisudawan-cinematic/) |
@@ -111,7 +111,7 @@ Seluruh file di bawah sudah melalui normalisasi `H.264 High Profile`, `yuv420p`,
 
 | # | Judul & Link Download | Engine / Gaya Visual | Durasi | FPS | Ukuran |
 | :-: | :--- | :--- | :-: | :-: | :-: |
-| 1 | **[Moth-To-A-Flame-Interactive-POV-IG.mp4](./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Midnight Flame Editorial & Interactive 3AM Phone POV (18 Babak) | 115.0 dtk | 30 | 35.4 MB |
+| 1 | **[Moth-To-A-Flame-Interactive-POV-IG.mp4](./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Webtoon Editorial Character Story + 3AM Interactive POV (18 Babak) | 115.0 dtk | 30 | 32.5 MB |
 | 2 | **[Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4](./negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4)** | 2D Dutch Winter LDR Storytelling (8 Adegan) | 124.0 dtk | 30 | 37.6 MB |
 | 3 | **[Kota-Ini-Tak-Sama-Tanpamu-IG.mp4](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/Kota-Ini-Tak-Sama-Tanpamu-IG.mp4)** | 2D Romantic City Storytelling (8 Adegan) | 120.0 dtk | 30 | 36.9 MB |
 | 4 | **[Pulang-Lagu-Jadi-Cerita-IG.mp4](./pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
@@ -132,11 +132,11 @@ Seluruh file di bawah sudah melalui normalisasi `H.264 High Profile`, `yuv420p`,
 ## Arsip Detail Produksi
 
 <details open>
-<summary><b>1. Midnight Flame Editorial &amp; Interactive 3AM Phone POV (1 Project)</b></summary>
+<summary><b>1. Webtoon Editorial Character Story + Interactive 3AM POV (1 Project)</b></summary>
 <br />
 
 - **Swedish House Mafia &amp; The Weeknd - Moth To A Flame** (`moth-to-a-flame-interactive-pov/`)  
-  Format IG Reels *high-retention* berdurasi 115 detik (`3.450 frame` @ 30 FPS) dalam 18 babak cepat tanpa jeda statis, ditenagai ekstraksi 12-band FFT 120 BPM. Dibuka hook 0-detik *"POV: dia pacar sempurna... tapi jam 2 pagi masih cari kamu"*, melaju ke kartu *Green Flag* yang retak oleh ngengat api, *IG Story Poll* interaktif, panggilan `02:47 AM` (*slide-to-answer* + spektrum suara aktif), *FaceID Hidden Album (47)* &amp; swipe Polaroid, *Unsent Draft* yang diketik lalu dihapus huruf demi huruf, *Dual ECG 68 vs 146 BPM*, radar lokasi `0.00 KM`, *24-bar Radial Flame EQ* saat synth drop, hingga prompt penutup *"Be honest. Who just crossed your mind?"*.
+  Evolusi *Lagu Jadi Cerita* berkarakter bergaya **Webtoon / Anime Editorial** berdurasi 115 detik (`3.450 frame` @ 30 FPS) dalam 18 babak cerita cepat tanpa adegan diam 10 detik, sinkron 12-band FFT 120 BPM. Mengisahkan cinta segitiga **Sera**, **Bima** (*pacar green flag*), dan **Raka** (*masa lalu*): mulai dari kencan kafe berbingkai hook *"POV: dia dapet pacar green flag... tapi hatinya masih di masa lalu"*, mata Sera yang melirik chat Raka, sorakan teman + *IG Poll* melayang, kamar pukul `02:47 AM` saat Bima tertidur, menyelinap ke balkon (*slide-to-answer*) hingga *split-screen* telepon berbisik bersama Raka, membuka *FaceID Hidden Album (47)* berisi Polaroid kenangan berdua, menangis di kaca hujan sambil mengetik lalu menghapus draft chat, terbelah antara Bima (`68 BPM`) vs Raka (`151 BPM`), berlari ke rooftop, pelukan hangat di bawah sinar gerhana, hingga *synth drop* FFT berlatar karakter yang ditutup prompt *"Be honest. Who just crossed your mind?"*.
 
 </details>
 

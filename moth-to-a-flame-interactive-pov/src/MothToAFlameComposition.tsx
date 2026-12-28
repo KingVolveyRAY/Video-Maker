@@ -160,11 +160,18 @@ export const MothToAFlameComposition: React.FC = () => {
       {/* Continuous global rising embers + chorus/drop flashes */}
       <GlobalFlameAtmosphere globalSec={globalSec} />
 
-      {/* Crisp obsidian edge vignette */}
+      {/* Crisp obsidian edge vignette + smooth lower cinematic feather behind lyrics */}
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(4, 3, 4, 0.56) 100%)",
+            "linear-gradient(180deg, rgba(7,6,7,0.45) 0%, rgba(7,6,7,0) 16%, rgba(7,6,7,0) 64%, rgba(7,6,7,0.68) 74%, rgba(7,6,7,0.96) 84%)",
+          pointerEvents: "none",
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          background:
+            "radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 58%, rgba(4, 3, 4, 0.52) 100%)",
           pointerEvents: "none",
         }}
       />
