@@ -4,11 +4,10 @@ import { FONTS } from "../fonts";
 import { DROP_FRAME, TOTAL_FRAMES } from "../data/montageSchedule";
 
 /**
- * Centered title for Act 1 & Act 2 (0.00s - 13.52s):
- *   ONE YEAR
- *   COUNTLESS MEMORIES
- *   2026
- * Matches reference-2026-in-frames.mp4 exact hierarchy, crimson accent, and gentle fade before the drop.
+ * Exact 1:1 recreation of reference-2026-in-frames.mp4 title typography:
+ *   ONE YEAR            (crisp spaced bold white geometric sans)
+ *   COUNTLESS MEMORIES  (bright pure crimson bold uppercase sans)
+ *   2026                (wide chunky ExtraBlack Montserrat numerals with tight tracking)
  */
 export const IntroTitleOverlay: React.FC = () => {
   const frame = useCurrentFrame();
@@ -17,21 +16,19 @@ export const IntroTitleOverlay: React.FC = () => {
     return null;
   }
 
-  const fadeIn = interpolate(frame, [2, 30], [0, 1], {
+  const fadeIn = interpolate(frame, [2, 28], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
 
-  // Reference subtly dims right as the room hits the 13.5s orchestral boom
-  const fadeOut = interpolate(frame, [DROP_FRAME - 28, DROP_FRAME - 2], [1, 0], {
+  const fadeOut = interpolate(frame, [DROP_FRAME - 24, DROP_FRAME - 2], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.in(Easing.cubic),
   });
 
-  // Gentle micro-scale breath during the initial reveal, rock-steady while readable
-  const scale = interpolate(frame, [0, 32], [0.94, 1], {
+  const scale = interpolate(frame, [0, 30], [0.95, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
@@ -45,7 +42,7 @@ export const IntroTitleOverlay: React.FC = () => {
         justifyContent: "center",
         alignItems: "center",
         pointerEvents: "none",
-        zIndex: 40,
+        zIndex: 45,
       }}
     >
       <div
@@ -56,19 +53,19 @@ export const IntroTitleOverlay: React.FC = () => {
           textAlign: "center",
           opacity,
           transform: `scale(${scale})`,
-          marginTop: -12,
+          marginTop: -6,
         }}
       >
         <div
           style={{
             fontFamily: FONTS.sans,
-            fontWeight: 500,
-            fontSize: 16,
-            letterSpacing: "0.42em",
-            color: "rgba(255, 255, 255, 0.94)",
+            fontWeight: 700,
+            fontSize: 18,
+            letterSpacing: "0.32em",
+            color: "#ffffff",
             textTransform: "uppercase",
-            textShadow: "0 2px 14px rgba(0, 0, 0, 0.9)",
-            marginBottom: 4,
+            textShadow: "0 2px 14px rgba(0, 0, 0, 0.92)",
+            marginBottom: 2,
           }}
         >
           ONE YEAR
@@ -77,27 +74,27 @@ export const IntroTitleOverlay: React.FC = () => {
           style={{
             fontFamily: FONTS.sans,
             fontWeight: 800,
-            fontSize: 22,
-            letterSpacing: "0.26em",
-            color: "#e62435",
+            fontSize: 25,
+            letterSpacing: "0.14em",
+            color: "#ff1616",
             textTransform: "uppercase",
             textShadow:
-              "0 2px 18px rgba(0, 0, 0, 0.95), 0 0 24px rgba(230, 36, 53, 0.55)",
-            marginBottom: -8,
+              "0 2px 16px rgba(0, 0, 0, 0.96), 0 0 22px rgba(255, 22, 22, 0.5)",
+            marginBottom: -12,
           }}
         >
           COUNTLESS MEMORIES
         </div>
         <div
           style={{
-            fontFamily: FONTS.display,
-            fontWeight: 700,
-            fontSize: 112,
+            fontFamily: FONTS.sans,
+            fontWeight: 900,
+            fontSize: 108,
             lineHeight: 0.96,
-            letterSpacing: "0.02em",
+            letterSpacing: "-0.055em",
             color: "#ffffff",
             textShadow:
-              "0 6px 32px rgba(0, 0, 0, 0.92), 0 2px 8px rgba(0, 0, 0, 0.85)",
+              "0 6px 32px rgba(0, 0, 0, 0.94), 0 2px 10px rgba(0, 0, 0, 0.88)",
           }}
         >
           2026
@@ -108,37 +105,36 @@ export const IntroTitleOverlay: React.FC = () => {
 };
 
 /**
- * Centered title for Act 3 & Act 4 (13.90s - 28.10s):
- *   Thank   (delicate white cursive script)
- *      YOU  (classic uppercase serif offset slightly down-right)
- * Exact visual match to reference-2026-in-frames.mp4.
+ * Exact 1:1 recreation of reference-2026-in-frames.mp4 montage & outro title:
+ *   Thank   (delicate flowing cursive script)
+ *      YOU  (classic uppercase serif tucked slightly down-right)
  */
 export const ThankYouOverlay: React.FC = () => {
   const frame = useCurrentFrame();
 
-  if (frame < 832) {
+  if (frame < 830) {
     return null;
   }
 
-  const thankIn = interpolate(frame, [834, 862], [0, 1], {
+  const thankIn = interpolate(frame, [832, 860], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
 
-  const youIn = interpolate(frame, [848, 876], [0, 1], {
+  const youIn = interpolate(frame, [846, 874], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
 
-  const thankY = interpolate(frame, [834, 862], [12, 0], {
+  const thankY = interpolate(frame, [832, 860], [12, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
 
-  const youY = interpolate(frame, [848, 876], [10, 0], {
+  const youY = interpolate(frame, [846, 874], [10, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
@@ -161,7 +157,7 @@ export const ThankYouOverlay: React.FC = () => {
         justifyContent: "center",
         alignItems: "center",
         pointerEvents: "none",
-        zIndex: 50,
+        zIndex: 55,
       }}
     >
       <div
@@ -183,11 +179,10 @@ export const ThankYouOverlay: React.FC = () => {
             fontSize: 92,
             lineHeight: 0.9,
             color: "#ffffff",
-            letterSpacing: "0.01em",
             opacity: thankIn,
             transform: `translate3d(-24px, ${thankY}px, 0)`,
             textShadow:
-              "0 4px 28px rgba(0, 0, 0, 0.92), 0 1px 10px rgba(0, 0, 0, 0.85), 0 0 24px rgba(255, 255, 255, 0.28)",
+              "0 4px 28px rgba(0, 0, 0, 0.94), 0 1px 10px rgba(0, 0, 0, 0.88), 0 0 24px rgba(255, 255, 255, 0.28)",
           }}
         >
           Thank
@@ -196,7 +191,7 @@ export const ThankYouOverlay: React.FC = () => {
           style={{
             fontFamily: FONTS.serif,
             fontWeight: 500,
-            fontSize: 52,
+            fontSize: 50,
             lineHeight: 0.95,
             letterSpacing: "0.14em",
             color: "#ffffff",

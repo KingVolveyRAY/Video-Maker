@@ -6,86 +6,108 @@ export interface MontageCue {
   /** End frame at 60fps (exclusive) */
   readonly end: number;
   readonly layout: MontageLayout;
-  /** 1 photo for 'full', 2 for 'split-*', 3 for 'triptych' */
-  readonly photos: readonly string[];
-  /** Optional warm / teal / neutral cinema grade accent */
+  /** Media IDs from MEDIA (mix of real 60fps video clips v01..v30 + highlight photos p01..p56) */
+  readonly items: readonly string[];
+  /** Cinema grade accent */
   readonly grade: "warm" | "teal" | "golden" | "cinema";
 }
 
-/**
- * Exact beat-locked montage schedule aligned to spectral flux onsets of recap-audio.mp3
- * Drop hits at frame 811 (13.51s), final bokeh memory begins at frame 1557 (25.95s).
- * Alternates full-frame hero moments, 3-column staggered triptychs, and 2-column splits
- * matching the exact pacing and visual grammar of reference-2026-in-frames.mp4.
- */
-export const DROP_FRAME = 811; // 13.517s
-export const OUTRO_START_FRAME = 1557; // 25.950s
+export const DROP_FRAME = 811; // 13.517s exact orchestral boom
+export const OUTRO_START_FRAME = 1557; // 25.950s live bokeh video outro
 export const TOTAL_FRAMES = 1686; // 28.100s @ 60fps
 
+/**
+ * 74 hyper-dynamic beat-locked cues (f811 - f1557, 13.52s - 25.95s)
+ * Mirrors the exact lightning-fast staggered video + photo rhythm of reference-2026-in-frames.mp4.
+ * Every video clip plays live 60fps motion; consecutive triptychs flip individual columns out-of-phase.
+ */
 export const MONTAGE_CUES: readonly MontageCue[] = [
-  // 13.51s - 14.00s: Massive orchestral drop impact (two punchy full-frame openers)
-  { start: 811, end: 827, layout: "full", photos: ["p15"], grade: "teal" },
-  { start: 827, end: 840, layout: "full", photos: ["p17"], grade: "warm" },
+  // 13.52s - 14.00s: Massive drop impact (2 live wide video punches)
+  { start: 811, end: 824, layout: "full", items: ["v01"], grade: "teal" },
+  { start: 824, end: 836, layout: "full", items: ["v13"], grade: "warm" },
 
-  // 14.00s - 15.01s: "Thank YOU" enters over fast staggered split + triptych cascade
-  { start: 840, end: 853, layout: "split-1-2", photos: ["p08", "p18"], grade: "golden" },
-  { start: 853, end: 868, layout: "triptych", photos: ["p03", "p11", "p05"], grade: "cinema" },
-  { start: 868, end: 880, layout: "triptych", photos: ["p03", "p12", "p05"], grade: "warm" },
-  { start: 880, end: 891, layout: "triptych", photos: ["p01", "p12", "p06"], grade: "teal" },
-  { start: 891, end: 901, layout: "split-2-1", photos: ["p13", "p04"], grade: "cinema" },
+  // 13.93s - 15.00s: "Thank YOU" enters over fast staggered live-video splits & triptychs
+  { start: 836, end: 846, layout: "split-1-2", items: ["v04", "v15"], grade: "golden" },
+  { start: 846, end: 856, layout: "triptych", items: ["v04", "v14", "v22"], grade: "cinema" },
+  { start: 856, end: 866, layout: "triptych", items: ["p03", "v14", "v22"], grade: "warm" },
+  { start: 866, end: 876, layout: "triptych", items: ["p03", "v19", "v05"], grade: "teal" },
+  { start: 876, end: 886, layout: "triptych", items: ["v18", "v19", "v05"], grade: "golden" },
+  { start: 886, end: 896, layout: "split-2-1", items: ["p30", "v30"], grade: "warm" },
 
-  // 15.01s - 16.43s: High-energy triptych & full-frame accent wave
-  { start: 901, end: 919, layout: "full", photos: ["p01"], grade: "warm" },
-  { start: 919, end: 935, layout: "triptych", photos: ["p09", "p05", "p17"], grade: "teal" },
-  { start: 935, end: 951, layout: "triptych", photos: ["p09", "p10", "p17"], grade: "golden" },
-  { start: 951, end: 967, layout: "triptych", photos: ["p20", "p10", "p03"], grade: "warm" },
-  { start: 967, end: 986, layout: "full", photos: ["p16"], grade: "cinema" },
+  // 14.93s - 16.30s: High-velocity live-video cascade
+  { start: 896, end: 908, layout: "full", items: ["v17"], grade: "warm" },
+  { start: 908, end: 918, layout: "triptych", items: ["v12", "p05", "v20"], grade: "teal" },
+  { start: 918, end: 928, layout: "triptych", items: ["v12", "v26", "v20"], grade: "golden" },
+  { start: 928, end: 938, layout: "triptych", items: ["v11", "v26", "p26"], grade: "cinema" },
+  { start: 938, end: 948, layout: "triptych", items: ["v11", "v29", "p26"], grade: "warm" },
+  { start: 948, end: 960, layout: "split-1-2", items: ["v28", "v08"], grade: "teal" },
+  { start: 960, end: 974, layout: "full", items: ["p22"], grade: "golden" },
 
-  // 16.43s - 18.04s: Crisp 2-panel & staggered 3-panel rhythm
-  { start: 986, end: 1003, layout: "split-1-2", photos: ["p06", "p19"], grade: "warm" },
-  { start: 1003, end: 1019, layout: "triptych", photos: ["p06", "p08", "p14"], grade: "teal" },
-  { start: 1019, end: 1032, layout: "triptych", photos: ["p04", "p08", "p14"], grade: "golden" },
-  { start: 1032, end: 1044, layout: "triptych", photos: ["p04", "p18", "p11"], grade: "cinema" },
-  { start: 1044, end: 1059, layout: "full", photos: ["p08"], grade: "teal" },
-  { start: 1059, end: 1070, layout: "split-2-1", photos: ["p20", "p07"], grade: "warm" },
-  { start: 1070, end: 1083, layout: "triptych", photos: ["p12", "p05", "p01"], grade: "golden" },
+  // 16.23s - 17.70s: Fast staggered column flips mixing real videos & highlight portraits
+  { start: 974, end: 984, layout: "triptych", items: ["v09", "p47", "v04"], grade: "cinema" },
+  { start: 984, end: 994, layout: "triptych", items: ["v09", "v14", "v04"], grade: "warm" },
+  { start: 994, end: 1004, layout: "triptych", items: ["p54", "v14", "v16"], grade: "teal" },
+  { start: 1004, end: 1014, layout: "split-2-1", items: ["v02", "p31"], grade: "golden" },
+  { start: 1014, end: 1024, layout: "triptych", items: ["v22", "v10", "p06"], grade: "cinema" },
+  { start: 1024, end: 1034, layout: "triptych", items: ["v22", "v25", "p06"], grade: "warm" },
+  { start: 1034, end: 1046, layout: "full", items: ["v03"], grade: "teal" },
+  { start: 1046, end: 1058, layout: "split-half", items: ["v05", "p41"], grade: "golden" },
 
-  // 18.04s - 19.96s: Rapid orchestral string climb (dense triptych flips)
-  { start: 1083, end: 1098, layout: "triptych", photos: ["p12", "p15", "p01"], grade: "cinema" },
-  { start: 1098, end: 1111, layout: "triptych", photos: ["p10", "p15", "p03"], grade: "warm" },
-  { start: 1111, end: 1124, layout: "full", photos: ["p19"], grade: "golden" },
-  { start: 1124, end: 1135, layout: "triptych", photos: ["p06", "p17", "p09"], grade: "teal" },
-  { start: 1135, end: 1147, layout: "triptych", photos: ["p06", "p11", "p09"], grade: "warm" },
-  { start: 1147, end: 1158, layout: "triptych", photos: ["p08", "p11", "p04"], grade: "cinema" },
-  { start: 1158, end: 1172, layout: "split-half", photos: ["p05", "p13"], grade: "golden" },
-  { start: 1172, end: 1185, layout: "triptych", photos: ["p18", "p03", "p20"], grade: "warm" },
-  { start: 1185, end: 1197, layout: "triptych", photos: ["p18", "p12", "p20"], grade: "teal" },
+  // 17.63s - 19.20s: Rapid orchestral string climb (dense triptych video flips)
+  { start: 1058, end: 1068, layout: "triptych", items: ["p51", "v19", "v07"], grade: "warm" },
+  { start: 1068, end: 1078, layout: "triptych", items: ["p51", "v19", "v30"], grade: "cinema" },
+  { start: 1078, end: 1088, layout: "triptych", items: ["v18", "p11", "v30"], grade: "teal" },
+  { start: 1088, end: 1098, layout: "triptych", items: ["v18", "v12", "p45"], grade: "golden" },
+  { start: 1098, end: 1110, layout: "full", items: ["p01"], grade: "warm" },
+  { start: 1110, end: 1120, layout: "split-1-2", items: ["v26", "v15"], grade: "teal" },
+  { start: 1120, end: 1130, layout: "triptych", items: ["v04", "p46", "v20"], grade: "cinema" },
+  { start: 1130, end: 1140, layout: "triptych", items: ["v04", "v28", "v20"], grade: "warm" },
+  { start: 1140, end: 1152, layout: "triptych", items: ["p55", "v28", "v29"], grade: "golden" },
 
-  // 19.96s - 22.00s: Mid-section dynamic pulse (full-frame accents + wide splits)
-  { start: 1197, end: 1214, layout: "full", photos: ["p12"], grade: "cinema" },
-  { start: 1214, end: 1234, layout: "split-1-2", photos: ["p04", "p14"], grade: "teal" },
-  { start: 1234, end: 1250, layout: "triptych", photos: ["p01", "p06", "p10"], grade: "warm" },
-  { start: 1250, end: 1266, layout: "triptych", photos: ["p01", "p08", "p10"], grade: "golden" },
-  { start: 1266, end: 1288, layout: "full", photos: ["p13"], grade: "cinema" },
-  { start: 1288, end: 1303, layout: "triptych", photos: ["p07", "p17", "p05"], grade: "warm" },
-  { start: 1303, end: 1318, layout: "triptych", photos: ["p11", "p17", "p05"], grade: "teal" },
+  // 19.20s - 20.80s: Dynamic pulse (live videos + iconic campus/trip frames)
+  { start: 1152, end: 1164, layout: "full", items: ["v08"], grade: "cinema" },
+  { start: 1164, end: 1174, layout: "triptych", items: ["v14", "p08", "v11"], grade: "teal" },
+  { start: 1174, end: 1184, layout: "triptych", items: ["v14", "v22", "v11"], grade: "warm" },
+  { start: 1184, end: 1194, layout: "triptych", items: ["p27", "v22", "v09"], grade: "golden" },
+  { start: 1194, end: 1206, layout: "split-2-1", items: ["p44", "v16"], grade: "cinema" },
+  { start: 1206, end: 1218, layout: "full", items: ["p30"], grade: "golden" },
+  { start: 1218, end: 1228, layout: "triptych", items: ["v05", "p40", "v19"], grade: "warm" },
+  { start: 1228, end: 1238, layout: "triptych", items: ["v05", "v10", "v19"], grade: "teal" },
+  { start: 1238, end: 1248, layout: "triptych", items: ["p33", "v10", "v18"], grade: "cinema" },
 
-  // 22.00s - 24.11s: Emotional build-up toward final crescendo
-  { start: 1318, end: 1335, layout: "split-2-1", photos: ["p16", "p03"], grade: "golden" },
-  { start: 1335, end: 1351, layout: "triptych", photos: ["p09", "p20", "p06"], grade: "warm" },
-  { start: 1351, end: 1367, layout: "triptych", photos: ["p09", "p18", "p06"], grade: "cinema" },
-  { start: 1367, end: 1390, layout: "full", photos: ["p20"], grade: "warm" },
-  { start: 1390, end: 1408, layout: "split-1-2", photos: ["p05", "p15"], grade: "teal" },
-  { start: 1408, end: 1420, layout: "triptych", photos: ["p04", "p01", "p12"], grade: "golden" },
-  { start: 1420, end: 1432, layout: "triptych", photos: ["p04", "p08", "p12"], grade: "warm" },
-  { start: 1432, end: 1447, layout: "full", photos: ["p14"], grade: "cinema" },
+  // 20.80s - 22.40s: Second peak drive
+  { start: 1248, end: 1260, layout: "full", items: ["v15"], grade: "teal" },
+  { start: 1260, end: 1270, layout: "split-1-2", items: ["v30", "v01"], grade: "warm" },
+  { start: 1270, end: 1280, layout: "triptych", items: ["v12", "p42", "v26"], grade: "golden" },
+  { start: 1280, end: 1290, layout: "triptych", items: ["v12", "v29", "v26"], grade: "cinema" },
+  { start: 1290, end: 1300, layout: "triptych", items: ["p56", "v29", "v07"], grade: "warm" },
+  { start: 1300, end: 1312, layout: "split-half", items: ["v04", "v17"], grade: "teal" },
+  { start: 1312, end: 1324, layout: "full", items: ["p48"], grade: "golden" },
+  { start: 1324, end: 1334, layout: "triptych", items: ["v20", "p12", "v25"], grade: "cinema" },
+  { start: 1334, end: 1344, layout: "triptych", items: ["v20", "v28", "v25"], grade: "warm" },
 
-  // 24.11s - 25.95s: Final exhilarating burst right into the 25.95s bokeh climax!
-  { start: 1447, end: 1464, layout: "triptych", photos: ["p10", "p03", "p19"], grade: "warm" },
-  { start: 1464, end: 1480, layout: "triptych", photos: ["p10", "p11", "p19"], grade: "teal" },
-  { start: 1480, end: 1492, layout: "split-half", photos: ["p06", "p17"], grade: "golden" },
-  { start: 1492, end: 1512, layout: "full", photos: ["p11"], grade: "warm" },
-  { start: 1512, end: 1525, layout: "triptych", photos: ["p08", "p05", "p18"], grade: "cinema" },
-  { start: 1525, end: 1538, layout: "triptych", photos: ["p08", "p16", "p04"], grade: "golden" },
-  { start: 1538, end: 1557, layout: "triptych", photos: ["p01", "p15", "p20"], grade: "warm" },
+  // 22.40s - 24.10s: Emotional build-up toward final crescendo
+  { start: 1344, end: 1354, layout: "triptych", items: ["p05", "v28", "v14"], grade: "teal" },
+  { start: 1354, end: 1366, layout: "full", items: ["v02"], grade: "warm" },
+  { start: 1366, end: 1376, layout: "split-2-1", items: ["p15", "v22"], grade: "golden" },
+  { start: 1376, end: 1386, layout: "triptych", items: ["v11", "p49", "v05"], grade: "cinema" },
+  { start: 1386, end: 1396, layout: "triptych", items: ["v11", "v18", "v05"], grade: "warm" },
+  { start: 1396, end: 1406, layout: "triptych", items: ["v09", "v18", "p54"], grade: "teal" },
+  { start: 1406, end: 1418, layout: "full", items: ["v13"], grade: "golden" },
+  { start: 1418, end: 1428, layout: "split-1-2", items: ["p26", "p16"], grade: "cinema" },
+  { start: 1428, end: 1438, layout: "triptych", items: ["v19", "v04", "p47"], grade: "warm" },
+  { start: 1438, end: 1448, layout: "triptych", items: ["v19", "v12", "p47"], grade: "teal" },
+
+  // 24.10s - 25.95s: Final exhilarating rapid-fire burst into live bokeh crowd finale!
+  { start: 1448, end: 1458, layout: "triptych", items: ["v16", "v12", "v30"], grade: "golden" },
+  { start: 1458, end: 1468, layout: "full", items: ["p41"], grade: "warm" },
+  { start: 1468, end: 1478, layout: "triptych", items: ["v26", "p03", "v20"], grade: "cinema" },
+  { start: 1478, end: 1488, layout: "triptych", items: ["v26", "v14", "v20"], grade: "teal" },
+  { start: 1488, end: 1498, layout: "triptych", items: ["p31", "v14", "v29"], grade: "warm" },
+  { start: 1498, end: 1508, layout: "split-half", items: ["v03", "p20"], grade: "golden" },
+  { start: 1508, end: 1518, layout: "triptych", items: ["v22", "v05", "p51"], grade: "cinema" },
+  { start: 1518, end: 1528, layout: "triptych", items: ["v22", "v28", "v04"], grade: "warm" },
+  { start: 1528, end: 1538, layout: "full", items: ["v01"], grade: "golden" },
+  { start: 1538, end: 1547, layout: "triptych", items: ["v14", "p22", "v19"], grade: "teal" },
+  { start: 1547, end: 1557, layout: "triptych", items: ["v05", "p30", "v12"], grade: "warm" },
 ];

@@ -4,170 +4,23 @@ import {
   Easing,
   Img,
   OffthreadVideo,
+  Sequence,
   interpolate,
   random,
   staticFile,
   useCurrentFrame,
 } from "remotion";
-import { ALL_PHOTO_IDS, PHOTOS } from "../data/photos";
 import { DROP_FRAME } from "../data/montageSchedule";
 
-interface WallTileSpec {
-  readonly id: string;
-  readonly photoPool: readonly string[];
-  readonly cycleFrames: number;
-  readonly phaseOffset: number;
-  readonly glowColor: string;
-}
-
-// 4 columns x 4 rows = 16 living illuminated frames on the left angled 3D wall
-const LEFT_WALL_TILES: readonly WallTileSpec[] = [
-  { id: "L00", photoPool: ["p02", "p13", "p19"], cycleFrames: 168, phaseOffset: 10, glowColor: "rgba(96, 165, 250, 0.36)" },
-  { id: "L01", photoPool: ["p03", "p05", "p08"], cycleFrames: 192, phaseOffset: 54, glowColor: "rgba(251, 146, 60, 0.36)" },
-  { id: "L02", photoPool: ["p11", "p15", "p01"], cycleFrames: 156, phaseOffset: 98, glowColor: "rgba(56, 189, 248, 0.38)" },
-  { id: "L03", photoPool: ["p16", "p20", "p04"], cycleFrames: 174, phaseOffset: 24, glowColor: "rgba(192, 132, 252, 0.36)" },
-
-  { id: "L04", photoPool: ["p04", "p06", "p12"], cycleFrames: 180, phaseOffset: 30, glowColor: "rgba(192, 132, 252, 0.36)" },
-  { id: "L05", photoPool: ["p17", "p18", "p20"], cycleFrames: 162, phaseOffset: 76, glowColor: "rgba(251, 191, 36, 0.38)" },
-  { id: "L06", photoPool: ["p08", "p09", "p10"], cycleFrames: 174, phaseOffset: 120, glowColor: "rgba(34, 211, 238, 0.42)" },
-  { id: "L07", photoPool: ["p13", "p02", "p06"], cycleFrames: 166, phaseOffset: 42, glowColor: "rgba(244, 114, 182, 0.36)" },
-
-  { id: "L08", photoPool: ["p16", "p14", "p02"], cycleFrames: 198, phaseOffset: 44, glowColor: "rgba(96, 165, 250, 0.36)" },
-  { id: "L09", photoPool: ["p01", "p05", "p11"], cycleFrames: 150, phaseOffset: 88, glowColor: "rgba(244, 114, 182, 0.38)" },
-  { id: "L10", photoPool: ["p13", "p19", "p15"], cycleFrames: 186, phaseOffset: 18, glowColor: "rgba(59, 130, 246, 0.36)" },
-  { id: "L11", photoPool: ["p05", "p17", "p12"], cycleFrames: 172, phaseOffset: 108, glowColor: "rgba(251, 146, 60, 0.38)" },
-
-  { id: "L12", photoPool: ["p07", "p20", "p03"], cycleFrames: 168, phaseOffset: 62, glowColor: "rgba(251, 146, 60, 0.35)" },
-  { id: "L13", photoPool: ["p10", "p12", "p17"], cycleFrames: 178, phaseOffset: 105, glowColor: "rgba(45, 212, 191, 0.36)" },
-  { id: "L14", photoPool: ["p18", "p06", "p14"], cycleFrames: 164, phaseOffset: 24, glowColor: "rgba(250, 204, 21, 0.36)" },
-  { id: "L15", photoPool: ["p09", "p11", "p19"], cycleFrames: 184, phaseOffset: 70, glowColor: "rgba(56, 189, 248, 0.36)" },
-];
-
-// 4 columns x 4 rows = 16 living illuminated frames on the right angled 3D wall
-const RIGHT_WALL_TILES: readonly WallTileSpec[] = [
-  { id: "R00", photoPool: ["p15", "p16", "p08"], cycleFrames: 174, phaseOffset: 22, glowColor: "rgba(56, 189, 248, 0.38)" },
-  { id: "R01", photoPool: ["p05", "p03", "p06"], cycleFrames: 186, phaseOffset: 68, glowColor: "rgba(99, 102, 241, 0.36)" },
-  { id: "R02", photoPool: ["p20", "p01", "p13"], cycleFrames: 160, phaseOffset: 112, glowColor: "rgba(251, 146, 60, 0.38)" },
-  { id: "R03", photoPool: ["p11", "p14", "p19"], cycleFrames: 170, phaseOffset: 38, glowColor: "rgba(45, 212, 191, 0.36)" },
-
-  { id: "R04", photoPool: ["p12", "p11", "p09"], cycleFrames: 168, phaseOffset: 48, glowColor: "rgba(34, 211, 238, 0.40)" },
-  { id: "R05", photoPool: ["p19", "p17", "p14"], cycleFrames: 192, phaseOffset: 90, glowColor: "rgba(245, 158, 11, 0.38)" },
-  { id: "R06", photoPool: ["p04", "p07", "p05"], cycleFrames: 156, phaseOffset: 14, glowColor: "rgba(192, 132, 252, 0.36)" },
-  { id: "R07", photoPool: ["p02", "p18", "p10"], cycleFrames: 182, phaseOffset: 80, glowColor: "rgba(244, 114, 182, 0.36)" },
-
-  { id: "R08", photoPool: ["p18", "p02", "p10"], cycleFrames: 180, phaseOffset: 74, glowColor: "rgba(250, 204, 21, 0.36)" },
-  { id: "R09", photoPool: ["p06", "p08", "p01"], cycleFrames: 162, phaseOffset: 34, glowColor: "rgba(244, 114, 182, 0.36)" },
-  { id: "R10", photoPool: ["p14", "p20", "p16"], cycleFrames: 190, phaseOffset: 102, glowColor: "rgba(59, 130, 246, 0.38)" },
-  { id: "R11", photoPool: ["p17", "p03", "p12"], cycleFrames: 166, phaseOffset: 16, glowColor: "rgba(251, 146, 60, 0.36)" },
-
-  { id: "R12", photoPool: ["p09", "p13", "p04"], cycleFrames: 170, phaseOffset: 56, glowColor: "rgba(45, 212, 191, 0.36)" },
-  { id: "R13", photoPool: ["p11", "p19", "p12"], cycleFrames: 154, phaseOffset: 12, glowColor: "rgba(251, 146, 60, 0.36)" },
-  { id: "R14", photoPool: ["p03", "p15", "p18"], cycleFrames: 184, phaseOffset: 84, glowColor: "rgba(96, 165, 250, 0.36)" },
-  { id: "R15", photoPool: ["p01", "p08", "p20"], cycleFrames: 176, phaseOffset: 44, glowColor: "rgba(167, 139, 250, 0.36)" },
-];
-
-const TOP_WALL_TILES: readonly { id: string; pool: readonly string[]; offset: number }[] = [
-  { id: "T0", pool: ["p02", "p16"], offset: 15 },
-  { id: "T1", pool: ["p13", "p14"], offset: 55 },
-  { id: "T2", pool: ["p19", "p18"], offset: 95 },
-  { id: "T3", pool: ["p15", "p20"], offset: 35 },
-  { id: "T4", pool: ["p01", "p11"], offset: 75 },
-  { id: "T5", pool: ["p08", "p12"], offset: 115 },
-];
-
-const FOREGROUND_LEFT_PHOTOS = ["p08", "p17", "p05", "p13"] as const;
-const FOREGROUND_RIGHT_PHOTOS = ["p12", "p03", "p20", "p01"] as const;
-
-const LivingWallTile: React.FC<{
-  photoPool: readonly string[];
-  cycleFrames: number;
-  phaseOffset: number;
-  glowColor: string;
-  frame: number;
-}> = ({ photoPool, cycleFrames, phaseOffset, glowColor, frame }) => {
-  const shifted = frame + phaseOffset;
-  const idxA = Math.floor(shifted / cycleFrames) % photoPool.length;
-  const idxB = (idxA + 1) % photoPool.length;
-  const local = shifted % cycleFrames;
-
-  const crossfade = interpolate(local, [cycleFrames - 28, cycleFrames], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.cubic),
-  });
-
-  const driftScale = interpolate(local, [0, cycleFrames], [1.02, 1.08], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-  const photoA = PHOTOS[photoPool[idxA]] ?? PHOTOS[ALL_PHOTO_IDS[0]];
-  const photoB = PHOTOS[photoPool[idxB]] ?? PHOTOS[ALL_PHOTO_IDS[1]];
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        width: "100%",
-        height: "100%",
-        boxSizing: "border-box",
-        overflow: "hidden",
-        borderRadius: 6,
-        backgroundColor: "#0c0b12",
-        border: "3px solid #161424",
-        boxShadow: `0 6px 20px rgba(0, 0, 0, 0.72), 0 0 16px ${glowColor}, inset 0 0 0 1px rgba(255, 255, 255, 0.1)`,
-      }}
-    >
-      <Img
-        src={staticFile(photoA.src)}
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          objectPosition: photoA.focal,
-          transform: `scale(${driftScale})`,
-          filter: "contrast(1.08) saturate(1.14) brightness(0.95)",
-        }}
-      />
-      {crossfade > 0.001 && (
-        <Img
-          src={staticFile(photoB.src)}
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: photoB.focal,
-            opacity: crossfade,
-            transform: `scale(${1.02 + (1 - crossfade) * 0.04})`,
-            filter: "contrast(1.08) saturate(1.14) brightness(0.95)",
-          }}
-        />
-      )}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.24) 100%)",
-          pointerEvents: "none",
-        }}
-      />
-    </div>
-  );
-};
-
 /**
- * Act 1 RGB Sub-Pixel LED Matrix ("Honeycomb / OLED Matrix") reveal overlay (f0 - f188):
- * - Starts pitch black around "ONE YEAR / COUNTLESS MEMORIES / 2026"
- * - Organic sparkling RGB pixel cluster expands cleanly outward from center (f10 -> f118)
- * - Huge R|G|B sub-pixel phosphor bars shrink into dense micro-pixels as camera pulls back
- * - Seamless edge-less fade + soft organic radial zoom blur directly into the 3D Memory Room
+ * Exact 1:1 Act 1 RGB Sub-Pixel LED Matrix ("Honeycomb / Square LED Grid")
+ * Matches ref_1.2s, ref_2.4s, and ref_2.8s:
+ * - Square pixel tiles divided into 3 tight glowing vertical R|G|B sub-pixel bars inside dark grid borders
+ * - Curved 3D tilt with crisp focus on left/center and creamy out-of-focus bokeh dots along the right crescent
+ * - Powered by the exact same video playing on the upper-left hero monitor (walls/hero_monitor_feed_60fps.mp4)
+ * - Radial motion-zoom streaks whip the camera smoothly out of that monitor into the 3D corner room
  */
-const RgbLedMatrixLayer: React.FC<{ frame: number }> = ({ frame }) => {
+const RgbLedMatrixIntro: React.FC<{ frame: number }> = ({ frame }) => {
   const cols = 42;
   const rows = 24;
 
@@ -178,112 +31,190 @@ const RgbLedMatrixLayer: React.FC<{ frame: number }> = ({ frame }) => {
     const maxDist = Math.hypot(cx, cy);
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        // Slightly left-of-center focal dome with jagged sparkling right crescent matching reference
-        const dx = (c - cx * 0.88) / maxDist;
+        // Curved left-center dome keeping dark void + sparkling bokeh crescent visible on the right (ref_1.2s & ref_2.4s)
+        const dx = (c - cx * 0.56) / maxDist;
         const dy = (r - cy) / maxDist;
-        const dist = Math.hypot(dx * 0.98, dy * 1.08);
-        const jitter = (random(`led-v2-${r}-${c}`) - 0.5) * 0.28;
+        const dist = Math.hypot(dx * 0.96, dy * 1.04);
+        const jitter = (random(`sq-led-${r}-${c}`) - 0.5) * 0.34;
         list.push({ x: c, y: r, threshold: Math.max(0.04, dist + jitter) });
       }
     }
     return list;
   }, []);
 
-  // Deterministic organic radial speed-blur lines (varied lengths/angles, zero pinwheel regularity)
-  const blurRays = useMemo(() => {
-    const rays: { angle: number; width: number; innerR: number; opacity: number; warm: boolean }[] = [];
-    for (let i = 0; i < 64; i++) {
-      rays.push({
-        angle: (i / 64) * 360 + (random(`ray-a-${i}`) - 0.5) * 4.5,
-        width: 1.2 + random(`ray-w-${i}`) * 3.4,
-        innerR: 260 + random(`ray-r-${i}`) * 240,
-        opacity: 0.14 + random(`ray-o-${i}`) * 0.32,
-        warm: random(`ray-c-${i}`) > 0.35,
+  // Organic radial zoom-blur speed streaks around the edges (matching ref_2.8s)
+  const zoomStreaks = useMemo(() => {
+    const list: { angle: number; width: number; innerR: number; opacity: number; warm: boolean }[] = [];
+    for (let i = 0; i < 84; i++) {
+      list.push({
+        angle: (i / 84) * 360 + (random(`z-ang-${i}`) - 0.5) * 4.2,
+        width: 1.5 + random(`z-w-${i}`) * 4.5,
+        innerR: 250 + random(`z-r-${i}`) * 220,
+        opacity: 0.16 + random(`z-o-${i}`) * 0.36,
+        warm: random(`z-c-${i}`) > 0.38,
       });
     }
-    return rays;
+    return list;
   }, []);
 
-  if (frame > 192) {
+  if (frame > 198) {
     return null;
   }
 
-  // Starts tight around 2026 center at f10..f38, blooms smoothly into full sparkling LED dome by f115
-  const waveRadius = interpolate(frame, [10, 42, 118], [0.02, 0.34, 1.48], {
+  // Starts tight around "2026" (f8-f40), blooms into curved sparkling right-edge bokeh dome (holds crescent through f144 like ref_1.2s & ref_2.4s!)
+  const waveRadius = interpolate(frame, [8, 46, 144, 168], [0.04, 0.52, 0.88, 1.35], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.quad),
   });
 
-  // 3D curved/tilted screen straightening smoothly as camera whips backward
-  const tiltY = interpolate(frame, [10, 148], [-22, 0], {
+  // Curved 3D screen tilt straightening smoothly as camera pulls away from glass
+  const tiltY = interpolate(frame, [10, 152], [-26, -2], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
-  const tiltX = interpolate(frame, [10, 148], [5.5, 0], {
+  const tiltX = interpolate(frame, [10, 152], [7, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
-  const tiltZ = interpolate(frame, [10, 148], [-2.5, 0], {
+  const tiltZ = interpolate(frame, [10, 152], [-4.5, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
 
-  // Overscaled container (>= 1.05x) so rectangular edges NEVER appear inside viewport
-  const macroScale = interpolate(frame, [8, 116, 166], [2.15, 1.18, 1.04], {
+  // Overscaled so edges never clip inside viewport
+  const macroScale = interpolate(frame, [8, 130, 174], [2.1, 1.15, 1.02], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.quad),
   });
 
-  // Smooth fade of LED screen overlay as real 3D room zooms into crisp focus
-  const grilleOpacity = interpolate(frame, [120, 162], [1, 0], {
+  // Square RGB phosphor unit size shrinks continuously from chunky macro tiles (ref_1.2s) to fine mesh (ref_2.4s)
+  const patternScale = interpolate(frame, [8, 92, 156], [1.65, 0.72, 0.24], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+
+  // LED overlay fades cleanly right as the camera whips out of the upper-left hero monitor (f144 -> f176)
+  const grilleOpacity = interpolate(frame, [142, 176], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.cubic),
   });
 
-  // Pure black intro backdrop lifts cleanly right as 3D room emerges
-  const introBackdropOpacity = interpolate(frame, [118, 162], [1, 0], {
+  const blackBackdropOpacity = interpolate(frame, [138, 174], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
   });
 
-  // Soft organic radial motion-streak burst during high-velocity pullback (f126 -> f186)
-  const streakOpacity = interpolate(frame, [126, 148, 166, 188], [0, 0.62, 0.36, 0], {
+  // Radial zoom-blur halo peaking right at 2.6s-2.9s (ref_2.8s)
+  const streakOpacity = interpolate(frame, [140, 162, 178, 196], [0, 0.78, 0.48, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const streakScale = interpolate(frame, [126, 188], [1.45, 0.88], {
+  const streakScale = interpolate(frame, [140, 196], [1.45, 0.85], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
 
-  // Sub-pixel phosphor cell size continuously shrinks as camera pulls back from 2mm macro
-  const patternScale = interpolate(frame, [8, 112, 162], [1.45, 0.62, 0.28], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
+  const renderLedSurface = (blurPx: number) => (
+    <div
+      style={{
+        position: "absolute",
+        inset: 0,
+        mask: "url(#sq-rgb-reveal-mask)",
+        WebkitMask: "url(#sq-rgb-reveal-mask)",
+        backgroundColor: "#020205",
+        filter: blurPx > 0 ? `blur(${blurPx}px) brightness(1.22)` : undefined,
+      }}
+    >
+      <OffthreadVideo
+        src={staticFile("walls/hero_monitor_feed_60fps.mp4")}
+        muted
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          filter: "saturate(1.85) contrast(1.25) brightness(1.22)",
+        }}
+      />
+
+      {/* Warm golden-amber center bloom + subtle cool edge tint matching ref_1.2s & ref_2.4s */}
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background:
+            "radial-gradient(ellipse 68% 66% at 46% 48%, rgba(255, 220, 145, 0.36) 0%, rgba(255, 130, 55, 0.22) 52%, rgba(45, 130, 255, 0.16) 86%, rgba(0,0,0,0.45) 100%)",
+          mixBlendMode: "screen",
+        }}
+      />
+
+      {/* Square RGB Sub-Pixel Grid: 36x36 square tiles with tight R|G|B vertical stripes & dark borders */}
+      <svg
+        width="100%"
+        height="100%"
+        style={{
+          position: "absolute",
+          inset: 0,
+          mixBlendMode: "multiply",
+        }}
+      >
+        <defs>
+          <pattern
+            id={`sq-rgb-grille-${blurPx}`}
+            width={36}
+            height={36}
+            patternUnits="userSpaceOnUse"
+            patternTransform={`scale(${patternScale})`}
+          >
+            <rect width={36} height={36} fill="#020205" />
+            <rect x={3} y={3} width={9.5} height={30} rx={2} fill="#ff2420" />
+            <rect x={13.25} y={3} width={9.5} height={30} rx={2} fill="#18ff40" />
+            <rect x={23.5} y={3} width={9.5} height={30} rx={2} fill="#2076ff" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#sq-rgb-grille-${blurPx})`} />
+      </svg>
+
+      {/* Soft optical halation glow */}
+      <svg
+        width="100%"
+        height="100%"
+        style={{
+          position: "absolute",
+          inset: 0,
+          mixBlendMode: "screen",
+          opacity: 0.34,
+          filter: "blur(2.5px)",
+        }}
+      >
+        <rect width="100%" height="100%" fill={`url(#sq-rgb-grille-${blurPx})`} />
+      </svg>
+    </div>
+  );
 
   return (
-    <AbsoluteFill style={{ pointerEvents: "none", zIndex: 25, overflow: "hidden" }}>
+    <AbsoluteFill style={{ pointerEvents: "none", zIndex: 30, overflow: "hidden" }}>
       <AbsoluteFill
         style={{
-          backgroundColor: "#030306",
-          opacity: introBackdropOpacity,
+          backgroundColor: "#020205",
+          opacity: blackBackdropOpacity,
         }}
       />
 
       {grilleOpacity > 0.005 && (
         <AbsoluteFill
           style={{
-            perspective: "1200px",
+            perspective: "1150px",
             justifyContent: "center",
             alignItems: "center",
             opacity: grilleOpacity,
@@ -295,7 +226,6 @@ const RgbLedMatrixLayer: React.FC<{ frame: number }> = ({ frame }) => {
               width: 2240,
               height: 1260,
               transform: `rotateY(${tiltY}deg) rotateX(${tiltX}deg) rotateZ(${tiltZ}deg) scale(${macroScale})`,
-              transformStyle: "preserve-3d",
               overflow: "hidden",
             }}
           >
@@ -308,7 +238,7 @@ const RgbLedMatrixLayer: React.FC<{ frame: number }> = ({ frame }) => {
             >
               <defs>
                 <mask
-                  id="rgb-pixel-reveal-mask"
+                  id="sq-rgb-reveal-mask"
                   maskUnits="objectBoundingBox"
                   maskContentUnits="objectBoundingBox"
                 >
@@ -316,7 +246,7 @@ const RgbLedMatrixLayer: React.FC<{ frame: number }> = ({ frame }) => {
                   {cells.map((cell, i) => {
                     const alpha = interpolate(
                       waveRadius,
-                      [cell.threshold - 0.05, cell.threshold + 0.05],
+                      [cell.threshold - 0.055, cell.threshold + 0.055],
                       [0, 1],
                       { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
                     );
@@ -338,121 +268,63 @@ const RgbLedMatrixLayer: React.FC<{ frame: number }> = ({ frame }) => {
               </defs>
             </svg>
 
+            {/* Sharp focus left/center plane */}
             <div
               style={{
                 position: "absolute",
                 inset: 0,
-                mask: "url(#rgb-pixel-reveal-mask)",
-                WebkitMask: "url(#rgb-pixel-reveal-mask)",
-                backgroundColor: "#030306",
+                WebkitMaskImage:
+                  "linear-gradient(90deg, black 0%, black 58%, transparent 82%)",
+                maskImage:
+                  "linear-gradient(90deg, black 0%, black 58%, transparent 82%)",
               }}
             >
-              <OffthreadVideo
-                src={staticFile("hero-sitting-60fps.mp4")}
-                muted
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  objectPosition: "50% 42%",
-                  filter: "saturate(1.7) contrast(1.24) brightness(1.16)",
-                }}
-              />
+              {renderLedSurface(0)}
+            </div>
 
-              <div
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  background:
-                    "radial-gradient(ellipse 65% 65% at 48% 48%, rgba(255, 224, 155, 0.34) 0%, rgba(255, 110, 48, 0.22) 48%, rgba(30, 120, 255, 0.16) 85%, rgba(0,0,0,0.48) 100%)",
-                  mixBlendMode: "screen",
-                }}
-              />
-
-              <svg
-                width="100%"
-                height="100%"
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  mixBlendMode: "multiply",
-                }}
-              >
-                <defs>
-                  <pattern
-                    id="rgb-subpixel-grille"
-                    width={42}
-                    height={42}
-                    patternUnits="userSpaceOnUse"
-                    patternTransform={`scale(${patternScale})`}
-                  >
-                    <rect width={42} height={42} fill="#020205" />
-                    <rect x={3} y={4} width={9.5} height={34} rx={3} fill="#ff2424" />
-                    <rect x={16.25} y={4} width={9.5} height={34} rx={3} fill="#1eff48" />
-                    <rect x={29.5} y={4} width={9.5} height={34} rx={3} fill="#267cff" />
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#rgb-subpixel-grille)" />
-              </svg>
-
-              <svg
-                width="100%"
-                height="100%"
-                style={{
-                  position: "absolute",
-                  inset: 0,
-                  mixBlendMode: "screen",
-                  opacity: 0.4,
-                  filter: "blur(3px)",
-                }}
-              >
-                <rect width="100%" height="100%" fill="url(#rgb-subpixel-grille)" />
-              </svg>
+            {/* Creamy out-of-focus right-side lens bokeh crescent (signature optical look of ref_1.2s & ref_2.4s!) */}
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                WebkitMaskImage:
+                  "linear-gradient(90deg, transparent 50%, black 74%, black 100%)",
+                maskImage:
+                  "linear-gradient(90deg, transparent 50%, black 74%, black 100%)",
+              }}
+            >
+              {renderLedSurface(8)}
             </div>
           </div>
         </AbsoluteFill>
       )}
 
-      {/* Organic irregular radial motion-streak blur during rapid camera pullback */}
+      {/* Radial motion zoom-blur halo pulling out of the hero monitor (ref_2.8s) */}
       {streakOpacity > 0.01 && (
         <AbsoluteFill
           style={{
             opacity: streakOpacity,
             transform: `scale(${streakScale})`,
             mixBlendMode: "screen",
-            filter: "blur(5px)",
+            filter: "blur(6px)",
           }}
         >
           <svg width={1920} height={1080} viewBox="0 0 1920 1080">
-            <defs>
-              <radialGradient id="ray-warm" cx="50%" cy="50%" r="50%">
-                <stop offset="30%" stopColor="rgba(255, 214, 150, 0)" />
-                <stop offset="68%" stopColor="rgba(255, 200, 130, 0.7)" />
-                <stop offset="100%" stopColor="rgba(255, 160, 90, 0)" />
-              </radialGradient>
-              <radialGradient id="ray-cool" cx="50%" cy="50%" r="50%">
-                <stop offset="30%" stopColor="rgba(120, 190, 255, 0)" />
-                <stop offset="68%" stopColor="rgba(130, 200, 255, 0.65)" />
-                <stop offset="100%" stopColor="rgba(90, 140, 255, 0)" />
-              </radialGradient>
-            </defs>
             <g transform="translate(960 540)">
-              {blurRays.map((ray, i) => {
+              {zoomStreaks.map((ray, i) => {
                 const rad = (ray.angle * Math.PI) / 180;
-                const x1 = Math.cos(rad) * ray.innerR;
-                const y1 = Math.sin(rad) * ray.innerR;
-                const x2 = Math.cos(rad) * 1180;
-                const y2 = Math.sin(rad) * 1180;
                 return (
                   <line
                     key={i}
-                    x1={x1}
-                    y1={y1}
-                    x2={x2}
-                    y2={y2}
-                    stroke={ray.warm ? "rgba(255, 210, 150, 0.55)" : "rgba(135, 195, 255, 0.45)"}
+                    x1={Math.cos(rad) * ray.innerR}
+                    y1={Math.sin(rad) * ray.innerR}
+                    x2={Math.cos(rad) * 1220}
+                    y2={Math.sin(rad) * 1220}
+                    stroke={
+                      ray.warm
+                        ? "rgba(255, 212, 152, 0.62)"
+                        : "rgba(135, 195, 255, 0.52)"
+                    }
                     strokeWidth={ray.width}
                     strokeLinecap="round"
                     opacity={ray.opacity}
@@ -467,11 +339,173 @@ const RgbLedMatrixLayer: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
+interface FloatingPanelSpec {
+  readonly id: string;
+  readonly src: string;
+  readonly focal: string;
+  readonly left: number;
+  readonly top: number;
+  readonly width: number;
+  readonly height: number;
+  readonly blur: number;
+  readonly rotateY: number;
+  readonly rotateZ: number;
+  readonly enterDx: number;
+  readonly enterDy: number;
+  readonly parallaxX: number;
+  readonly parallaxY: number;
+}
+
 /**
- * Continuous Act 1 + Act 2 (0.00s - 13.52s, f0 - f811):
- * Pulls seamlessly out from the RGB sub-pixel LED mosaic straight into a 3D wrap-around
- * studio memory gallery with flush angled 4x4 left & right perspective walls, bright 6-screen
- * upper header wall, foreground out-of-focus bokeh strips, and the user's real hero video centered.
+ * 7 floating out-of-focus foreground screens positioned around the perimeter of the lens,
+ * matching the exact foreground depth-of-field framing of ref_5.5s & ref_10.0s.
+ */
+const FLOATING_FG_PANELS: readonly FloatingPanelSpec[] = [
+  // Far-left tall foreground screen
+  {
+    id: "fg-left-tall",
+    src: "photos/p31.jpg",
+    focal: "50% 45%",
+    left: -38,
+    top: 10,
+    width: 215,
+    height: 620,
+    blur: 5.5,
+    rotateY: 22,
+    rotateZ: -1.5,
+    enterDx: -240,
+    enterDy: -30,
+    parallaxX: 34,
+    parallaxY: -20,
+  },
+  // Lower-left tilted floating screen (matches bottom-left floating frame in ref_5.5s)
+  {
+    id: "fg-left-low",
+    src: "photos/p41.jpg",
+    focal: "50% 45%",
+    left: 205,
+    top: 785,
+    width: 195,
+    height: 255,
+    blur: 3.5,
+    rotateY: 16,
+    rotateZ: 1.5,
+    enterDx: -190,
+    enterDy: 160,
+    parallaxX: 26,
+    parallaxY: 24,
+  },
+  // Far bottom-left edge bokeh screen
+  {
+    id: "fg-left-bot",
+    src: "photos/p30.jpg",
+    focal: "50% 50%",
+    left: -30,
+    top: 660,
+    width: 210,
+    height: 440,
+    blur: 6.5,
+    rotateY: 24,
+    rotateZ: -1,
+    enterDx: -240,
+    enterDy: 140,
+    parallaxX: 38,
+    parallaxY: 26,
+  },
+  // Top-left overhanging blurred screen
+  {
+    id: "fg-top-left",
+    src: "photos/p44.jpg",
+    focal: "50% 50%",
+    left: 410,
+    top: -110,
+    width: 380,
+    height: 155,
+    blur: 4.5,
+    rotateY: 6,
+    rotateZ: 0,
+    enterDx: -40,
+    enterDy: -180,
+    parallaxX: 16,
+    parallaxY: -22,
+  },
+  // Top-right overhanging blurred screen
+  {
+    id: "fg-top-right",
+    src: "photos/p47.jpg",
+    focal: "50% 40%",
+    left: 1170,
+    top: -105,
+    width: 390,
+    height: 155,
+    blur: 4.5,
+    rotateY: -14,
+    rotateZ: 0,
+    enterDx: 60,
+    enterDy: -180,
+    parallaxX: -18,
+    parallaxY: -22,
+  },
+  // Far-right tall foreground screen (matches right-edge blurred poster in ref_5.5s)
+  {
+    id: "fg-right-tall",
+    src: "photos/p55.jpg",
+    focal: "50% 54%",
+    left: 1732,
+    top: -15,
+    width: 228,
+    height: 560,
+    blur: 5.5,
+    rotateY: -24,
+    rotateZ: 1.5,
+    enterDx: 260,
+    enterDy: -40,
+    parallaxX: -36,
+    parallaxY: -22,
+  },
+  // Lower-right floating tilted screen (matches glowing lower-right floating monitor in ref_5.5s & ref_10.0s)
+  {
+    id: "fg-right-low",
+    src: "photos/p54.jpg",
+    focal: "50% 44%",
+    left: 1485,
+    top: 790,
+    width: 205,
+    height: 295,
+    blur: 3.5,
+    rotateY: -18,
+    rotateZ: -1.5,
+    enterDx: 210,
+    enterDy: 170,
+    parallaxX: -28,
+    parallaxY: 22,
+  },
+  // Far bottom-right bokeh corner screen
+  {
+    id: "fg-right-bot",
+    src: "photos/p05.jpg",
+    focal: "50% 26%",
+    left: 1736,
+    top: 565,
+    width: 224,
+    height: 540,
+    blur: 6.5,
+    rotateY: -25,
+    rotateZ: 1,
+    enterDx: 260,
+    enterDy: 150,
+    parallaxX: -38,
+    parallaxY: 28,
+  },
+];
+
+/**
+ * Exact 1:1 recreation of reference-2026-in-frames.mp4 Act 1 + Act 2 (0.00s - 13.52s, f0 - f811):
+ * - Act 1: Square RGB sub-pixel LED mosaic with right-edge bokeh -> radial zoom whip-out directly
+ *          from the upper-center-left hero monitor (x≈40%, y≈20%)
+ * - Act 2: Asymmetric 3D V-corner dark-purple studio room (corner at x=60%) with 24+ LIVE PLAYING
+ *          60fps user videos across both angled walls, borderless softly-integrated open center hero
+ *          video (Video Utama), and 8 floating out-of-focus foreground screens gliding with 3D parallax.
  */
 export const IntroAndMemoryRoom: React.FC = () => {
   const frame = useCurrentFrame();
@@ -480,324 +514,317 @@ export const IntroAndMemoryRoom: React.FC = () => {
     return null;
   }
 
-  const pullbackZoom = interpolate(
-    frame,
-    [120, 208, DROP_FRAME],
-    [2.78, 1.13, 0.99],
-    {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.bezier(0.16, 1, 0.3, 1),
-    },
-  );
-
-  const cameraRotateY = interpolate(frame, [195, 500, DROP_FRAME], [-2.0, 0.3, 1.7], {
+  // Camera whip-out straight from the big upper-left hero monitor (transformOrigin around 43% 21%)
+  // f146 -> f220: rapid smooth fly-out from the wall monitor into the full asymmetric 3D corner room
+  // f220 -> f811: slow continuous pull-back & gentle drift matching ref_5.5s -> ref_10.0s
+  const flyOutT = interpolate(frame, [144, 224], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.sin),
+    easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
-  const cameraY = interpolate(frame, [195, DROP_FRAME], [12, -8], {
+
+  const slowDriftScale = interpolate(frame, [224, DROP_FRAME], [1.07, 0.985], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.inOut(Easing.quad),
   });
 
-  const wallsReveal = interpolate(frame, [144, 220], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-
-  const fgProgress = interpolate(frame, [175, 248], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.out(Easing.cubic),
-  });
-  const fgParallaxX = interpolate(frame, [200, DROP_FRAME], [24, -18], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const fgParallaxY = interpolate(frame, [200, DROP_FRAME], [-16, 20], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-
-  const preDropPunch = interpolate(frame, [DROP_FRAME - 14, DROP_FRAME], [1, 1.045], {
+  // Pre-drop subtle zoom punch right before the 13.52s orchestral boom
+  const preDropPunch = interpolate(frame, [DROP_FRAME - 14, DROP_FRAME], [1, 1.04], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.in(Easing.cubic),
   });
 
-  const roomScale = pullbackZoom * preDropPunch;
+  const roomScale =
+    interpolate(flyOutT, [0, 1], [3.35, 1.07], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    }) *
+    (frame > 224 ? slowDriftScale / 1.07 : 1) *
+    preDropPunch;
+
+  // Exact Hero Monitor center on Back-Left Wall is (641, 160) -> offset to viewport center (960, 540) is (+319, +380)
+  // Using scale() BEFORE translate3d() keeps (641, 160) locked dead-center throughout the entire fly-out!
+  const flyX = interpolate(flyOutT, [0, 1], [319, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const flyY = interpolate(flyOutT, [0, 1], [380, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const flyRotateZ = interpolate(flyOutT, [0, 0.65, 1], [-4.5, -1.2, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Subtle ambient camera drift inside the 3D corner room (ref_5.5s -> ref_10.0s)
+  const driftX = interpolate(frame, [220, DROP_FRAME], [10, -14], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.sin),
+  });
+  const driftY = interpolate(frame, [220, DROP_FRAME], [8, -10], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.inOut(Easing.sin),
+  });
+
+  // Room walls light up out of dark shadow as camera swoops out of the monitor (ref_3.2s -> ref_5.5s)
+  const roomLightReveal = interpolate(frame, [160, 232], [0.12, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+
+  // Floating foreground screens sweep cleanly in from outside lens edges as camera clears the monitor
+  const fgEnter = interpolate(frame, [180, 258], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
+  const fgDrift = interpolate(frame, [220, DROP_FRAME], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  // Hero walking video subtly fades in cleanly as room pulls back
+  const heroReveal = interpolate(frame, [172, 232], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.cubic),
+  });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#06050c", overflow: "hidden" }}>
-      {/* Ambient studio backdrop placed OUTSIDE preserve-3d stage so it NEVER clips 3D walls! */}
+    <AbsoluteFill style={{ backgroundColor: "#0a0712", overflow: "hidden" }}>
+      {/* Unified Camera Stage (scale BEFORE translate3d locks upper-left hero monitor dead-center on fly-out!) */}
       <AbsoluteFill
         style={{
-          background:
-            "radial-gradient(ellipse 72% 66% at 50% 48%, rgba(92, 58, 146, 0.38) 0%, rgba(26, 20, 48, 0.62) 48%, #06050c 88%)",
-          opacity: wallsReveal,
-        }}
-      />
-
-      {/* Unified Camera Stage (clean 2D scale/pan wrapper; each 3D wall uses exact shared vanishing point at 960,540 to avoid Chromium nested preserve-3d culling) */}
-      <AbsoluteFill
-        style={{
-          transform: `translate3d(${cameraRotateY * -14}px, ${cameraY}px, 0px) scale(${roomScale})`,
+          transform: `scale(${roomScale.toFixed(4)}) rotate(${flyRotateZ.toFixed(3)}deg) translate3d(${(flyX + driftX).toFixed(2)}px, ${(flyY + driftY).toFixed(2)}px, 0px)`,
+          transformOrigin: "50% 50%",
         }}
       >
-        {/* UPPER GALLERY WALL (6 bright crisp horizontal screens spanning flush above hero) */}
+        {/* Asymmetric Matte Dark-Purple Architectural Corner Walls (exact studio lighting of ref_5.5s & ref_10.0s) */}
+        <AbsoluteFill
+          style={{
+            background:
+              "linear-gradient(90deg, #1b132b 0%, #483366 34%, #5c427d 59.5%, #2b1d42 60.5%, #3a2957 80%, #150e24 100%)",
+            opacity: roomLightReveal,
+          }}
+        />
+        {/* Vertical V-corner architectural shadow crease at x = 60% (1152px) */}
         <div
           style={{
             position: "absolute",
-            left: 626,
-            top: -14,
-            width: 668,
-            height: 194,
-            boxSizing: "border-box",
-            display: "grid",
-            gridTemplateColumns: "repeat(3, 1fr)",
-            gridTemplateRows: "repeat(2, 1fr)",
-            gap: 8,
-            padding: 8,
-            opacity: wallsReveal,
+            left: 1146,
+            top: 0,
+            width: 14,
+            height: 1080,
+            background:
+              "linear-gradient(90deg, rgba(10,6,18,0) 0%, rgba(10,6,18,0.72) 48%, rgba(160,125,220,0.22) 60%, rgba(10,6,18,0) 100%)",
+            opacity: roomLightReveal,
+            pointerEvents: "none",
           }}
-        >
-          {TOP_WALL_TILES.map((t) => (
-            <LivingWallTile
-              key={t.id}
-              photoPool={t.pool}
-              cycleFrames={180}
-              phaseOffset={t.offset}
-              glowColor="rgba(167, 139, 250, 0.34)"
-              frame={frame}
-            />
-          ))}
-        </div>
-
-        {/* LEFT ANGLED 3D PERSPECTIVE WALL (4x4 = 16 living frames, flush edge at x=628, vanishing point at x=960) */}
+        />
+        {/* Warm floor/desk shadow gradient grounding lower studio */}
         <div
           style={{
             position: "absolute",
             left: 0,
-            top: -20,
-            width: 628,
-            height: 1120,
-            perspective: "1350px",
-            perspectiveOrigin: "960px 560px",
-            opacity: wallsReveal,
+            right: 0,
+            bottom: 0,
+            height: 520,
+            background:
+              "linear-gradient(180deg, rgba(12,8,20,0) 0%, rgba(10,7,18,0.78) 58%, rgba(6,4,12,0.96) 100%)",
+            opacity: roomLightReveal,
+            pointerEvents: "none",
+          }}
+        />
+
+        {/* BACK-LEFT ANGLED 3D LIVE VIDEO WALL (11 simultaneous live 60fps videos, meets corner flush at x=1152) */}
+        <div
+          style={{
+            position: "absolute",
+            left: 68,
+            top: 12,
+            width: 1084,
+            height: 505,
+            perspective: "1450px",
+            perspectiveOrigin: "1084px 528px",
           }}
         >
           <div
             style={{
               width: "100%",
               height: "100%",
-              boxSizing: "border-box",
               transformOrigin: "100% 50%",
-              transform: `rotateY(${(33 + cameraRotateY * 0.9).toFixed(3)}deg)`,
-              display: "grid",
-              gridTemplateColumns: "repeat(4, 1fr)",
-              gridTemplateRows: "repeat(4, 1fr)",
-              gap: 9,
-              padding: 9,
-              backgroundColor: "rgba(9, 8, 16, 0.84)",
+              transform: "rotateY(14deg)",
+              borderRadius: 4,
+              overflow: "hidden",
+              boxShadow:
+                "0 26px 70px rgba(175, 130, 255, 0.36), 0 8px 28px rgba(0, 0, 0, 0.82)",
+              filter: `brightness(${roomLightReveal.toFixed(3)})`,
             }}
           >
-            {LEFT_WALL_TILES.map((tile) => (
-              <LivingWallTile
-                key={tile.id}
-                photoPool={tile.photoPool}
-                cycleFrames={tile.cycleFrames}
-                phaseOffset={tile.phaseOffset}
-                glowColor={tile.glowColor}
-                frame={frame}
+            <Sequence from={140} layout="none">
+              <OffthreadVideo
+                src={staticFile("walls/wall_back_left_60fps.mp4")}
+                muted
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "fill",
+                }}
               />
-            ))}
+            </Sequence>
           </div>
         </div>
 
-        {/* RIGHT ANGLED 3D PERSPECTIVE WALL (4x4 = 16 living frames, flush edge at x=1292, vanishing point at x=960) */}
+        {/* RIGHT ANGLED 3D LIVE VIDEO WALL (13 simultaneous live 60fps videos & photos, meets corner flush at x=1152) */}
         <div
           style={{
             position: "absolute",
-            left: 1292,
-            top: -20,
-            width: 628,
-            height: 1120,
-            perspective: "1350px",
-            perspectiveOrigin: "-332px 560px",
-            opacity: wallsReveal,
+            left: 1152,
+            top: 6,
+            width: 790,
+            height: 755,
+            perspective: "1450px",
+            perspectiveOrigin: "-192px 534px",
+            opacity: roomLightReveal,
           }}
         >
           <div
             style={{
               width: "100%",
               height: "100%",
-              boxSizing: "border-box",
               transformOrigin: "0% 50%",
-              transform: `rotateY(${(-33 + cameraRotateY * 0.9).toFixed(3)}deg)`,
-              display: "grid",
-              gridTemplateColumns: "repeat(4, 1fr)",
-              gridTemplateRows: "repeat(4, 1fr)",
-              gap: 9,
-              padding: 9,
-              backgroundColor: "rgba(9, 8, 16, 0.84)",
+              transform: "rotateY(-36deg)",
+              borderRadius: 4,
+              overflow: "hidden",
+              boxShadow:
+                "0 26px 70px rgba(165, 120, 255, 0.34), 0 10px 32px rgba(0, 0, 0, 0.85)",
             }}
           >
-            {RIGHT_WALL_TILES.map((tile) => (
-              <LivingWallTile
-                key={tile.id}
-                photoPool={tile.photoPool}
-                cycleFrames={tile.cycleFrames}
-                phaseOffset={tile.phaseOffset}
-                glowColor={tile.glowColor}
-                frame={frame}
+            <Sequence from={140} layout="none">
+              <OffthreadVideo
+                src={staticFile("walls/wall_right_60fps.mp4")}
+                muted
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "fill",
+                }}
               />
-            ))}
+            </Sequence>
           </div>
         </div>
 
-        {/* CENTER HERO STAGE: User's Real Walk-Away Silhouette Video flush between 3D walls */}
+        {/* LOWER-CENTER BORDERLESS OPEN HERO STAGE: User's Real Hero Video (clear of Right Wall monitors!) */}
         <div
           style={{
             position: "absolute",
-            left: 626,
-            top: 180,
-            width: 668,
-            height: 910,
-            boxSizing: "border-box",
+            left: 330,
+            top: 400,
+            width: 870,
+            height: 688,
+            opacity: heroReveal,
             overflow: "hidden",
-            borderRadius: 8,
-            backgroundColor: "#09080f",
-            border: "3px solid rgba(255, 255, 255, 0.16)",
-            boxShadow:
-              "0 0 60px rgba(145, 115, 225, 0.32), 0 0 90px rgba(0, 0, 0, 0.88)",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 50% 56% at 50% 60%, black 52%, rgba(0,0,0,0.88) 70%, transparent 96%)",
+            maskImage:
+              "radial-gradient(ellipse 50% 56% at 50% 60%, black 52%, rgba(0,0,0,0.88) 70%, transparent 96%)",
           }}
         >
           <OffthreadVideo
             src={staticFile("hero-sitting-60fps.mp4")}
             muted
+            startFrom={36}
             style={{
               width: "100%",
               height: "100%",
               objectFit: "cover",
-              objectPosition: "50% 42%",
-              filter: "contrast(1.08) saturate(1.12) brightness(0.98)",
+              objectPosition: "50% 56%",
+              filter: "contrast(1.12) saturate(1.06) brightness(0.92)",
             }}
           />
+          {/* Subtle violet-indigo studio ambient wash so hero lighting harmonizes 100% with the corner walls */}
           <div
             style={{
               position: "absolute",
               inset: 0,
               background:
-                "linear-gradient(90deg, rgba(8,7,14,0.48) 0%, rgba(8,7,14,0) 13%, rgba(8,7,14,0) 87%, rgba(8,7,14,0.48) 100%), linear-gradient(180deg, rgba(8,7,14,0.28) 0%, rgba(8,7,14,0) 14%, rgba(8,7,14,0) 82%, rgba(6,5,12,0.68) 100%)",
+                "linear-gradient(180deg, rgba(84, 56, 138, 0.28) 0%, rgba(25, 16, 44, 0.08) 38%, rgba(10, 7, 18, 0.45) 100%)",
+              mixBlendMode: "soft-light",
               pointerEvents: "none",
             }}
           />
         </div>
       </AbsoluteFill>
 
-      {/* FOREGROUND DEPTH-OF-FIELD BLURRED PHOTO COLUMNS (exact parallax depth from ref_room_sheet.png) */}
-      {fgProgress > 0.01 && (
-        <>
-          <div
-            style={{
-              position: "absolute",
-              left: -34,
-              top: -40,
-              width: 170,
-              height: 1160,
-              display: "flex",
-              flexDirection: "column",
-              gap: 16,
-              opacity: fgProgress * 0.92,
-              transform: `translate3d(${(1 - fgProgress) * -140 + fgParallaxX}px, ${fgParallaxY}px, 0) scale(1.04)`,
-              filter: "blur(5.5px) brightness(0.86) contrast(1.08)",
-              pointerEvents: "none",
-              zIndex: 15,
-            }}
-          >
-            {FOREGROUND_LEFT_PHOTOS.map((pid) => (
+      {/* 8 FLOATING OUT-OF-FOCUS FOREGROUND SCREENS (massive 3D depth-of-field parallax matching ref_5.5s & ref_10.0s!) */}
+      {fgEnter > 0.01 && (
+        <AbsoluteFill style={{ pointerEvents: "none", zIndex: 18, overflow: "hidden" }}>
+          {FLOATING_FG_PANELS.map((panel) => {
+            const tx = (1 - fgEnter) * panel.enterDx + (fgDrift - 0.5) * panel.parallaxX;
+            const ty = (1 - fgEnter) * panel.enterDy + (fgDrift - 0.5) * panel.parallaxY;
+            return (
               <div
-                key={pid}
+                key={panel.id}
                 style={{
-                  flex: 1,
-                  borderRadius: 8,
-                  overflow: "hidden",
-                  border: "3px solid #100e18",
-                  boxShadow: "0 8px 30px rgba(0,0,0,0.85)",
+                  position: "absolute",
+                  left: panel.left,
+                  top: panel.top,
+                  width: panel.width,
+                  height: panel.height,
+                  perspective: "900px",
+                  opacity: fgEnter * 0.94,
+                  transform: `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0px)`,
                 }}
               >
-                <Img
-                  src={staticFile(PHOTOS[pid].src)}
+                <div
                   style={{
                     width: "100%",
                     height: "100%",
-                    objectFit: "cover",
-                    objectPosition: PHOTOS[pid].verticalFocal,
+                    borderRadius: 8,
+                    overflow: "hidden",
+                    border: "4px solid #161124",
+                    backgroundColor: "#0e0b16",
+                    transform: `rotateY(${panel.rotateY}deg) rotateZ(${panel.rotateZ}deg)`,
+                    filter: `blur(${panel.blur}px) brightness(0.86) contrast(1.08)`,
+                    boxShadow:
+                      "0 14px 40px rgba(0, 0, 0, 0.85), 0 0 22px rgba(150, 110, 230, 0.22)",
                   }}
-                />
+                >
+                  <Img
+                    src={staticFile(panel.src)}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      objectPosition: panel.focal,
+                    }}
+                  />
+                </div>
               </div>
-            ))}
-          </div>
-
-          <div
-            style={{
-              position: "absolute",
-              right: -34,
-              top: -40,
-              width: 170,
-              height: 1160,
-              display: "flex",
-              flexDirection: "column",
-              gap: 16,
-              opacity: fgProgress * 0.92,
-              transform: `translate3d(${(1 - fgProgress) * 140 - fgParallaxX}px, ${-fgParallaxY * 0.8}px, 0) scale(1.04)`,
-              filter: "blur(5.5px) brightness(0.86) contrast(1.08)",
-              pointerEvents: "none",
-              zIndex: 15,
-            }}
-          >
-            {FOREGROUND_RIGHT_PHOTOS.map((pid) => (
-              <div
-                key={pid}
-                style={{
-                  flex: 1,
-                  borderRadius: 8,
-                  overflow: "hidden",
-                  border: "3px solid #100e18",
-                  boxShadow: "0 8px 30px rgba(0,0,0,0.85)",
-                }}
-              >
-                <Img
-                  src={staticFile(PHOTOS[pid].src)}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    objectPosition: PHOTOS[pid].verticalFocal,
-                  }}
-                />
-              </div>
-            ))}
-          </div>
-        </>
+            );
+          })}
+        </AbsoluteFill>
       )}
 
-      {/* Cinema edge vignette uniting room depth */}
+      {/* Cinema depth vignette unifying the studio room */}
       <AbsoluteFill
         style={{
           background:
-            "radial-gradient(ellipse 84% 82% at 50% 50%, rgba(0,0,0,0) 54%, rgba(4,3,8,0.54) 100%)",
-          opacity: wallsReveal,
+            "radial-gradient(ellipse 84% 82% at 50% 50%, rgba(0,0,0,0) 48%, rgba(4,3,9,0.58) 100%)",
+          opacity: roomLightReveal,
           pointerEvents: "none",
-          zIndex: 18,
+          zIndex: 22,
         }}
       />
 
-      {/* Act 1 RGB Sub-Pixel LED Matrix Overlay & Organic Pull-Out */}
-      <RgbLedMatrixLayer frame={frame} />
+      {/* Act 1 Square RGB LED Matrix + Right-Edge Bokeh + Radial Zoom Pull-Out */}
+      <RgbLedMatrixIntro frame={frame} />
     </AbsoluteFill>
   );
 };
