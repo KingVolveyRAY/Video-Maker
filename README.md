@@ -37,7 +37,7 @@ Setiap konten diproduksi menggunakan gaya visual yang dibedakan agar *feed* Inst
 <table>
   <tr>
     <td align="center" width="25%">
-      <a href="./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4">
+      <a href="https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4">
         <img src="./docs/previews/01-interactive-pov.jpg" alt="Interactive 3AM Phone POV" width="100%" />
       </a>
       <br />
@@ -45,7 +45,7 @@ Setiap konten diproduksi menggunakan gaya visual yang dibedakan agar *feed* Inst
       <sub><i>Moth To A Flame</i> (18 Babak Cepat)</sub>
     </td>
     <td align="center" width="25%">
-      <a href="./negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4">
+      <a href="https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4">
         <img src="./docs/previews/02-2d-storytelling.jpg" alt="2D Character Storytelling" width="100%" />
       </a>
       <br />
@@ -53,7 +53,7 @@ Setiap konten diproduksi menggunakan gaya visual yang dibedakan agar *feed* Inst
       <sub><i>Negoro Angin</i> (Delft-Frost LDR)</sub>
     </td>
     <td align="center" width="25%">
-      <a href="./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4">
+      <a href="https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4">
         <img src="./docs/previews/03-3d-celshaded.jpg" alt="3D Cel-Shaded Sci-Fi" width="100%" />
       </a>
       <br />
@@ -61,7 +61,7 @@ Setiap konten diproduksi menggunakan gaya visual yang dibedakan agar *feed* Inst
       <sub><i>Keraton Langit 2099</i> (Three.js + TTS)</sub>
     </td>
     <td align="center" width="25%">
-      <a href="./Merry-Christmas-Music-UI-IG-60fps.mp4">
+      <a href="https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/Merry-Christmas-Music-UI-IG-60fps.mp4">
         <img src="./docs/previews/04-music-ui.jpg" alt="Music UI 60 FPS" width="100%" />
       </a>
       <br />
@@ -119,33 +119,33 @@ flowchart LR
 
 Seluruh file di bawah sudah melalui normalisasi `H.264 High Profile`, `yuv420p`, warna `BT.709`, `+faststart`, dan audio stereo `AAC 48 kHz`.
 
-| # | Judul & Link Download | Engine / Gaya Visual | Durasi | FPS | Ukuran |
+| # | Judul & Link 1-Tap Download (Langsung ke HP) | Engine / Gaya Visual | Durasi | FPS | Ukuran |
 | :-: | :--- | :--- | :-: | :-: | :-: |
-| 1 | **[Antigravity-2.0-Evolution-Hybrid-60fps.mp4](./antigravity-evolution-hybrid/Antigravity-2.0-Evolution-Hybrid-60fps.mp4)** | Google Antigravity Periodic Table v3 (`H · Ar · C · Ne · He Helium` Satu-per-Satu): Hybrid HyperFrames + Remotion + 61 CC0 SFX (16:9, 60 FPS) | 28.3 dtk | 60 | 11.8 MB |
-| 2 | **[Midnight-Music-Explainer-IG-60fps.mp4](./midnight-music-explainer-hyperframes/Midnight-Music-Explainer-IG-60fps.mp4)** | HyperFrames 9:16 Motion Editorial Visual Explainer (5 Babak, 60 FPS) | 25.0 dtk | 60 | 2.3 MB |
-| 3 | **[Unslop-UI-Transformation-IG-60fps.mp4](./unslop-ui-transformation-story/Unslop-UI-Transformation-IG-60fps.mp4)** | Real-Time UI Redline Motion Frames (`unslop` + HyperFrames 6 Babak, 60 FPS) | 17.0 dtk | 60 | 4.2 MB |
-| 4 | **[Dahlia-Lagu-Jadi-Cerita-IG-60fps.mp4](./dahlia-lagu-jadi-cerita/Dahlia-Lagu-Jadi-Cerita-IG-60fps.mp4)** | Javanese Botanical Conservatory & Sunset Joglo Handcrafted Anime (14 Babak, 60 FPS) | 134.5 dtk | 60 | 36.4 MB |
-| 5 | **[Recap-2026-In-Frames-60fps.mp4](./recap-2026-in-frames/Recap-2026-In-Frames-60fps.mp4)** | 2026 In Frames v3: Optical RGB LED + Radial Zoom Blur + 3D Live Video-Wall + 282-Flip Shutter Wave (16:9, 60 FPS) | 28.1 dtk | 60 | 36.1 MB |
-| 6 | **[LANY-Stuck-Dream-Pop-Story-IG-60fps.mp4](./lany-stuck-dream-pop-story/LANY-Stuck-Dream-Pop-Story-IG-60fps.mp4)** | Malibu Dream-Pop Handcrafted Anime Story (14 Babak, 60 FPS) | 110.0 dtk | 60 | 29.2 MB |
-| 7 | **[Same-Old-Song-Noir-Story-IG-60fps.mp4](./same-old-song-noir-story/Same-Old-Song-Noir-Story-IG-60fps.mp4)** | XO Trilogy Noir Handcrafted Anime Story (12 Babak, 60 FPS) | 108.0 dtk | 60 | 29.0 MB |
-| 8 | **[Kisah-Kasih-Di-Sekolah-Story-IG-60fps.mp4](./kisah-kasih-di-sekolah-story/Kisah-Kasih-Di-Sekolah-Story-IG-60fps.mp4)** | Retro Putih Abu-Abu '87 Storybook + Request Penonton (12 Babak, 60 FPS) | 81.0 dtk | 60 | 25.3 MB |
-| 9 | **[Akad-Payung-Teduh-Story-IG-60fps.mp4](./akad-payung-teduh-story/Akad-Payung-Teduh-Story-IG-60fps.mp4)** | Sunlit Botanical Storybook + Request Penonton (13 Babak, 60 FPS) | 84.0 dtk | 60 | 22.5 MB |
-| 10 | **[Snooze-Lofi-Story-IG-60fps.mp4](./snooze-sza-lofi-story/Snooze-Lofi-Story-IG-60fps.mp4)** | 90s Lofi Golden-Hour R&B Anime Story (14 Babak, 60 FPS) | 77.0 dtk | 60 | 21.6 MB |
-| 11 | **[Moth-To-A-Flame-Interactive-POV-IG.mp4](./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Webtoon Editorial Character Story + 3AM Interactive POV (18 Babak) | 115.0 dtk | 30 | 32.5 MB |
-| 12 | **[Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4](./negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4)** | 2D Dutch Winter LDR Storytelling (8 Adegan) | 124.0 dtk | 30 | 37.6 MB |
-| 13 | **[Kota-Ini-Tak-Sama-Tanpamu-IG.mp4](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/Kota-Ini-Tak-Sama-Tanpamu-IG.mp4)** | 2D Romantic City Storytelling (8 Adegan) | 120.0 dtk | 30 | 36.9 MB |
-| 14 | **[Pulang-Lagu-Jadi-Cerita-IG.mp4](./pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
-| 15 | **[Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4](./untuk-siapa-lagu-jadi-cerita/Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Full Song (12 Adegan) | 190.0 dtk | 30 | 40.8 MB |
-| 16 | **[Duka-Lagu-Jadi-Cerita-IG-60fps.mp4](./duka-lagu-jadi-cerita/Duka-Lagu-Jadi-Cerita-IG-60fps.mp4)** | 2D Character Storytelling (10 Adegan Kontinu) | 120.0 dtk | 60 | 39.5 MB |
-| 17 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
-| 18 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
-| 19 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
-| 20 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
-| 21 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
-| 22 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
+| 1 | **[⬇️ Antigravity-2.0-Evolution-Hybrid-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/antigravity-evolution-hybrid/Antigravity-2.0-Evolution-Hybrid-60fps.mp4)** | Google Antigravity Periodic Table v3 (`H · Ar · C · Ne · He Helium` Satu-per-Satu): Hybrid HyperFrames + Remotion + 61 CC0 SFX (16:9, 60 FPS) | 28.3 dtk | 60 | 11.8 MB |
+| 2 | **[⬇️ Midnight-Music-Explainer-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/midnight-music-explainer-hyperframes/Midnight-Music-Explainer-IG-60fps.mp4)** | HyperFrames 9:16 Motion Editorial Visual Explainer (5 Babak, 60 FPS) | 25.0 dtk | 60 | 2.3 MB |
+| 3 | **[⬇️ Unslop-UI-Transformation-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/unslop-ui-transformation-story/Unslop-UI-Transformation-IG-60fps.mp4)** | Real-Time UI Redline Motion Frames (`unslop` + HyperFrames 6 Babak, 60 FPS) | 17.0 dtk | 60 | 4.2 MB |
+| 4 | **[⬇️ Dahlia-Lagu-Jadi-Cerita-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/dahlia-lagu-jadi-cerita/Dahlia-Lagu-Jadi-Cerita-IG-60fps.mp4)** | Javanese Botanical Conservatory & Sunset Joglo Handcrafted Anime (14 Babak, 60 FPS) | 134.5 dtk | 60 | 36.4 MB |
+| 5 | **[⬇️ Recap-2026-In-Frames-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/recap-2026-in-frames/Recap-2026-In-Frames-60fps.mp4)** | 2026 In Frames v3: Optical RGB LED + Radial Zoom Blur + 3D Live Video-Wall + 282-Flip Shutter Wave (16:9, 60 FPS) | 28.1 dtk | 60 | 36.1 MB |
+| 6 | **[⬇️ LANY-Stuck-Dream-Pop-Story-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/lany-stuck-dream-pop-story/LANY-Stuck-Dream-Pop-Story-IG-60fps.mp4)** | Malibu Dream-Pop Handcrafted Anime Story (14 Babak, 60 FPS) | 110.0 dtk | 60 | 29.2 MB |
+| 7 | **[⬇️ Same-Old-Song-Noir-Story-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/same-old-song-noir-story/Same-Old-Song-Noir-Story-IG-60fps.mp4)** | XO Trilogy Noir Handcrafted Anime Story (12 Babak, 60 FPS) | 108.0 dtk | 60 | 29.0 MB |
+| 8 | **[⬇️ Kisah-Kasih-Di-Sekolah-Story-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/kisah-kasih-di-sekolah-story/Kisah-Kasih-Di-Sekolah-Story-IG-60fps.mp4)** | Retro Putih Abu-Abu '87 Storybook + Request Penonton (12 Babak, 60 FPS) | 81.0 dtk | 60 | 25.3 MB |
+| 9 | **[⬇️ Akad-Payung-Teduh-Story-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/akad-payung-teduh-story/Akad-Payung-Teduh-Story-IG-60fps.mp4)** | Sunlit Botanical Storybook + Request Penonton (13 Babak, 60 FPS) | 84.0 dtk | 60 | 22.5 MB |
+| 10 | **[⬇️ Snooze-Lofi-Story-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/snooze-sza-lofi-story/Snooze-Lofi-Story-IG-60fps.mp4)** | 90s Lofi Golden-Hour R&B Anime Story (14 Babak, 60 FPS) | 77.0 dtk | 60 | 21.6 MB |
+| 11 | **[⬇️ Moth-To-A-Flame-Interactive-POV-IG.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Webtoon Editorial Character Story + 3AM Interactive POV (18 Babak) | 115.0 dtk | 30 | 32.5 MB |
+| 12 | **[⬇️ Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4)** | 2D Dutch Winter LDR Storytelling (8 Adegan) | 124.0 dtk | 30 | 37.6 MB |
+| 13 | **[⬇️ Kota-Ini-Tak-Sama-Tanpamu-IG.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/Kota-Ini-Tak-Sama-Tanpamu-IG.mp4)** | 2D Romantic City Storytelling (8 Adegan) | 120.0 dtk | 30 | 36.9 MB |
+| 14 | **[⬇️ Pulang-Lagu-Jadi-Cerita-IG.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
+| 15 | **[⬇️ Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/untuk-siapa-lagu-jadi-cerita/Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Full Song (12 Adegan) | 190.0 dtk | 30 | 40.8 MB |
+| 16 | **[⬇️ Duka-Lagu-Jadi-Cerita-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/duka-lagu-jadi-cerita/Duka-Lagu-Jadi-Cerita-IG-60fps.mp4)** | 2D Character Storytelling (10 Adegan Kontinu) | 120.0 dtk | 60 | 39.5 MB |
+| 17 | **[⬇️ Keraton-Langit-Nusantara-2099-IG.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
+| 18 | **[⬇️ Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
+| 19 | **[⬇️ Serana-Lagu-Jadi-Cerita-IG.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
+| 20 | **[⬇️ Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
+| 21 | **[⬇️ Merry-Christmas-Music-UI-IG-60fps.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
+| 22 | **[⬇️ Die-For-You-Typography-IG.mp4](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
 
 > [!TIP]
-> **Download langsung ke HP:** Tap link `.mp4` di atas melalui aplikasi GitHub Mobile atau browser HP, lalu pilih **Download** atau **View raw** agar video tersimpan dengan kualitas penuh tanpa kompresi ulang.
+> **1-Tap Direct Download ke HP:** Semua link di atas langsung mengarah ke CDN `raw.githubusercontent.com` (`application/octet-stream`), jadi cukup **1 kali tap** dari browser HP atau aplikasi GitHub Mobile untuk langsung mengunduh file `.mp4` kualitas penuh tanpa melewati halaman viewer GitHub yang lambat!
 
 ---
 
