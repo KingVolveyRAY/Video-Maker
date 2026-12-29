@@ -13,13 +13,13 @@ import { AG, EASE } from "./components/AntigravityEmblem";
 import {
   GlobalFloatingStardust,
   Scene01PorcelainLevitation,
-  Scene02ModelEvolutionCascade,
+  Scene02PeriodicTableJourney,
   Scene04VoxelAntigravity3D,
-  Scene06WeightlessFinale,
+  Scene06PeriodicFinale,
 } from "./components/ProceduralScenes";
 import { FPS } from "./Root";
 
-const X_FADE = 24; // Silky 24-frame (0.40s) momentum-matched crossfade
+const X_FADE = 22; // Silky 22-frame (0.37s) momentum-matched crossfade
 
 function fluidWindow(
   frame: number,
@@ -44,7 +44,7 @@ function fluidWindow(
     : 1;
 
   const scaleIn = fadeIn
-    ? interpolate(frame, [startF, startF + X_FADE + 12], [0.968, 1.0], {
+    ? interpolate(frame, [startF, startF + X_FADE + 10], [0.968, 1.0], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
         easing: EASE.smooth,
@@ -65,15 +65,18 @@ function fluidWindow(
 }
 
 /**
- * GOOGLE ANTIGRAVITY EVOLUTION COMMERCIAL v2 (HYBRID: HYPERFRAMES + REMOTION 60 FPS)
+ * GOOGLE ANTIGRAVITY PERIODIC TABLE EVOLUTION v3 (HYBRID: HYPERFRAMES + REMOTION 60 FPS)
  *
- * Unified Beat-Grid & Multi-Layer Cinema SFX Master (28.283s = 1697 frames @ 60 FPS):
- * - Act 1 (0.00-5.40s, Remotion): Official Levitating Google Antigravity Logo -> "Dari Gemini 3.8" -> Obsidian Wave (5.00s boom)
- * - Act 2 (5.07-11.53s, Remotion): 420-Particle Morph 3.8 -> Hydrogen (6.48s) -> Argon (7.28s) -> Carbon (8.08s) -> NEON Drop (8.80s)
- * - Act 3 (11.20-15.60s, HyperFrames Clip A): Live Antigravity Orchestrator UI (Model Switcher + Typing + 3 Parallel Subagents)
- * - Act 4 (15.30-19.93s, Remotion): Depth-Sorted 3D Isometric Voxel Sculpture of the Official Antigravity "A" Arch
- * - Act 5 (19.60-24.00s, HyperFrames Clip B): Dual-Engine HyperFrames + Remotion Studio Timeline
- * - Act 6 (23.67-28.28s, Remotion): 4-Model Spiral Convergence -> Official Antigravity Finale -> Seamless Porcelain Loop
+ * Verified Live Model Lineup (antigravity.google/docs/models.md + releases.json):
+ *   1 H (Hydrogen) -> 18 Ar (Argon) -> 6 C (Carbon) -> 10 Ne (Neon) -> 2 He (Helium, TERBARU!)
+ *
+ * Unified Beat-Grid & 61-Hit CC0 Studio SFX Master (28.283s = 1697 frames @ 60 FPS):
+ * - Act 1 (0.00-5.25s, Remotion): Official Antigravity + Gemini Logo -> "Dari Gemini 3.8" -> Obsidian Wave (5.00s boom)
+ * - Act 2 (5.00-15.65s, Remotion): Living 18-Column Periodic Table Camera Journey introducing ALL 5 models ONE BY ONE
+ * - Act 3 (15.40-19.60s, HyperFrames Clip A): Live 5-Model Orchestrator UI + CC0 Mechanical Keystrokes + 3 Subagents
+ * - Act 4 (19.40-22.45s, Remotion): 3D Isometric Voxel Antigravity "A" Arch + Official Remotion Logo
+ * - Act 5 (22.20-25.00s, HyperFrames Clip B): Dual-Pipeline Studio with Official HyperFrames + Remotion + Antigravity Logos
+ * - Act 6 (24.80-28.28s, Remotion): 5-Element Spiral Finale -> Official Antigravity + 5 Periodic Cards -> Porcelain Loop
  */
 export const AntigravityHybridComposition: React.FC = () => {
   const frame = useCurrentFrame();
@@ -81,16 +84,16 @@ export const AntigravityHybridComposition: React.FC = () => {
   const { bands, bass } = sampleFft(frame);
 
   // Exact beat-locked frame windows @ 60 FPS (total 1697 frames = 28.283s)
-  const s1End = 324;    // 5.40s (obsidian wave completes at 5.14s on 5.00s boom)
-  const s2Start = 304;  // 5.07s
-  const s2End = 692;    // 11.53s
-  const s3Start = 672;  // 11.20s -> HyperFrames Clip A (4.40s = 264f -> ends 936 = 15.60s)
-  const s3Dur = 264;
-  const s4Start = 918;  // 15.30s -> 3D Voxel Antigravity "A" Arch (hits on 15.62s swoosh + boom)
-  const s4End = 1196;   // 19.93s
-  const s5Start = 1176; // 19.60s -> HyperFrames Clip B (4.40s = 264f -> ends 1440 = 24.00s)
-  const s5Dur = 264;
-  const s6Start = 1420; // 23.67s -> 4-Model Spiral Finale (boom at 24.55s, loop out 27.45-28.28s)
+  const s1End = 316;    // 5.27s
+  const s2Start = 300;  // 5.00s -> Periodic Table Overview + 5 One-by-One Model Spotlights
+  const s2End = 944;    // 15.73s
+  const s3Start = 924;  // 15.40s -> HyperFrames Clip A (4.20s = 252f -> ends 1176 = 19.60s)
+  const s3Dur = 252;
+  const s4Start = 1164; // 19.40s -> 3D Voxel Antigravity "A" Arch (ends 1348 = 22.47s)
+  const s4End = 1348;
+  const s5Start = 1332; // 22.20s -> HyperFrames Clip B (2.80s = 168f -> ends 1500 = 25.00s)
+  const s5Dur = 168;
+  const s6Start = 1488; // 24.80s -> 5-Element Periodic Finale + Porcelain Loop (ends 1697 = 28.28s)
 
   const w1 = fluidWindow(frame, 0, s1End, false, true);
   const w2 = fluidWindow(frame, s2Start, s2End, true, true);
@@ -101,17 +104,15 @@ export const AntigravityHybridComposition: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: AG.darkBg }}>
-      {/* Multi-Layer Cinematic Music + 30+ Beat-Locked SFX Mix */}
-      <Audio src={staticFile("antigravity-cinema-mix.mp3")} />
+      {/* 61-Hit CC0 Studio SFX + Music Mix (cinema-sfx-vfx) */}
+      <Audio src={staticFile("antigravity-v3-periodic-mix.mp3")} />
 
-      {/* ACT 1: Porcelain Levitation -> Official Antigravity Logo -> "Dari Gemini 3.8" -> Obsidian Wave */}
       {frame <= s1End && (
         <AbsoluteFill style={{ opacity: w1.opacity }}>
           <Scene01PorcelainLevitation globalSec={globalSec} bass={bass} bands={bands} />
         </AbsoluteFill>
       )}
 
-      {/* ACT 2: Real Model Evolution Cascade (3.8 -> Hydrogen -> Argon -> Carbon -> NEON) */}
       {frame >= s2Start && frame <= s2End && (
         <AbsoluteFill
           style={{
@@ -119,11 +120,10 @@ export const AntigravityHybridComposition: React.FC = () => {
             transform: `scale(${w2.scale.toFixed(4)})`,
           }}
         >
-          <Scene02ModelEvolutionCascade globalSec={globalSec} bass={bass} bands={bands} />
+          <Scene02PeriodicTableJourney globalSec={globalSec} bass={bass} bands={bands} />
         </AbsoluteFill>
       )}
 
-      {/* ACT 3: HyperFrames 60 FPS UI Clip A - Antigravity Orchestrator Workspace */}
       <Sequence from={s3Start} durationInFrames={s3Dur}>
         <AbsoluteFill
           style={{
@@ -145,7 +145,6 @@ export const AntigravityHybridComposition: React.FC = () => {
         </AbsoluteFill>
       </Sequence>
 
-      {/* ACT 4: Procedural 3D Isometric Voxel Google Antigravity "A" Arch */}
       {frame >= s4Start && frame <= s4End && (
         <AbsoluteFill
           style={{
@@ -157,7 +156,6 @@ export const AntigravityHybridComposition: React.FC = () => {
         </AbsoluteFill>
       )}
 
-      {/* ACT 5: HyperFrames 60 FPS UI Clip B - Dual-Engine HyperFrames + Remotion Studio */}
       <Sequence from={s5Start} durationInFrames={s5Dur}>
         <AbsoluteFill
           style={{
@@ -179,7 +177,6 @@ export const AntigravityHybridComposition: React.FC = () => {
         </AbsoluteFill>
       </Sequence>
 
-      {/* ACT 6: 4-Model Spiral Convergence -> Official Antigravity Finale -> Porcelain Loop */}
       {frame >= s6Start && (
         <AbsoluteFill
           style={{
@@ -187,11 +184,10 @@ export const AntigravityHybridComposition: React.FC = () => {
             transform: `scale(${w6.scale.toFixed(4)})`,
           }}
         >
-          <Scene06WeightlessFinale globalSec={globalSec} bass={bass} bands={bands} />
+          <Scene06PeriodicFinale globalSec={globalSec} bass={bass} bands={bands} />
         </AbsoluteFill>
       )}
 
-      {/* Continuous Persistent Living Stardust Binding All 6 Hybrid Acts */}
       <GlobalFloatingStardust globalSec={globalSec} bass={bass} />
     </AbsoluteFill>
   );

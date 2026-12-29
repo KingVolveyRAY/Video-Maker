@@ -1,7 +1,17 @@
 import React from "react";
 import { interpolate } from "remotion";
 import { FONTS } from "../fonts";
-import { AG, AntigravityLogo, clamp01, EASE, mix, MODEL_TIERS } from "./AntigravityEmblem";
+import {
+  AG,
+  AntigravityLogo,
+  clamp01,
+  EASE,
+  ElementAtomicLogo,
+  GeminiOfficialLogo,
+  mix,
+  PERIODIC_MODELS,
+  RemotionOfficialLogo,
+} from "./AntigravityEmblem";
 
 interface SceneProps {
   globalSec: number;
@@ -9,26 +19,22 @@ interface SceneProps {
   bands: number[];
 }
 
-/** Deterministic PRNG (zero unseeded Math.random for frame-identical parallel renders) */
 function seeded(i: number): number {
   const x = Math.sin(i * 127.1 + 311.7) * 43758.5453123;
   return x - Math.floor(x);
 }
 
-/**
- * PERSISTENT WEIGHTLESS STARDUST LAYER (Runs smoothly across ALL 6 acts!)
- * Gives HyperFrames UI clips and Remotion procedural scenes one shared living atmosphere.
- */
-const STARDUST = Array.from({ length: 34 }, (_, i) => {
+/** Persistent weightless stardust spanning all 6 hybrid acts */
+const STARDUST = Array.from({ length: 32 }, (_, i) => {
   const palette = [AG.blue, AG.emerald, AG.gold, AG.coral, "#E2E8F0"];
   return {
     x0: seeded(i * 3 + 1) * 1920,
     y0: seeded(i * 3 + 2) * 1080,
-    speedY: 16 + seeded(i * 3 + 3) * 34,
-    swayAmp: 12 + seeded(i * 5 + 4) * 26,
+    speedY: 16 + seeded(i * 3 + 3) * 32,
+    swayAmp: 12 + seeded(i * 5 + 4) * 24,
     swayFreq: 0.45 + seeded(i * 5 + 5) * 0.7,
     phase: seeded(i * 7 + 6) * Math.PI * 2,
-    r: 1.6 + seeded(i * 7 + 7) * 3.1,
+    r: 1.6 + seeded(i * 7 + 7) * 3.0,
     color: palette[i % palette.length],
   };
 });
@@ -38,7 +44,7 @@ export const GlobalFloatingStardust: React.FC<{ globalSec: number; bass: number 
   bass,
 }) => {
   const isLightMode = globalSec < 4.75 || globalSec > 27.75;
-  const baseOp = isLightMode ? 0.16 : 0.28 + bass * 0.18;
+  const baseOp = isLightMode ? 0.16 : 0.26 + bass * 0.16;
 
   return (
     <svg
@@ -57,7 +63,7 @@ export const GlobalFloatingStardust: React.FC<{ globalSec: number; bass: number 
             key={i}
             cx={x.toFixed(1)}
             cy={y.toFixed(1)}
-            r={(p.r * (0.9 + bass * 0.28)).toFixed(2)}
+            r={(p.r * (0.9 + bass * 0.25)).toFixed(2)}
             fill={isLightMode && p.color === "#E2E8F0" ? "#94A3B8" : p.color}
             opacity={(baseOp * pulse).toFixed(3)}
           />
@@ -67,7 +73,6 @@ export const GlobalFloatingStardust: React.FC<{ globalSec: number; bass: number 
   );
 };
 
-/** Subtle precision dot-matrix canvas overlay */
 const SubtleDotGrid: React.FC<{ mode: "light" | "dark" }> = ({ mode }) => (
   <>
     <defs>
@@ -75,9 +80,9 @@ const SubtleDotGrid: React.FC<{ mode: "light" | "dark" }> = ({ mode }) => (
         <circle
           cx={13}
           cy={13}
-          r={1.35}
+          r={1.3}
           fill={mode === "light" ? "#1E3A8A" : "#93C5FD"}
-          opacity={mode === "light" ? 0.08 : 0.09}
+          opacity={mode === "light" ? 0.08 : 0.085}
         />
       </pattern>
     </defs>
@@ -86,69 +91,65 @@ const SubtleDotGrid: React.FC<{ mode: "light" | "dark" }> = ({ mode }) => (
 );
 
 /**
- * ACT 1 (0.00s - 5.40s):
- * Porcelain Weightless Gallery -> Official Google Antigravity Logo Levitation ->
- * "Dari Gemini 3.8" -> Obsidian Anti-Gravity Horizon Wave rising on the 5.00s Drop Boom!
+ * ACT 1 (0.00s - 5.25s):
+ * Porcelain Gallery -> Official Google Antigravity + Gemini Lockup ->
+ * "Dari Gemini 3.8 / Kini lahir dari Tabel Periodik." -> Obsidian Drop Wave (5.00s boom!)
  */
 export const Scene01PorcelainLevitation: React.FC<SceneProps> = ({ globalSec, bass }) => {
-  // Phase 1A (0.00s - 2.15s): Official logo draw-on + levitation + slide left for brand lockup
-  const logoReveal = interpolate(globalSec, [0.05, 0.95], [0.22, 1], {
+  const logoReveal = interpolate(globalSec, [0.05, 0.92], [0.22, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.smooth,
   });
-  const logoLift = interpolate(globalSec, [0.0, 1.3], [22, 0], {
+  const logoLift = interpolate(globalSec, [0.0, 1.2], [22, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.smooth,
   });
   const floatWave = Math.sin(globalSec * 2.7) * 7.5;
-
-  const lockupSlide = interpolate(globalSec, [1.02, 1.62], [0, 1], {
+  const lockupSlide = interpolate(globalSec, [0.95, 1.55], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.smooth,
   });
-  const brandOut = interpolate(globalSec, [2.0, 2.42], [1, 0], {
+  const brandOut = interpolate(globalSec, [1.95, 2.38], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.inOut,
   });
-  const brandExitY = interpolate(globalSec, [2.0, 2.42], [0, -34], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE.inOut,
-  });
-
-  // Phase 1B (2.15s - 4.75s): "Dari Gemini 3.8" synced to 2.05s whoosh
-  const originIn = interpolate(globalSec, [2.14, 2.68], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE.smooth,
-  });
-  const originY = interpolate(globalSec, [2.14, 2.68], [38, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE.smooth,
-  });
-  const underlineDraw = interpolate(globalSec, [2.62, 3.35], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE.smooth,
-  });
-  const originScale = interpolate(globalSec, [4.28, 5.02], [1.0, 0.92], {
+  const brandExitY = interpolate(globalSec, [1.95, 2.38], [0, -34], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.inOut,
   });
 
-  // Phase 1C (4.42s - 5.14s): Obsidian Anti-Gravity Horizon Wave rising into 5.00s bass boom!
+  const originIn = interpolate(globalSec, [2.1, 2.62], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE.smooth,
+  });
+  const originY = interpolate(globalSec, [2.1, 2.62], [36, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE.smooth,
+  });
+  const underlineDraw = interpolate(globalSec, [2.58, 3.3], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE.smooth,
+  });
+  const originScale = interpolate(globalSec, [4.35, 5.02], [1.0, 0.92], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE.inOut,
+  });
+
   const waveT = interpolate(globalSec, [4.42, 5.14], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.inOut,
   });
-  const waveR = mix(0, 2320, waveT);
+  const waveR = mix(0, 2340, waveT);
   const rimOp = interpolate(globalSec, [4.44, 4.94, 5.18], [0, 0.95, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -187,10 +188,8 @@ export const Scene01PorcelainLevitation: React.FC<SceneProps> = ({ globalSec, ba
       <rect width={1920} height={1080} fill="url(#s01-aura-warm)" />
       <SubtleDotGrid mode="light" />
 
-      {/* Phase 1A: Official Levitating Google Antigravity Logo + Wordmark */}
       {brandOut > 0.01 && (
         <g opacity={brandOut.toFixed(3)} transform={`translate(0, ${brandExitY.toFixed(1)})`}>
-          {/* Soft levitation shadow underneath logo */}
           <ellipse
             cx={logoX.toFixed(1)}
             cy={(540 + logoSize * 0.56).toFixed(1)}
@@ -225,26 +224,28 @@ export const Scene01PorcelainLevitation: React.FC<SceneProps> = ({ globalSec, ba
         </g>
       )}
 
-      {/* Phase 1B: Editorial "Dari Gemini 3.8" */}
       {originIn > 0.01 && (
         <g
           opacity={originIn.toFixed(3)}
           transform={`translate(960, ${(536 + originY).toFixed(1)}) scale(${originScale.toFixed(4)}) translate(-960, -536)`}
         >
+          {/* Official 4-Color Google Gemini Sparkle above headline */}
+          <GeminiOfficialLogo x={960} y={352} size={52} />
+
           <text
             x={960}
-            y={416}
+            y={422}
             textAnchor="middle"
             fill={AG.mutedDark}
             fontFamily={FONTS.mono}
-            fontSize={28}
+            fontSize={27}
             fontWeight={700}
             letterSpacing={5}
           >
-            AWAL PERJALANAN
+            EVOLUSI MODEL GEMINI
           </text>
 
-          <text x={960} y={558} textAnchor="middle" fontSize={132} letterSpacing={-3}>
+          <text x={960} y={558} textAnchor="middle" fontSize={130} letterSpacing={-3}>
             <tspan fill={AG.inkDark} fontFamily={FONTS.serifItalic} fontWeight={600}>
               Dari Gemini{" "}
             </tspan>
@@ -253,11 +254,10 @@ export const Scene01PorcelainLevitation: React.FC<SceneProps> = ({ globalSec, ba
             </tspan>
           </text>
 
-          {/* Sculpted 4-color Google underline */}
           <rect
-            x={(960 - 250 * underlineDraw).toFixed(1)}
+            x={(960 - 260 * underlineDraw).toFixed(1)}
             y={592}
-            width={(500 * underlineDraw).toFixed(1)}
+            width={(520 * underlineDraw).toFixed(1)}
             height={7}
             rx={3.5}
             fill="url(#s01-g4)"
@@ -265,19 +265,18 @@ export const Scene01PorcelainLevitation: React.FC<SceneProps> = ({ globalSec, ba
 
           <text
             x={960}
-            y={666}
+            y={668}
             textAnchor="middle"
             fill={AG.mutedDark}
             fontFamily={FONTS.sans}
             fontSize={36}
             fontWeight={500}
           >
-            Satu model tunggal, sebelum semuanya melompat.
+            Kini berevolusi ke 5 unsur di Tabel Periodik.
           </text>
         </g>
       )}
 
-      {/* Phase 1C: Obsidian Anti-Gravity Horizon Wave rising into the 5.00s Bass Drop */}
       {waveR > 2 && (
         <g>
           <circle
@@ -297,188 +296,129 @@ export const Scene01PorcelainLevitation: React.FC<SceneProps> = ({ globalSec, ba
 };
 
 /* ============================================================================
- * PARTICLE MORPH ENGINE (3.8 -> Elemental Vortex -> NEON)
- * High-precision geometric glyph point sampler (420 particles)
+ * AUTHENTIC 18-COLUMN IUPAC PERIODIC TABLE DATA (Real Symbols & Coordinates)
  * ==========================================================================*/
-interface Pt {
-  x: number;
-  y: number;
+interface PtCell {
+  z: number;
+  sym: string;
+  col: number; // 1..18
+  row: number; // 1..7
 }
 
-function buildTextPoints(word: "3.8" | "NEON", count: number): Pt[] {
-  const segs: [number, number, number, number][] = [];
-  const addPoly = (pts: [number, number][], ox: number, oy: number, sx: number, sy: number) => {
-    for (let i = 0; i < pts.length - 1; i++) {
-      segs.push([
-        ox + pts[i][0] * sx,
-        oy + pts[i][1] * sy,
-        ox + pts[i + 1][0] * sx,
-        oy + pts[i + 1][1] * sy,
-      ]);
-    }
-  };
-  const addArc = (
-    cx: number,
-    cy: number,
-    rx: number,
-    ry: number,
-    a0: number,
-    a1: number,
-    steps: number,
-  ) => {
-    for (let i = 0; i < steps; i++) {
-      const t0 = a0 + ((a1 - a0) * i) / steps;
-      const t1 = a0 + ((a1 - a0) * (i + 1)) / steps;
-      segs.push([
-        cx + Math.cos(t0) * rx,
-        cy + Math.sin(t0) * ry,
-        cx + Math.cos(t1) * rx,
-        cy + Math.sin(t1) * ry,
-      ]);
-    }
-  };
+const REAL_PERIODIC_CELLS: PtCell[] = [
+  // Period 1
+  { z: 1, sym: "H", col: 1, row: 1 },
+  { z: 2, sym: "He", col: 18, row: 1 },
+  // Period 2
+  { z: 3, sym: "Li", col: 1, row: 2 }, { z: 4, sym: "Be", col: 2, row: 2 },
+  { z: 5, sym: "B", col: 13, row: 2 }, { z: 6, sym: "C", col: 14, row: 2 },
+  { z: 7, sym: "N", col: 15, row: 2 }, { z: 8, sym: "O", col: 16, row: 2 },
+  { z: 9, sym: "F", col: 17, row: 2 }, { z: 10, sym: "Ne", col: 18, row: 2 },
+  // Period 3
+  { z: 11, sym: "Na", col: 1, row: 3 }, { z: 12, sym: "Mg", col: 2, row: 3 },
+  { z: 13, sym: "Al", col: 13, row: 3 }, { z: 14, sym: "Si", col: 14, row: 3 },
+  { z: 15, sym: "P", col: 15, row: 3 }, { z: 16, sym: "S", col: 16, row: 3 },
+  { z: 17, sym: "Cl", col: 17, row: 3 }, { z: 18, sym: "Ar", col: 18, row: 3 },
+  // Period 4
+  ...["K","Ca","Sc","Ti","V","Cr","Mn","Fe","Co","Ni","Cu","Zn","Ga","Ge","As","Se","Br","Kr"].map((sym, i) => ({
+    z: 19 + i, sym, col: i + 1, row: 4,
+  })),
+  // Period 5
+  ...["Rb","Sr","Y","Zr","Nb","Mo","Tc","Ru","Rh","Pd","Ag","Cd","In","Sn","Sb","Te","I","Xe"].map((sym, i) => ({
+    z: 37 + i, sym, col: i + 1, row: 5,
+  })),
+  // Period 6
+  ...["Cs","Ba","La","Hf","Ta","W","Re","Os","Ir","Pt","Au","Hg","Tl","Pb","Bi","Po","At","Rn"].map((sym, i) => ({
+    z: i < 3 ? 55 + i : 69 + i, sym, col: i + 1, row: 6,
+  })),
+  // Period 7
+  ...["Fr","Ra","Ac","Rf","Db","Sg","Bh","Hs","Mt","Ds","Rg","Cn","Nh","Fl","Mc","Lv","Ts","Og"].map((sym, i) => ({
+    z: i < 3 ? 87 + i : 101 + i, sym, col: i + 1, row: 7,
+  })),
+];
 
-  if (word === "3.8") {
-    // Bold sculpted "3"
-    addArc(760, 468, 78, 66, -Math.PI * 0.85, Math.PI * 0.52, 16);
-    addArc(762, 608, 86, 74, -Math.PI * 0.48, Math.PI * 0.88, 18);
-    // Dot "."
-    addArc(942, 662, 20, 20, 0, Math.PI * 2, 10);
-    // Bold sculpted "8"
-    addArc(1135, 466, 72, 64, 0, Math.PI * 2, 18);
-    addArc(1135, 606, 84, 76, 0, Math.PI * 2, 20);
-  } else {
-    // Bold dead-center "NEON" (spans x = 576..1344 -> exact center x = 960!)
-    const yTop = 500;
-    const yBot = 674;
-    const h = yBot - yTop;
-    // N (576..708)
-    addPoly([[0, 1], [0, 0], [1, 1], [1, 0]], 576, yTop, 132, h);
-    // E (784..902)
-    addPoly([[1, 0], [0, 0], [0, 1], [1, 1]], 784, yTop, 118, h);
-    addPoly([[0, 0.5], [0.86, 0.5]], 784, yTop, 118, h);
-    // O (center 1060, rx=74 -> 986..1134)
-    addArc(1060, (yTop + yBot) / 2, 74, 87, 0, Math.PI * 2, 28);
-    // N (1212..1344)
-    addPoly([[0, 1], [0, 0], [1, 1], [1, 0]], 1212, yTop, 132, h);
-  }
+const MODEL_BY_Z = new Map(PERIODIC_MODELS.map((m) => [m.atomicNumber, m]));
 
-  const lengths = segs.map(([x1, y1, x2, y2]) => Math.hypot(x2 - x1, y2 - y1));
-  const total = lengths.reduce((a, b) => a + b, 0);
-  const pts: Pt[] = [];
-  for (let i = 0; i < count; i++) {
-    let target = ((i + 0.5) / count) * total;
-    let si = 0;
-    while (si < lengths.length - 1 && target > lengths[si]) {
-      target -= lengths[si];
-      si++;
-    }
-    const [x1, y1, x2, y2] = segs[si];
-    const t = lengths[si] > 0 ? target / lengths[si] : 0;
-    // Tight volumetric scatter for crisp razor-legible particle typography
-    const spread = 9.5;
-    pts.push({
-      x: x1 + (x2 - x1) * t + (seeded(i * 11 + 3) - 0.5) * spread,
-      y: y1 + (y2 - y1) * t + (seeded(i * 13 + 7) - 0.5) * spread,
-    });
-  }
-  return pts;
+// Periodic table grid layout centered cleanly in 1920x1080
+const PT_CELL_W = 84;
+const PT_CELL_H = 88;
+const PT_GAP = 8;
+const PT_STEP_X = PT_CELL_W + PT_GAP; // 92
+const PT_STEP_Y = PT_CELL_H + PT_GAP; // 96
+const PT_ORIGIN_X = 960 - (18 * PT_STEP_X - PT_GAP) / 2; // 136
+const PT_ORIGIN_Y = 250;
+
+function cellCenter(col: number, row: number): { x: number; y: number } {
+  return {
+    x: PT_ORIGIN_X + (col - 1) * PT_STEP_X + PT_CELL_W / 2,
+    y: PT_ORIGIN_Y + (row - 1) * PT_STEP_Y + PT_CELL_H / 2,
+  };
 }
-
-const P_COUNT = 520;
-const PTS_38 = buildTextPoints("3.8", P_COUNT);
-const PTS_NEON = buildTextPoints("NEON", P_COUNT);
-const P_META = Array.from({ length: P_COUNT }, (_, i) => ({
-  angle: seeded(i * 9 + 1) * Math.PI * 2,
-  orbitR: 250 + seeded(i * 9 + 2) * 340,
-  orbitSpeed: (seeded(i * 9 + 3) > 0.5 ? 1 : -1) * (0.9 + seeded(i * 9 + 4) * 1.4),
-  r: 2.3 + seeded(i * 9 + 5) * 3.1,
-  phase: seeded(i * 9 + 6) * Math.PI * 2,
-}));
 
 /**
- * ACT 2 (5.05s - 11.45s):
- * True Google Antigravity Model Evolution Cascade!
- * 3.8 (5.05-6.45s) -> Hydrogen (6.48s) -> Argon (7.28s) -> Carbon (8.08s) -> NEON Drop Boom (8.80s)!
+ * ACT 2 (5.00s - 15.65s):
+ * LIVING PERIODIC TABLE CAMERA JOURNEY — ONE-BY-ONE INTRODUCTION OF ALL 5 REAL ANTIGRAVITY MODELS!
+ * Wide Overview (5.00-5.85s) ->
+ *   1) Hydrogen (1 H, 5.85-7.65s) ->
+ *   2) Argon (18 Ar, 7.65-9.45s) ->
+ *   3) Carbon (6 C, 9.45-11.25s) ->
+ *   4) Neon (10 Ne, 11.25-13.15s) ->
+ *   5) Helium TERBARU! (2 He, 13.15-15.65s)
  */
-export const Scene02ModelEvolutionCascade: React.FC<SceneProps> = ({ globalSec, bass, bands }) => {
-  // Active color shifts smoothly per model generation
-  const activeTierIdx =
-    globalSec >= 8.8
-      ? 3
-      : globalSec >= 8.05
-        ? 2
-        : globalSec >= 7.25
-          ? 1
-          : globalSec >= 6.45
-            ? 0
-            : -1;
-
-  const currentColor =
-    activeTierIdx === -1 ? "#38BDF8" : MODEL_TIERS[activeTierIdx].color;
-
-  // Particle state progression:
-  // 5.05-6.45: locked on "3.8"
-  // 6.45-8.80: swirling living elemental nebula orbiting behind Hydrogen -> Argon -> Carbon
-  // 8.80+: snaps cleanly into glowing "NEON" beneath Official Antigravity Logo!
-  const disperse = interpolate(globalSec, [6.36, 6.72], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE.smooth,
-  });
-  const reformNeon = interpolate(globalSec, [8.74, 9.26], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE.smooth,
-  });
-
-  // Top lineage progress rail (0 = 3.8, 1 = Hydrogen, 2 = Argon, 3 = Carbon, 4 = Neon)
-  const railNodes = [
-    { label: "3.8", color: "#94A3B8", t: 5.05 },
-    { label: "Hydrogen", color: "#38BDF8", t: 6.45 },
-    { label: "Argon", color: "#A78BFA", t: 7.25 },
-    { label: "Carbon", color: "#34D399", t: 8.05 },
-    { label: "Neon", color: "#3186FF", t: 8.8 },
-  ];
-  const railProgress = interpolate(
-    globalSec,
-    [5.2, 6.48, 7.28, 8.08, 8.82],
-    [0, 0.25, 0.5, 0.75, 1],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE.smooth },
+export const Scene02PeriodicTableJourney: React.FC<SceneProps> = ({ globalSec, bass }) => {
+  // Determine active model index (-1 during 5.00-5.85s establishing overview)
+  const activeIdx = PERIODIC_MODELS.findIndex(
+    (m) => globalSec >= m.startSec && globalSec < m.endSec,
   );
+  const effectiveIdx = globalSec >= PERIODIC_MODELS[4].startSec ? 4 : activeIdx;
+  const activeModel = effectiveIdx >= 0 ? PERIODIC_MODELS[effectiveIdx] : null;
 
-  // Drop shockwaves at 5.00s (3.8) and 8.80s (NEON!)
-  const shock1 = interpolate(globalSec, [5.0, 5.75], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE.snap,
-  });
-  const shockNeon = interpolate(globalSec, [8.8, 9.65], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: EASE.snap,
-  });
+  // Smooth After Effects camera keyframe interpolation across the Periodic Table!
+  // Camera smoothly moves from wide overview [960, 565, scale 1.0] into EACH element's real (col, row) tile!
+  const kfTimes = [5.0, 5.72, 6.25, 7.52, 8.05, 9.32, 9.85, 11.12, 11.65, 13.02, 13.55, 15.55];
+  const pts = PERIODIC_MODELS.map((m) => cellCenter(m.col, m.row));
+  const kfX = [960, 960, pts[0].x, pts[0].x, pts[1].x, pts[1].x, pts[2].x, pts[2].x, pts[3].x, pts[3].x, pts[4].x, pts[4].x];
+  const kfY = [565, 565, pts[0].y, pts[0].y, pts[1].y, pts[1].y, pts[2].y, pts[2].y, pts[3].y, pts[3].y, pts[4].y, pts[4].y];
+  const kfS = [0.92, 1.0, 1.88, 1.94, 1.88, 1.94, 1.88, 1.94, 1.92, 2.0, 1.96, 2.08];
 
-  // Hero Neon Reveal (8.80s+)
-  const neonIn = interpolate(globalSec, [8.78, 9.24], [0, 1], {
+  const camX = interpolate(globalSec, kfTimes, kfX, {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.smooth,
   });
-  const neonSubIn = interpolate(globalSec, [9.25, 9.7], [0, 1], {
+  const camY = interpolate(globalSec, kfTimes, kfY, {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE.smooth,
+  });
+  const camScale = interpolate(globalSec, kfTimes, kfS, {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.smooth,
   });
 
-  // Subtle camera momentum glide into Act 3 (10.95-11.45s)
-  const exitZoom = interpolate(globalSec, [10.95, 11.45], [1.0, 1.07], {
+  // Subtle backdrop dimming when a model spotlight card opens so typography pops with 10/10 contrast
+  const focusDim = interpolate(globalSec, [5.75, 6.18], [0, 0.72], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: EASE.inOut,
+    easing: EASE.smooth,
   });
 
-  const label38Op = interpolate(globalSec, [5.15, 5.5, 6.28, 6.52], [0, 1, 1, 0], {
+  const overviewOp = interpolate(globalSec, [5.04, 5.34, 5.72, 6.02], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+
+  const auraColor = activeModel ? activeModel.color : AG.blue;
+
+  // Shockwaves on overview drop (5.00s), Neon (11.25s), and Helium TERBARU (13.18s)
+  const shockHelium = interpolate(globalSec, [13.18, 14.05], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE.snap,
+  });
+  // Brief 3-frame chromatic impact offset right on Helium drop!
+  const chromaShift = interpolate(globalSec, [13.18, 13.34], [6.5, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -486,341 +426,461 @@ export const Scene02ModelEvolutionCascade: React.FC<SceneProps> = ({ globalSec, 
   return (
     <svg width={1920} height={1080} viewBox="0 0 1920 1080">
       <defs>
-        <radialGradient id="s02-nebula" cx="50%" cy="52%" r="54%">
-          <stop offset="0%" stopColor={currentColor} stopOpacity={0.28 + bass * 0.14} />
-          <stop offset="52%" stopColor={AG.blue} stopOpacity={0.08} />
+        <radialGradient id="pt-bg-glow" cx="50%" cy="50%" r="58%">
+          <stop offset="0%" stopColor={auraColor} stopOpacity={0.26 + bass * 0.14} />
+          <stop offset="52%" stopColor={AG.blue} stopOpacity={0.07} />
           <stop offset="100%" stopColor={AG.darkBg} stopOpacity={0} />
         </radialGradient>
-        <linearGradient id="s02-rail-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#38BDF8" />
-          <stop offset="35%" stopColor="#A78BFA" />
-          <stop offset="68%" stopColor="#34D399" />
-          <stop offset="100%" stopColor="#FBBC04" />
-        </linearGradient>
       </defs>
 
       <rect width={1920} height={1080} fill={AG.darkBg} />
-      <rect width={1920} height={1080} fill="url(#s02-nebula)" />
+      <rect width={1920} height={1080} fill="url(#pt-bg-glow)" />
       <SubtleDotGrid mode="dark" />
 
-      <g transform={`translate(960, 540) scale(${exitZoom.toFixed(4)}) translate(-960, -540)`}>
-        {/* Top Lineage Evolution Rail (3.8 -> Hydrogen -> Argon -> Carbon -> Neon) */}
-        <g transform="translate(0, 94)">
-          <line
-            x1={420}
-            y1={0}
-            x2={1500}
-            y2={0}
-            stroke="rgba(148,163,184,0.22)"
-            strokeWidth={4}
-            strokeLinecap="round"
+      {/* LIVING 18-COLUMN PERIODIC TABLE WORLD (Pans & Zooms smoothly to each real element!) */}
+      <g
+        transform={`translate(960, 540) scale(${camScale.toFixed(4)}) translate(${(-camX).toFixed(1)}, ${(-camY).toFixed(1)})`}
+      >
+        {/* Group & Period Coordinate Laser Guides locked onto the active element */}
+        {activeModel && (() => {
+          const c = cellCenter(activeModel.col, activeModel.row);
+          return (
+            <g opacity={0.34}>
+              <line x1={c.x} y1={PT_ORIGIN_Y - 35} x2={c.x} y2={PT_ORIGIN_Y + 7 * PT_STEP_Y} stroke={activeModel.color} strokeWidth={2.5} strokeDasharray="8 6" />
+              <line x1={PT_ORIGIN_X - 35} y1={c.y} x2={PT_ORIGIN_X + 18 * PT_STEP_X} y2={c.y} stroke={activeModel.color} strokeWidth={2.5} strokeDasharray="8 6" />
+            </g>
+          );
+        })()}
+
+        {/* All 90 Real Periodic Table Cells */}
+        {REAL_PERIODIC_CELLS.map((cell) => {
+          const m = MODEL_BY_Z.get(cell.z);
+          const x = PT_ORIGIN_X + (cell.col - 1) * PT_STEP_X;
+          const y = PT_ORIGIN_Y + (cell.row - 1) * PT_STEP_Y;
+          const isCurrent = activeModel?.atomicNumber === cell.z;
+          const isAntigravity = Boolean(m);
+          const alreadyVisited = m ? globalSec >= m.startSec : false;
+
+          const fill = isCurrent
+            ? `${m!.color}38`
+            : isAntigravity
+              ? alreadyVisited
+                ? `${m!.color}22`
+                : `${m!.color}16`
+              : "rgba(15, 23, 42, 0.72)";
+          const stroke = isCurrent
+            ? m!.color
+            : isAntigravity
+              ? `${m!.color}BB`
+              : "rgba(100, 116, 139, 0.25)";
+          const sw = isCurrent ? 3.2 : isAntigravity ? 2.0 : 1.0;
+
+          return (
+            <g key={cell.z} opacity={isCurrent ? 1 : isAntigravity ? 0.94 : 0.62}>
+              {isCurrent && (
+                <rect
+                  x={x - 6}
+                  y={y - 6}
+                  width={PT_CELL_W + 12}
+                  height={PT_CELL_H + 12}
+                  rx={16}
+                  fill={m!.color}
+                  opacity={0.22 + bass * 0.14}
+                />
+              )}
+              <rect
+                x={x}
+                y={y}
+                width={PT_CELL_W}
+                height={PT_CELL_H}
+                rx={11}
+                fill={fill}
+                stroke={stroke}
+                strokeWidth={sw}
+              />
+              <text
+                x={x + 9}
+                y={y + 21}
+                fill={isAntigravity ? m!.color : "#64748B"}
+                fontFamily={FONTS.mono}
+                fontSize={14}
+                fontWeight={700}
+              >
+                {cell.z}
+              </text>
+              <text
+                x={x + PT_CELL_W / 2}
+                y={y + 56}
+                textAnchor="middle"
+                fill={isAntigravity ? "#F8FAFC" : "#94A3B8"}
+                fontFamily={FONTS.sans}
+                fontSize={isAntigravity ? 31 : 24}
+                fontWeight={isAntigravity ? 800 : 600}
+              >
+                {cell.sym}
+              </text>
+              {isAntigravity && (
+                <text
+                  x={x + PT_CELL_W / 2}
+                  y={y + 77}
+                  textAnchor="middle"
+                  fill={m!.color}
+                  fontFamily={FONTS.mono}
+                  fontSize={12}
+                  fontWeight={700}
+                >
+                  {m!.id.toUpperCase()}
+                </text>
+              )}
+            </g>
+          );
+        })}
+      </g>
+
+      {/* Establishing Wide-Shot Title (5.00s - 5.85s) */}
+      {overviewOp > 0.01 && (
+        <g opacity={overviewOp.toFixed(3)}>
+          <text
+            x={960}
+            y={128}
+            textAnchor="middle"
+            fill="#F8FAFC"
+            fontFamily={FONTS.serif}
+            fontSize={64}
+            fontWeight={700}
+            letterSpacing={-1}
+          >
+            Tabel Periodik Model Antigravity
+          </text>
+          <text
+            x={960}
+            y={180}
+            textAnchor="middle"
+            fill="#94A3B8"
+            fontFamily={FONTS.mono}
+            fontSize={26}
+            fontWeight={600}
+            letterSpacing={3}
+          >
+            5 UNSUR KIMIA • KENALI SATU PER SATU
+          </text>
+        </g>
+      )}
+
+      {/* Smooth Cinematic Backdrop Vignette during One-by-One Model Spotlight */}
+      {focusDim > 0.01 && (
+        <rect width={1920} height={1080} fill="#050812" opacity={focusDim.toFixed(3)} />
+      )}
+
+      {/* Helium TERBARU Shockwave Ring */}
+      {shockHelium > 0 && shockHelium < 1 && (
+        <>
+          <circle
+            cx={960}
+            cy={520}
+            r={(110 + shockHelium * 900).toFixed(1)}
+            fill="none"
+            stroke={AG.gold}
+            strokeWidth={(9 * (1 - shockHelium)).toFixed(2)}
+            opacity={(0.8 * (1 - shockHelium)).toFixed(3)}
           />
-          <line
-            x1={420}
-            y1={0}
-            x2={(420 + 1080 * railProgress).toFixed(1)}
-            y2={0}
-            stroke="url(#s02-rail-grad)"
-            strokeWidth={5}
-            strokeLinecap="round"
+          <circle
+            cx={960}
+            cy={520}
+            r={(70 + shockHelium * 680).toFixed(1)}
+            fill="none"
+            stroke={AG.cyan}
+            strokeWidth={(5 * (1 - shockHelium)).toFixed(2)}
+            opacity={(0.65 * (1 - shockHelium)).toFixed(3)}
           />
-          {railNodes.map((n, idx) => {
-            const x = 420 + idx * 270;
-            const lit = globalSec >= n.t - 0.04;
-            const isCurrent =
-              (idx === 0 && activeTierIdx === -1) || idx === activeTierIdx + 1;
-            const dotR = isCurrent ? 11 + bass * 2.5 : lit ? 8 : 6;
+        </>
+      )}
+
+      {/* ONE-BY-ONE DEDICATED MODEL SPOTLIGHT CARD (Each model gets its own focused moment!) */}
+      {PERIODIC_MODELS.map((m, idx) => {
+        const inP = interpolate(globalSec, [m.startSec - 0.05, m.startSec + 0.28], [0, 1], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+          easing: EASE.smooth,
+        });
+        const outP =
+          idx < PERIODIC_MODELS.length - 1
+            ? interpolate(globalSec, [m.endSec - 0.18, m.endSec + 0.06], [1, 0], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+                easing: EASE.inOut,
+              })
+            : 1;
+        const op = Math.min(inP, outP);
+        if (op <= 0.01) return null;
+
+        const cardScale = mix(0.9, 1.0, inP) * mix(1.05, 1.0, outP);
+        const slideY = mix(34, 0, inP) + mix(-24, 0, outP);
+        const isHe = m.id === "helium";
+
+        return (
+          <g
+            key={m.id}
+            opacity={op.toFixed(3)}
+            transform={`translate(960, ${(500 + slideY).toFixed(1)}) scale(${cardScale.toFixed(4)}) translate(-960, -500)`}
+          >
+            {/* Main Frosted Obsidian Spotlight Stage */}
+            <rect
+              x={210}
+              y={220}
+              width={1500}
+              height={560}
+              rx={34}
+              fill="rgba(10, 16, 32, 0.92)"
+              stroke={m.color}
+              strokeWidth={isHe ? 3.2 : 2.2}
+            />
+
+            {/* LEFT COLUMN: Iconic Giant Periodic Tile + Bespoke Atomic Electron-Shell Emblem */}
+            <rect
+              x={262}
+              y={272}
+              width={450}
+              height={456}
+              rx={26}
+              fill="rgba(6, 10, 22, 0.92)"
+              stroke={`${m.color}88`}
+              strokeWidth={2}
+            />
+            {/* Top row of Periodic Tile: Atomic Number + Atomic Mass */}
+            <text
+              x={298}
+              y={332}
+              fill={m.color}
+              fontFamily={FONTS.mono}
+              fontSize={44}
+              fontWeight={800}
+            >
+              {m.atomicNumber}
+            </text>
+            <text
+              x={676}
+              y={326}
+              textAnchor="end"
+              fill="#94A3B8"
+              fontFamily={FONTS.mono}
+              fontSize={24}
+              fontWeight={600}
+            >
+              {m.mass}
+            </text>
+
+            {/* Bespoke Chemistry-Accurate Atomic Logo (Real Bohr Electron Shells!) */}
+            <ElementAtomicLogo
+              model={m}
+              x={487}
+              y={482}
+              radius={108}
+              globalSec={globalSec}
+              bass={bass}
+            />
+
+            {/* Element Position Label inside Tile */}
+            <text
+              x={487}
+              y={658}
+              textAnchor="middle"
+              fill="#F8FAFC"
+              fontFamily={FONTS.sans}
+              fontSize={34}
+              fontWeight={800}
+            >
+              {m.name.replace("Gemini ", "")}
+            </text>
+            <text
+              x={487}
+              y={696}
+              textAnchor="middle"
+              fill={m.color}
+              fontFamily={FONTS.mono}
+              fontSize={20}
+              fontWeight={700}
+              letterSpacing={1.5}
+            >
+              {`PERIODE ${m.row} • GOLONGAN ${m.col}`}
+            </text>
+
+            {/* RIGHT COLUMN: Official Gemini Sparkle + Order Counter + Capabilities */}
+            {/* Top step pill + badge */}
+            <text
+              x={768}
+              y={326}
+              fill="#94A3B8"
+              fontFamily={FONTS.mono}
+              fontSize={26}
+              fontWeight={700}
+              letterSpacing={3}
+            >
+              {`${m.order}  •  ${m.elementType}`}
+            </text>
+
+            {/* Plan / Status Badge (Highlighted Gold for NEWEST Helium!) */}
+            <rect
+              x={768}
+              y={356}
+              width={isHe ? 344 : 330}
+              height={46}
+              rx={23}
+              fill={isHe ? "rgba(251, 188, 4, 0.22)" : "rgba(15, 23, 42, 0.9)"}
+              stroke={m.color}
+              strokeWidth={2}
+            />
+            <text
+              x={768 + (isHe ? 172 : 165)}
+              y={387}
+              textAnchor="middle"
+              fill={isHe ? "#FFE432" : m.color}
+              fontFamily={FONTS.mono}
+              fontSize={22}
+              fontWeight={700}
+              letterSpacing={2}
+            >
+              {m.badge}
+            </text>
+
+            {/* Official 4-Color Google Gemini Logo + Bold Model Title (with subtle 3f chromatic hit on Helium!) */}
+            <GeminiOfficialLogo x={802} y={482} size={58} />
+            {isHe && chromaShift > 0.2 && (
+              <>
+                <text
+                  x={(850 - chromaShift).toFixed(1)}
+                  y={510}
+                  fill="#FC413D"
+                  fontFamily={FONTS.sans}
+                  fontSize={86}
+                  fontWeight={800}
+                  letterSpacing={-2.5}
+                  opacity={0.45}
+                >
+                  {m.name}
+                </text>
+                <text
+                  x={(850 + chromaShift).toFixed(1)}
+                  y={510}
+                  fill="#38BDF8"
+                  fontFamily={FONTS.sans}
+                  fontSize={86}
+                  fontWeight={800}
+                  letterSpacing={-2.5}
+                  opacity={0.45}
+                >
+                  {m.name}
+                </text>
+              </>
+            )}
+            <text
+              x={850}
+              y={510}
+              fill="#F8FAFC"
+              fontFamily={FONTS.sans}
+              fontSize={86}
+              fontWeight={800}
+              letterSpacing={-2.5}
+            >
+              {m.name}
+            </text>
+
+            {/* Verified Capability Copy */}
+            <text
+              x={768}
+              y={590}
+              fill="#E2E8F0"
+              fontFamily={FONTS.sans}
+              fontSize={34}
+              fontWeight={500}
+            >
+              {m.desc}
+            </text>
+
+            {/* Thinking Levels + Electron Shell Readout */}
+            <rect
+              x={768}
+              y={638}
+              width={660}
+              height={58}
+              rx={16}
+              fill="rgba(15, 23, 42, 0.9)"
+              stroke="rgba(148, 163, 184, 0.24)"
+              strokeWidth={1.5}
+            />
+            <text
+              x={796}
+              y={676}
+              fill="#CBD5E1"
+              fontFamily={FONTS.mono}
+              fontSize={24}
+              fontWeight={600}
+            >
+              {m.thinking}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Bottom Progressive 5-Element Rail (Lights up ONE BY ONE as each model is introduced!) */}
+      {focusDim > 0.1 && (
+        <g transform="translate(0, 916)" opacity={clamp01(focusDim * 1.4).toFixed(3)}>
+          <rect
+            x={330}
+            y={-36}
+            width={1260}
+            height={74}
+            rx={37}
+            fill="rgba(10, 16, 32, 0.92)"
+            stroke="rgba(148, 163, 184, 0.24)"
+            strokeWidth={1.6}
+          />
+          {PERIODIC_MODELS.map((m, idx) => {
+            const x = 456 + idx * 252;
+            const isCur = effectiveIdx === idx;
+            const isDone = effectiveIdx > idx;
             return (
-              <g key={n.label}>
-                {isCurrent && (
-                  <circle cx={x} cy={0} r={22 + bass * 6} fill={n.color} opacity={0.26} />
+              <g key={m.id}>
+                {isCur && (
+                  <rect
+                    x={x - 108}
+                    y={-25}
+                    width={220}
+                    height={52}
+                    rx={26}
+                    fill={`${m.color}28`}
+                    stroke={m.color}
+                    strokeWidth={2}
+                  />
                 )}
                 <circle
-                  cx={x}
-                  cy={0}
-                  r={dotR.toFixed(1)}
-                  fill={lit ? n.color : "#1E293B"}
-                  stroke={lit ? "#F8FAFC" : "#475569"}
-                  strokeWidth={2.5}
+                  cx={x - 82}
+                  cy={1}
+                  r={isCur ? 8 : 6}
+                  fill={isCur || isDone ? m.color : "#334155"}
                 />
                 <text
-                  x={x}
-                  y={42}
-                  textAnchor="middle"
-                  fill={isCurrent ? "#F8FAFC" : lit ? "#CBD5E1" : "#64748B"}
+                  x={x - 64}
+                  y={9}
+                  fill={isCur ? "#FFFFFF" : isDone ? "#CBD5E1" : "#64748B"}
                   fontFamily={FONTS.mono}
-                  fontSize={isCurrent ? 25 : 22}
-                  fontWeight={isCurrent ? 700 : 600}
+                  fontSize={23}
+                  fontWeight={isCur ? 800 : 600}
                 >
-                  {n.label}
+                  {`${m.symbol} ${m.name.replace("Gemini ", "")}`}
                 </text>
               </g>
             );
           })}
         </g>
-
-        {/* Shockwaves on 5.00s Drop and 8.80s NEON Drop */}
-        {shock1 > 0 && shock1 < 1 && (
-          <circle
-            cx={960}
-            cy={545}
-            r={(80 + shock1 * 720).toFixed(1)}
-            fill="none"
-            stroke="#38BDF8"
-            strokeWidth={(6 * (1 - shock1)).toFixed(2)}
-            opacity={(0.65 * (1 - shock1)).toFixed(3)}
-          />
-        )}
-        {shockNeon > 0 && shockNeon < 1 && (
-          <>
-            <circle
-              cx={960}
-              cy={535}
-              r={(100 + shockNeon * 880).toFixed(1)}
-              fill="none"
-              stroke={AG.blue}
-              strokeWidth={(10 * (1 - shockNeon)).toFixed(2)}
-              opacity={(0.8 * (1 - shockNeon)).toFixed(3)}
-            />
-            <circle
-              cx={960}
-              cy={535}
-              r={(60 + shockNeon * 680).toFixed(1)}
-              fill="none"
-              stroke={AG.gold}
-              strokeWidth={(6 * (1 - shockNeon)).toFixed(2)}
-              opacity={(0.65 * (1 - shockNeon)).toFixed(3)}
-            />
-          </>
-        )}
-
-        {/* 420 Fluid Living Particles (3.8 -> Orbital Vortex -> NEON) */}
-        <g>
-          {P_META.map((m, i) => {
-            const p0 = PTS_38[i];
-            const p1 = PTS_NEON[i];
-            const orbitWeight = disperse * (1 - reformNeon);
-
-            const ang = m.angle + globalSec * m.orbitSpeed;
-            const b = bands[i % bands.length] ?? 0.3;
-            const ox = 960 + Math.cos(ang) * (m.orbitR * (1 + b * 0.16));
-            const oy = 550 + Math.sin(ang) * (m.orbitR * 0.52 * (1 + b * 0.14));
-
-            // Smooth interpolation: 3.8 -> Orbit -> NEON
-            const xBase = mix(p0.x, ox, disperse);
-            const yBase = mix(p0.y, oy, disperse);
-            const x = mix(xBase, p1.x, reformNeon) + Math.sin(globalSec * 2.2 + m.phase) * (2.5 + orbitWeight * 8);
-            const y = mix(yBase, p1.y, reformNeon) + Math.cos(globalSec * 1.9 + m.phase) * (2.5 + orbitWeight * 8);
-
-            // Color transitions across Google Antigravity's vibrant palette when forming NEON
-            const neonColors = [AG.blue, AG.emerald, AG.gold, AG.coral, "#F8FAFC"];
-            const color =
-              reformNeon > 0.35
-                ? neonColors[i % neonColors.length]
-                : orbitWeight > 0.2
-                  ? currentColor
-                  : i % 3 === 0
-                    ? "#38BDF8"
-                    : "#F8FAFC";
-
-            const r = m.r * (0.9 + bass * 0.32 + reformNeon * 0.22);
-            const op = orbitWeight > 0.45 ? 0.48 : 0.9;
-
-            return (
-              <circle
-                key={i}
-                cx={x.toFixed(1)}
-                cy={y.toFixed(1)}
-                r={r.toFixed(2)}
-                fill={color}
-                opacity={op.toFixed(3)}
-              />
-            );
-          })}
-        </g>
-
-        {/* Phase 2A Caption under 3.8 */}
-        {label38Op > 0.01 && (
-          <g opacity={label38Op.toFixed(3)}>
-            <text
-              x={960}
-              y={792}
-              textAnchor="middle"
-              fill="#CBD5E1"
-              fontFamily={FONTS.mono}
-              fontSize={30}
-              fontWeight={700}
-              letterSpacing={4}
-            >
-              GENERASI AWAL • GEMINI 3.8
-            </text>
-          </g>
-        )}
-
-        {/* Phase 2B: Rapid Smooth 3D-Depth Cascade for Hydrogen (6.45s), Argon (7.25s), Carbon (8.05s) */}
-        {MODEL_TIERS.slice(0, 3).map((tier) => {
-          const inP = interpolate(globalSec, [tier.startSec - 0.08, tier.startSec + 0.22], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: EASE.smooth,
-          });
-          const outP = interpolate(globalSec, [tier.endSec - 0.14, tier.endSec + 0.1], [1, 0], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: EASE.inOut,
-          });
-          const op = Math.min(inP, outP);
-          if (op <= 0.01) return null;
-
-          const zScale = mix(0.84, 1.0, inP) * mix(1.09, 1.0, outP);
-          const yDrift = mix(36, 0, inP) + mix(-26, 0, outP);
-
-          return (
-            <g
-              key={tier.id}
-              opacity={op.toFixed(3)}
-              transform={`translate(960, ${(550 + yDrift).toFixed(1)}) scale(${zScale.toFixed(4)}) translate(-960, -550)`}
-            >
-              {/* Luminous orbital ring framing each generation */}
-              <ellipse
-                cx={960}
-                cy={550}
-                rx={420}
-                ry={185}
-                fill="none"
-                stroke={tier.color}
-                strokeWidth={2.5}
-                opacity={0.35}
-                transform={`rotate(${((globalSec - tier.startSec) * 18).toFixed(2)} 960 550)`}
-              />
-              <rect
-                x={735}
-                y={402}
-                width={450}
-                height={52}
-                rx={26}
-                fill="rgba(15,23,42,0.88)"
-                stroke={tier.color}
-                strokeWidth={2}
-              />
-              <text
-                x={960}
-                y={437}
-                textAnchor="middle"
-                fill={tier.color}
-                fontFamily={FONTS.mono}
-                fontSize={26}
-                fontWeight={700}
-                letterSpacing={3}
-              >
-                {tier.tag}
-              </text>
-
-              <text
-                x={960}
-                y={600}
-                textAnchor="middle"
-                fill="#F8FAFC"
-                fontFamily={FONTS.sans}
-                fontSize={164}
-                fontWeight={800}
-                letterSpacing={-5}
-              >
-                {tier.name}
-              </text>
-
-              <text
-                x={960}
-                y={678}
-                textAnchor="middle"
-                fill="#CBD5E1"
-                fontFamily={FONTS.sans}
-                fontSize={36}
-                fontWeight={500}
-              >
-                {tier.desc}
-              </text>
-            </g>
-          );
-        })}
-
-        {/* Phase 2C: FLAGSHIP NEON CLIMAX (8.80s+) crowned by Official Levitating Antigravity Logo! */}
-        {neonIn > 0.01 && (
-          <g opacity={neonIn.toFixed(3)}>
-            <AntigravityLogo
-              x={960}
-              y={326}
-              size={mix(138, 182, neonIn)}
-              reveal={1}
-              floatY={Math.sin(globalSec * 3.1) * 9}
-              glowOpacity={0.36 + bass * 0.16}
-              mode="dark"
-            />
-
-            {/* Exact Luminous Vector Stroke Reinforcing the 520-Particle "NEON" (100% geometry-locked!) */}
-            <g
-              fill="none"
-              stroke="url(#s02-rail-grad)"
-              strokeWidth={18}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              opacity={(neonIn * 0.24).toFixed(3)}
-            >
-              <polyline points="576,674 576,500 708,674 708,500" />
-              <polyline points="902,500 784,500 784,674 902,674" />
-              <line x1={784} y1={587} x2={885} y2={587} />
-              <ellipse cx={1060} cy={587} rx={74} ry={87} />
-              <polyline points="1212,674 1212,500 1344,674 1344,500" />
-            </g>
-
-            <g
-              opacity={neonSubIn.toFixed(3)}
-              transform={`translate(0, ${mix(24, 0, neonSubIn).toFixed(1)})`}
-            >
-              <rect
-                x={685}
-                y={728}
-                width={550}
-                height={52}
-                rx={26}
-                fill="rgba(15,23,42,0.88)"
-                stroke={AG.blue}
-                strokeWidth={2}
-              />
-              <text
-                x={960}
-                y={763}
-                textAnchor="middle"
-                fill="#7DD3FC"
-                fontFamily={FONTS.mono}
-                fontSize={26}
-                fontWeight={700}
-                letterSpacing={3}
-              >
-                FLAGSHIP MULTI-AGEN
-              </text>
-              <text
-                x={960}
-                y={852}
-                textAnchor="middle"
-                fill="#F8FAFC"
-                fontFamily={FONTS.serif}
-                fontSize={52}
-                fontWeight={700}
-              >
-                Satu agen. Empat lompatan generasi.
-              </text>
-            </g>
-          </g>
-        )}
-      </g>
+      )}
     </svg>
   );
 };
 
 /* ============================================================================
- * ACT 4 (15.30s - 19.93s): REAL 3D ISOMETRIC VOXEL GOOGLE ANTIGRAVITY "A" ARCH
- * Shaped strictly after the official floating-"A" silhouette with Google's 4 colors!
+ * ACT 4 (19.40s - 22.45s): REAL 3D ISOMETRIC VOXEL GOOGLE ANTIGRAVITY "A" ARCH
+ * Includes Official Remotion Logo SVG in top badge!
  * ==========================================================================*/
 interface VoxelSpec {
   gx: number;
@@ -834,58 +894,35 @@ interface VoxelSpec {
 
 function buildAntigravityArchVoxels(): VoxelSpec[] {
   const list: VoxelSpec[] = [];
-  // 11x11 grid shaped into the iconic sculpted floating "A" arch (apex at gz=-4, two legs sweeping down to gz=+4.5)
   for (let gx = -5; gx <= 5; gx++) {
     for (let gz = -4; gz <= 4; gz++) {
-      // Normalized arch progress t: 0 at apex (gz=-4), 1 at base legs (gz=+4)
       const t = (gz + 4) / 8;
-      // Outer leg centerline curves outward smoothly like the official Antigravity A-arch
       const centerX = 0.25 + Math.pow(t, 1.12) * 3.85;
       const thickness = mix(1.48, 1.18, t);
       const distLeg = Math.abs(Math.abs(gx) - centerX);
       const inApex = gz <= -2 && Math.abs(gx) <= 1.6;
-      // Bridge curve (inner arch dome around gz=0..1)
       const inBridge = gz >= -1 && gz <= 0 && Math.abs(gx) <= 2.3;
 
       if (distLeg <= thickness || inApex || inBridge) {
-        // Sculpt height: tallest at crown apex, sleek taper down floating wings
         const crownBoost = Math.exp(-(gx * gx + (gz + 2.8) * (gz + 2.8)) / 9.5) * 2.2;
         const baseH = 0.95 + crownBoost + (inBridge ? 0.45 : 0);
 
-        // Official Google Antigravity 4-color iridescent mapping across the A-arch:
-        // Left wing = Emerald (#00B95C), Upper-Left Apex = Sun Gold (#FBBC04),
-        // Upper-Right Shoulder = Coral Red (#FC413D), Lower Right & Legs = Electric Blue (#3186FF)
         let topCol = "#60A5FA";
         let leftCol = "#3186FF";
         let rightCol = "#1D4ED8";
-
         if (gx <= -1 && gz <= 0) {
-          topCol = "#4ADE80";
-          leftCol = "#00B95C";
-          rightCol = "#047857";
+          topCol = "#4ADE80"; leftCol = "#00B95C"; rightCol = "#047857";
         } else if (gx <= 0 && gz <= -1) {
-          topCol = "#FFE432";
-          leftCol = "#FBBC04";
-          rightCol = "#D97706";
+          topCol = "#FFE432"; leftCol = "#FBBC04"; rightCol = "#D97706";
         } else if (gx > 0 && gz <= 0) {
-          topCol = "#FF6B68";
-          leftCol = "#FC413D";
-          rightCol = "#B91C1C";
+          topCol = "#FF6B68"; leftCol = "#FC413D"; rightCol = "#B91C1C";
         } else if (gx < 0 && gz > 0) {
-          topCol = "#38BDF8";
-          leftCol = "#3186FF";
-          rightCol = "#1E40AF";
+          topCol = "#38BDF8"; leftCol = "#3186FF"; rightCol = "#1E40AF";
         } else {
-          topCol = "#749BFF";
-          leftCol = "#3186FF";
-          rightCol = "#1D4ED8";
+          topCol = "#749BFF"; leftCol = "#3186FF"; rightCol = "#1D4ED8";
         }
-
-        // Apex tip golden highlight
         if (Math.abs(gx) <= 1 && gz <= -3) {
-          topCol = "#FFE432";
-          leftCol = "#FBBC04";
-          rightCol = "#D97706";
+          topCol = "#FFE432"; leftCol = "#FBBC04"; rightCol = "#D97706";
         }
 
         list.push({
@@ -906,14 +943,13 @@ function buildAntigravityArchVoxels(): VoxelSpec[] {
 const ARCH_VOXELS = buildAntigravityArchVoxels();
 
 export const Scene04VoxelAntigravity3D: React.FC<SceneProps> = ({ globalSec, bass, bands }) => {
-  const local = Math.max(0, globalSec - 15.3);
-  const intro = interpolate(local, [0.05, 0.72], [0, 1], {
+  const local = Math.max(0, globalSec - 19.4);
+  const intro = interpolate(local, [0.05, 0.65], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.smooth,
   });
-  // Fluid continuous gentle orbit + levitation bob (heroic upright-angled Antigravity "A" showcase)
-  const yaw = -0.78 + local * 0.34;
+  const yaw = -0.78 + local * 0.42;
   const cosY = Math.cos(yaw);
   const sinY = Math.sin(yaw);
   const floatOffset = Math.sin(globalSec * 2.8) * 14;
@@ -924,7 +960,6 @@ export const Scene04VoxelAntigravity3D: React.FC<SceneProps> = ({ globalSec, bas
   const tileH = 21;
   const unitZ = 34;
 
-  // Depth-sort rotated voxels (painter's algorithm: farthest back first!)
   const projected = ARCH_VOXELS.map((v) => {
     const rx = v.gx * cosY - v.gz * sinY;
     const rz = v.gx * sinY + v.gz * cosY;
@@ -934,12 +969,10 @@ export const Scene04VoxelAntigravity3D: React.FC<SceneProps> = ({ globalSec, bas
     return { ...v, rx, rz, h, depth: rx + rz };
   }).sort((a, b) => a.depth - b.depth);
 
-  // Live scanning highlight line on code panel
-  const activeLine = Math.floor(local * 2.4) % 7;
-
+  const activeLine = Math.floor(local * 2.6) % 7;
   const codeLines = [
-    { txt: "const arch = sampleAntigravityPath(207);", col: "#7DD3FC" },
-    { txt: "const voxels = buildIsometricMesh(arch, {", col: "#E2E8F0" },
+    { txt: "const models = ['H', 'Ar', 'C', 'Ne', 'He'];", col: "#7DD3FC" },
+    { txt: "const voxels = buildAntigravityArch(207, {", col: "#E2E8F0" },
     { txt: "  palette: ['#00B95C', '#FBBC04', '#FC413D', '#3186FF'],", col: "#FDE047" },
     { txt: "  levitation: sin(sec * 2.8) * 14,", col: "#34D399" },
     { txt: "  audioPulse: sampleFft(frame).bass,", col: "#A78BFA" },
@@ -966,22 +999,21 @@ export const Scene04VoxelAntigravity3D: React.FC<SceneProps> = ({ globalSec, bas
       <rect width={1920} height={1080} fill="url(#s04-voxel-glow)" />
       <SubtleDotGrid mode="dark" />
 
-      {/* Left Column: Editorial Headline + Live Code Card */}
       <g opacity={intro.toFixed(3)} transform={`translate(0, ${mix(28, 0, intro).toFixed(1)})`}>
         <rect
           x={124}
-          y={192}
-          width={472}
-          height={48}
-          rx={24}
-          fill="rgba(15,23,42,0.88)"
-          stroke="rgba(49,134,255,0.48)"
+          y={190}
+          width={500}
+          height={52}
+          rx={26}
+          fill="rgba(15,23,42,0.9)"
+          stroke="rgba(11,132,243,0.55)"
           strokeWidth={1.8}
         />
+        <RemotionOfficialLogo x={160} y={216} size={30} />
         <text
-          x={360}
+          x={192}
           y={224}
-          textAnchor="middle"
           fill="#7DD3FC"
           fontFamily={FONTS.mono}
           fontSize={23}
@@ -1013,7 +1045,6 @@ export const Scene04VoxelAntigravity3D: React.FC<SceneProps> = ({ globalSec, bas
           jadi dunia 3D.
         </text>
 
-        {/* Sleek Live Code Window */}
         <rect
           x={124}
           y={482}
@@ -1028,18 +1059,10 @@ export const Scene04VoxelAntigravity3D: React.FC<SceneProps> = ({ globalSec, bas
         <circle cx={162} cy={509} r={7} fill={AG.coral} />
         <circle cx={186} cy={509} r={7} fill={AG.gold} />
         <circle cx={210} cy={509} r={7} fill={AG.emerald} />
-        <text
-          x={244}
-          y={517}
-          fill="#CBD5E1"
-          fontFamily={FONTS.mono}
-          fontSize={22}
-          fontWeight={600}
-        >
+        <text x={244} y={517} fill="#CBD5E1" fontFamily={FONTS.mono} fontSize={22} fontWeight={600}>
           voxel-antigravity-arch.tsx
         </text>
 
-        {/* Active executing code highlight */}
         <rect
           x={140}
           y={558 + activeLine * 40}
@@ -1048,7 +1071,6 @@ export const Scene04VoxelAntigravity3D: React.FC<SceneProps> = ({ globalSec, bas
           rx={8}
           fill="rgba(49, 134, 255, 0.16)"
         />
-
         {codeLines.map((ln, idx) => (
           <text
             key={idx}
@@ -1064,25 +1086,8 @@ export const Scene04VoxelAntigravity3D: React.FC<SceneProps> = ({ globalSec, bas
         ))}
       </g>
 
-      {/* Right Column: Levitation Ground Glow + True Depth-Sorted 3D Voxel Antigravity "A" Arch */}
-      <ellipse
-        cx={cx}
-        cy={775}
-        rx={(265 * intro).toFixed(1)}
-        ry={(88 * intro).toFixed(1)}
-        fill="#020617"
-        opacity={0.62}
-      />
-      <ellipse
-        cx={cx}
-        cy={775}
-        rx={(230 * intro).toFixed(1)}
-        ry={(70 * intro).toFixed(1)}
-        fill="none"
-        stroke={AG.blue}
-        strokeWidth={2}
-        opacity={(0.38 + bass * 0.2).toFixed(3)}
-      />
+      <ellipse cx={cx} cy={775} rx={(265 * intro).toFixed(1)} ry={(88 * intro).toFixed(1)} fill="#020617" opacity={0.62} />
+      <ellipse cx={cx} cy={775} rx={(230 * intro).toFixed(1)} ry={(70 * intro).toFixed(1)} fill="none" stroke={AG.blue} strokeWidth={2} opacity={(0.38 + bass * 0.2).toFixed(3)} />
 
       <g>
         {projected.map((v, idx) => {
@@ -1110,61 +1115,49 @@ export const Scene04VoxelAntigravity3D: React.FC<SceneProps> = ({ globalSec, bas
 };
 
 /**
- * ACT 6 (23.67s - 28.28s):
- * Weightless 4-Model Spiral Convergence -> Official Google Antigravity Finale ->
- * Full Lineage Strip (3.8 -> Hydrogen -> Argon -> Carbon -> Neon) -> Seamless Porcelain Loop!
+ * ACT 6 (24.80s - 28.28s):
+ * Grand Periodic Finale — All 5 Custom Element Emblems spiral inward into
+ * Official Google Antigravity Logo + 5-Element Periodic Badge Strip -> Seamless Porcelain Loop!
  */
-export const Scene06WeightlessFinale: React.FC<SceneProps> = ({ globalSec, bass }) => {
-  // 4 Model ribbons spiral cleanly into center on 23.85s-24.55s riser!
-  const spiralT = interpolate(globalSec, [23.75, 24.58], [0, 1], {
+export const Scene06PeriodicFinale: React.FC<SceneProps> = ({ globalSec, bass }) => {
+  const spiralT = interpolate(globalSec, [24.82, 25.34], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.inOut,
   });
-  const bloomT = interpolate(globalSec, [24.52, 25.08], [0, 1], {
+  const bloomT = interpolate(globalSec, [25.28, 25.8], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.smooth,
   });
-  const shock = interpolate(globalSec, [24.54, 25.55], [0, 1], {
+  const shock = interpolate(globalSec, [25.3, 26.25], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.snap,
   });
-  const copyIn = interpolate(globalSec, [24.85, 25.42], [0, 1], {
+  const copyIn = interpolate(globalSec, [25.55, 26.08], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.smooth,
   });
-
-  // Seamless Porcelain Loop Bloom (27.45s - 28.28s matching Frame 0!)
-  const loopOut = interpolate(globalSec, [27.45, 28.24], [0, 1], {
+  const loopOut = interpolate(globalSec, [27.55, 28.24], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE.inOut,
   });
 
-  const ribbons = [
-    { color: "#38BDF8", startAngle: 0.4, label: "Hydrogen" },
-    { color: "#A78BFA", startAngle: 1.95, label: "Argon" },
-    { color: "#34D399", startAngle: 3.55, label: "Carbon" },
-    { color: "#FBBC04", startAngle: 5.1, label: "Neon" },
-  ];
-
-  const lineageItems = [
-    { name: "3.8",      color: "#94A3B8", dotX: 564, arrowX: 666 },
-    { name: "Hydrogen", color: "#38BDF8", dotX: 705, arrowX: 882 },
-    { name: "Argon",    color: "#A78BFA", dotX: 921, arrowX: 1053 },
-    { name: "Carbon",   color: "#34D399", dotX: 1092, arrowX: 1239 },
-    { name: "Neon",     color: "#3186FF", dotX: 1278, arrowX: 0 },
-  ];
+  // Optically balanced 5-element periodic tile chips centered cleanly around x = 960
+  const chipW = 212;
+  const chipGap = 18;
+  const totalRowW = 5 * chipW + 4 * chipGap; // 1132 -> x from 394 to 1526
+  const rowStartX = 960 - totalRowW / 2;
 
   return (
     <svg width={1920} height={1080} viewBox="0 0 1920 1080">
       <defs>
-        <radialGradient id="s06-aura" cx="50%" cy="42%" r="52%">
+        <radialGradient id="s06-aura" cx="50%" cy="40%" r="52%">
           <stop offset="0%" stopColor={AG.blue} stopOpacity={0.3 + bass * 0.14} />
-          <stop offset="46%" stopColor={AG.emerald} stopOpacity={0.11} />
+          <stop offset="46%" stopColor={AG.gold} stopOpacity={0.11} />
           <stop offset="100%" stopColor={AG.darkBg} stopOpacity={0} />
         </radialGradient>
         <linearGradient id="s06-ring" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1179,29 +1172,33 @@ export const Scene06WeightlessFinale: React.FC<SceneProps> = ({ globalSec, bass 
       <rect width={1920} height={1080} fill="url(#s06-aura)" />
       <SubtleDotGrid mode="dark" />
 
-      {/* 4 Spiraling Generation Energy Orbs converging into the Official Logo */}
+      {/* 5 Elemental Orbs Spiraling Inward (24.82 - 25.34s) */}
       {spiralT < 0.98 && (
         <g opacity={(1 - bloomT * 0.85).toFixed(3)}>
-          {ribbons.map((rb, i) => {
-            const dist = mix(620, 0, spiralT);
-            const ang = rb.startAngle + spiralT * Math.PI * 1.45;
+          {PERIODIC_MODELS.map((m, i) => {
+            const dist = mix(600, 0, spiralT);
+            const ang = (i * Math.PI * 2) / 5 + spiralT * Math.PI * 1.4;
             const px = 960 + Math.cos(ang) * dist;
-            const py = 395 + Math.sin(ang) * dist * 0.65;
+            const py = 365 + Math.sin(ang) * dist * 0.62;
             return (
-              <g key={i}>
-                <circle cx={px.toFixed(1)} cy={py.toFixed(1)} r={24} fill={rb.color} opacity={0.25} />
-                <circle cx={px.toFixed(1)} cy={py.toFixed(1)} r={10} fill={rb.color} />
-              </g>
+              <ElementAtomicLogo
+                key={m.id}
+                model={m}
+                x={px}
+                y={py}
+                radius={38}
+                globalSec={globalSec}
+                bass={bass}
+              />
             );
           })}
         </g>
       )}
 
-      {/* Finale Shockwave on 24.55s Harmonic Chord */}
       {shock > 0 && shock < 1 && (
         <circle
           cx={960}
-          cy={395}
+          cy={365}
           r={(90 + shock * 820).toFixed(1)}
           fill="none"
           stroke="url(#s06-ring)"
@@ -1210,13 +1207,12 @@ export const Scene06WeightlessFinale: React.FC<SceneProps> = ({ globalSec, bass 
         />
       )}
 
-      {/* Official Levitating Google Antigravity Logo */}
       {bloomT > 0.01 && (
         <g opacity={bloomT.toFixed(3)}>
           <AntigravityLogo
             x={960}
-            y={378}
-            size={mix(135, 224, bloomT)}
+            y={346}
+            size={mix(132, 212, bloomT)}
             reveal={1}
             floatY={Math.sin(globalSec * 2.8) * 10}
             glowOpacity={0.36 + bass * 0.16}
@@ -1225,61 +1221,91 @@ export const Scene06WeightlessFinale: React.FC<SceneProps> = ({ globalSec, bass 
         </g>
       )}
 
-      {/* Finale Brand Wordmark + Complete Model Lineage Strip + Tagline */}
       {copyIn > 0.01 && (
         <g opacity={copyIn.toFixed(3)} transform={`translate(0, ${mix(26, 0, copyIn).toFixed(1)})`}>
           <text
             x={960}
-            y={606}
+            y={566}
             textAnchor="middle"
             fill="#F8FAFC"
             fontFamily={FONTS.sans}
-            fontSize={86}
+            fontSize={84}
             fontWeight={800}
             letterSpacing={-2.5}
           >
             Google Antigravity
           </text>
 
-          {/* Complete Verified Model Lineage Pill (optically spaced & centered around x=960) */}
-          <rect
-            x={514}
-            y={646}
-            width={892}
-            height={66}
-            rx={33}
-            fill="rgba(15, 23, 42, 0.88)"
-            stroke="rgba(148, 163, 184, 0.28)"
-            strokeWidth={1.8}
-          />
-          {lineageItems.map((it, idx) => (
-            <g key={it.name}>
-              <circle cx={it.dotX} cy={679} r={6} fill={it.color} />
-              <text
-                x={it.dotX + 18}
-                y={688}
-                fill={idx === 4 ? "#FFFFFF" : "#E2E8F0"}
-                fontFamily={FONTS.mono}
-                fontSize={25}
-                fontWeight={idx === 4 ? 700 : 600}
-              >
-                {it.name}
-              </text>
-              {it.arrowX > 0 && (
+          {/* Complete 5 Periodic-Table Element Model Cards Row */}
+          {PERIODIC_MODELS.map((m, idx) => {
+            const cx = rowStartX + idx * (chipW + chipGap);
+            return (
+              <g key={m.id}>
+                <rect
+                  x={cx}
+                  y={612}
+                  width={chipW}
+                  height={92}
+                  rx={18}
+                  fill="rgba(15, 23, 42, 0.9)"
+                  stroke={m.isNewest ? m.color : `${m.color}77`}
+                  strokeWidth={m.isNewest ? 2.4 : 1.6}
+                />
+                {/* Mini Periodic Symbol Square */}
+                <rect
+                  x={cx + 14}
+                  y={626}
+                  width={60}
+                  height={64}
+                  rx={12}
+                  fill={`${m.color}24`}
+                  stroke={m.color}
+                  strokeWidth={1.6}
+                />
                 <text
-                  x={it.arrowX}
-                  y={687}
-                  textAnchor="middle"
-                  fill="#64748B"
-                  fontFamily={FONTS.sans}
-                  fontSize={24}
+                  x={cx + 22}
+                  y={642}
+                  fill={m.color}
+                  fontFamily={FONTS.mono}
+                  fontSize={13}
                   fontWeight={700}
                 >
-                  →
+                  {m.atomicNumber}
                 </text>
-              )}
-            </g>
-          ))}
+                <text
+                  x={cx + 44}
+                  y={674}
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontFamily={FONTS.sans}
+                  fontSize={27}
+                  fontWeight={800}
+                >
+                  {m.symbol}
+                </text>
+                <text
+                  x={cx + 88}
+                  y={656}
+                  fill="#F8FAFC"
+                  fontFamily={FONTS.sans}
+                  fontSize={23}
+                  fontWeight={700}
+                >
+                  {m.name.replace("Gemini ", "")}
+                </text>
+                <text
+                  x={cx + 88}
+                  y={682}
+                  fill={m.isNewest ? "#FFE432" : "#94A3B8"}
+                  fontFamily={FONTS.mono}
+                  fontSize={15}
+                  fontWeight={700}
+                >
+                  {m.isNewest ? "TERBARU" : `P${m.row} • G${m.col}`}
+                </text>
+              </g>
+            );
+          })}
 
           <text
             x={960}
@@ -1290,12 +1316,11 @@ export const Scene06WeightlessFinale: React.FC<SceneProps> = ({ globalSec, bass 
             fontSize={48}
             fontWeight={600}
           >
-            Melampaui batas cara lama.
+            Lima unsur. Satu kecerdasan tanpa batas.
           </text>
         </g>
       )}
 
-      {/* Seamless Porcelain Loop Bloom returning identically to Frame 0 (#F7F9FC) */}
       {loopOut > 0.01 && (
         <rect width={1920} height={1080} fill={AG.lightBg} opacity={loopOut.toFixed(3)} />
       )}

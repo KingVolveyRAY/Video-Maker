@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <title>EdgeNova App Icon</title>
+  
+  <!-- Core Icon Group -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- 1. Code Base (Left Bracket) -->
+    <polyline 
+      points="156,176 76,256 156,336" 
+      fill="none" 
+      stroke="#7B7568" 
+      stroke-width="32" 
+    />
+
+    <!-- 2. The Spark / Edge (Diagonal Slash) -->
+    <line 
+      x1="206" y1="346" 
+      x2="286" y2="166" 
+      stroke="#D8D3C5" 
+      stroke-width="32" 
+    />
+
+    <!-- 3. Final Video Output (Original play icon + HeyGen gradients) -->
+    <polygon
+      points="336,176 436,256 336,336"
+      fill="url(#heygenPlayGradient)"
+      stroke="url(#heygenPlayStrokeGradient)"
+      stroke-width="32"
+    />
+    
+  </g>
+  <defs>
+    <linearGradient id="heygenPlayGradient" x1="336" y1="176" x2="436" y2="336" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3CE6AC" />
+      <stop offset="1" stop-color="#00E3FF" />
+    </linearGradient>
+    <linearGradient id="heygenPlayStrokeGradient" x1="336" y1="176" x2="436" y2="336" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3CE6AC" />
+      <stop offset="1" stop-color="#00E3FF" />
+    </linearGradient>
+  </defs>
+</svg>
