@@ -1,0 +1,166 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0b101e;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #f4efe6;
+    }
+    .s2-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(244, 239, 230, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 239, 230, 0.05) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+    }
+    .s2-stage {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 840px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .s2-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #f5a623;
+    }
+    .s2-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #f4efe6;
+    }
+    .s2-meter-card {
+      background: #131b30;
+      border: 1.5px solid rgba(244, 239, 230, 0.14);
+      border-radius: 22px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+    }
+    .s2-row {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s2-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .s2-label {
+      font-size: 30px;
+      font-weight: 600;
+      color: #d6deee;
+    }
+    .s2-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 40px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .s2-val.day {
+      color: #93a3c2;
+    }
+    .s2-val.night {
+      color: #f5a623;
+    }
+    .s2-track {
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(244, 239, 230, 0.08);
+      overflow: hidden;
+    }
+    .s2-fill {
+      height: 100%;
+      border-radius: 12px;
+      transform-origin: left center;
+    }
+    .s2-fill.day {
+      width: 86%;
+      background: #647494;
+    }
+    .s2-fill.night {
+      width: 34%;
+      background: #f5a623;
+    }
+    .s2-meta {
+      font-size: 28px;
+      color: #a5b0c8;
+      line-height: 1.35;
+    }
+    .s2-takeaway {
+      padding-left: 24px;
+      border-left: 5px solid #e8453c;
+      font-size: 34px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #f4efe6;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-noise" data-width="1080" data-height="1920">
+    <div class="s2-grid" data-layout-ignore></div>
+
+    <div id="s2-wrap" class="s2-stage">
+      <div id="s2-kicker" class="s2-kicker">FAKTA 01 / 03 • KEBISINGAN</div>
+      <h2 id="s2-title" class="s2-title">Dunia mengecil, lirik membesar.</h2>
+
+      <div id="s2-card" class="s2-meter-card">
+        <div class="s2-row">
+          <div class="s2-row-head">
+            <span class="s2-label">Siang hari (14:00)</span>
+            <span class="s2-val day">68 dB</span>
+          </div>
+          <div class="s2-track">
+            <div id="s2-bar-day" class="s2-fill day"></div>
+          </div>
+          <div class="s2-meta">Trafik, obrolan, dan notifikasi berlomba menarik fokus.</div>
+        </div>
+
+        <div class="s2-row">
+          <div class="s2-row-head">
+            <span class="s2-label">Tengah malam (00:00)</span>
+            <span class="s2-val night">28 dB</span>
+          </div>
+          <div class="s2-track">
+            <div id="s2-bar-night" class="s2-fill night"></div>
+          </div>
+          <div class="s2-meta">Latar sunyi total. Satu nada saja terasa memenuhi ruangan.</div>
+        </div>
+      </div>
+
+      <p id="s2-takeaway" class="s2-takeaway">
+        Otak berhenti menyaring bising, sehingga tiap kata masuk tanpa filter.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s2-kicker", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s2-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s2-card", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.45);
+    tl.fromTo("#s2-bar-day", { scaleX: 0 }, { scaleX: 1, duration: 0.85, ease: "power3.out" }, 0.75);
+    tl.fromTo("#s2-bar-night", { scaleX: 0 }, { scaleX: 1, duration: 0.85, ease: "power3.out" }, 1.25);
+    tl.fromTo("#s2-takeaway", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 2.15);
+
+    // Subtle breathing glow shift on takeaway before clean exit
+    tl.to("#s2-wrap", { opacity: 0, y: -22, duration: 0.35, ease: "power2.in" }, 5.1);
+
+    window.__timelines["s2-noise"] = tl;
+    tl.seek(0);
+  </script>
+</template>

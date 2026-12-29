@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="unslop-steps" content="Spacing, Color and icons, Copy and type, Details" />
+    <meta name="unslop-frame" content="0 0 920" />
+    <title>AlurKas Unslop Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1440px;
+        min-height: 960px;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #170d3d;
+        color: #f3f0ff;
+        -webkit-font-smoothing: antialiased;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* Gradient background layer that smoothly fades out in step 2 */
+      .bg-slop {
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(155deg, #5b34b8 0%, #2e1872 48%, #170d3d 100%);
+        opacity: 1;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .s2 body,
+      html.s2,
+      html.s2 body {
+        background-color: #141415;
+        color: #ededed;
+      }
+
+      .s2 .bg-slop {
+        opacity: 0;
+      }
+
+      /* Outer app window */
+      .shell {
+        position: relative;
+        z-index: 1;
+        width: 1120px;
+        height: 860px;
+        margin: 28px 0 0 28px;
+        display: flex;
+        overflow: hidden;
+        border-radius: 22px;
+        background-color: #0d1131;
+        border: 1px solid rgba(167, 139, 250, 0.45);
+        box-shadow: 0 36px 90px rgba(76, 29, 149, 0.58);
+      }
+
+      .s1 .shell {
+        margin: 24px 0 0 24px;
+      }
+
+      .s2 .shell {
+        background-color: #141415;
+        border-color: rgba(237, 237, 237, 0.09);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+
+      .s4 .shell {
+        border-radius: 16px;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 274px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        background-color: #140e33;
+        border-right: 1px solid #2c2470;
+        padding: 13px 23px 20px 11px;
+      }
+
+      .s1 .sidebar {
+        width: 256px;
+        padding: 20px 16px 20px 16px;
+      }
+
+      .s2 .sidebar {
+        background-color: #0f0f10;
+        border-right-color: rgba(237, 237, 237, 0.08);
+      }
+
+      /* Brand row */
+      .brand-row {
+        display: flex;
+        align-items: center;
+        height: 36px;
+      }
+
+      .logo-tile {
+        position: relative;
+        width: 34px;
+        height: 34px;
+        border-radius: 12px;
+        background-color: #6d28d9;
+        box-shadow: 0 0 18px rgba(139, 92, 246, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+
+      .logo-grad {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+        opacity: 1;
+      }
+
+      .s2 .logo-tile {
+        width: 26px;
+        height: 26px;
+        border-radius: 7px;
+        background-color: #232325;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+
+      .s2 .logo-grad {
+        opacity: 0;
+      }
+
+      .brand-name {
+        margin-left: 9px;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #c4b5fd;
+      }
+
+      .brand-name .from {
+        background: linear-gradient(135deg, #e9d5ff 0%, #60a5fa 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .s2 .brand-name {
+        color: #ededed;
+      }
+
+      .s3 .brand-name {
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .pro-badge {
+        margin-left: 8px;
+        padding: 3px 8px;
+        border-radius: 11px;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #ffffff;
+        background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+        box-shadow: 0 0 12px rgba(168, 85, 247, 0.55);
+      }
+
+      .bell-emoji {
+        margin-left: auto;
+        font-size: 15px;
+      }
+
+      /* Search input */
+      .search-box {
+        margin-top: 27px;
+        height: 46px;
+        border-radius: 23px;
+        border: 1px solid #5b4bc4;
+        background-color: #1f1850;
+        box-shadow: 0 0 18px rgba(139, 92, 246, 0.42);
+        padding: 0 9px 0 13px;
+        display: flex;
+        align-items: center;
+      }
+
+      .s1 .search-box {
+        margin-top: 16px;
+        height: 36px;
+        padding: 0 8px 0 10px;
+      }
+
+      .s2 .search-box {
+        border-color: rgba(237, 237, 237, 0.09);
+        background-color: #19191b;
+        box-shadow: none;
+      }
+
+      .s4 .search-box {
+        border-radius: 8px;
+      }
+
+      .search-text {
+        margin-left: 7px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #9c94e8;
+      }
+
+      .s2 .search-text {
+        color: #85858b;
+      }
+
+      .s3 .search-text {
+        font-weight: 400;
+        font-size: 13px;
+      }
+
+      .kbd-chip {
+        margin-left: auto;
+        padding: 3px 8px;
+        border-radius: 11px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #ffffff;
+        background-color: #7c3aed;
+        box-shadow: 0 0 12px rgba(168, 85, 247, 0.55);
+      }
+
+      .s2 .kbd-chip {
+        background-color: #232325;
+        color: #85858b;
+        box-shadow: inset 0 0 0 1px rgba(237, 237, 237, 0.08);
+      }
+
+      .s4 .kbd-chip {
+        border-radius: 5px;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 500;
+        font-size: 11px;
+      }
+
+      /* Section labels */
+      .sec-label {
+        margin-top: 31px;
+        margin-bottom: 11px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #968ee0;
+        display: flex;
+        align-items: center;
+      }
+
+      .s1 .sec-label {
+        margin-top: 24px;
+        margin-bottom: 8px;
+        padding-left: 10px;
+      }
+
+      .s2 .sec-label {
+        color: #7a7a82;
+      }
+
+      .s3 .sec-label {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      /* Icon crossfade slot (emoji -> crisp line icon) */
+      .ico-box {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .ico-box .emo {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        opacity: 1;
+      }
+
+      .ico-box .svg-ico {
+        position: absolute;
+        inset: 0;
+        width: 16px;
+        height: 16px;
+        margin: auto;
+        opacity: 0;
+        color: #85858b;
+      }
+
+      .s2 .ico-box .emo {
+        opacity: 0;
+      }
+
+      .s2 .ico-box .svg-ico {
+        opacity: 1;
+      }
+
+      .nav-item.active .ico-box .svg-ico {
+        color: #ededed;
+      }
+
+      /* Navigation stack */
+      .nav-stack {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        border-radius: 14px;
+        padding: 0 13px 0 8px;
+        color: #d6d2ff;
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 600;
+        overflow: hidden;
+      }
+
+      .nav-item span.lbl {
+        margin-left: 9px;
+      }
+
+      .nav-item.n1 { height: 46px; margin-top: 0; }
+      .nav-item.n2 { height: 30px; margin-top: 13px; }
+      .nav-item.n3 { height: 41px; margin-top: 3px; }
+      .nav-item.n4 { height: 32px; margin-top: 11px; }
+      .nav-item.n5 { height: 43px; margin-top: 2px; }
+      .nav-item.n6 { height: 31px; margin-top: 14px; }
+
+      .s1 .nav-item {
+        height: 34px;
+        margin-top: 4px;
+        padding: 0 10px 0 10px;
+      }
+
+      .s1 .nav-item.n1 {
+        margin-top: 0;
+      }
+
+      .nav-item.active {
+        background-color: #5b21b6;
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgba(124, 58, 237, 0.52);
+      }
+
+      .active-grad {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, #7c3aed 0%, #2563eb 100%);
+        opacity: 1;
+        z-index: 0;
+      }
+
+      .nav-item > *:not(.active-grad) {
+        position: relative;
+        z-index: 1;
+      }
+
+      .s2 .nav-item {
+        color: #a1a1a6;
+      }
+
+      .s2 .nav-item.active {
+        background-color: #232325;
+        color: #ededed;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      .s2 .active-grad {
+        opacity: 0;
+      }
+
+      .s3 .nav-item {
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .s4 .nav-item {
+        border-radius: 8px;
+      }
+
+      /* Count / status pills */
+      .count-pill {
+        margin-left: auto;
+        padding: 2px 8px;
+        border-radius: 11px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #ffffff;
+        background-color: #e11d48;
+        box-shadow: 0 0 10px rgba(244, 63, 94, 0.45);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .s2 .count-pill {
+        background-color: transparent;
+        box-shadow: none;
+        color: #85858b;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 500;
+        padding: 2px 2px;
+      }
+
+      .new-pill {
+        margin-left: auto;
+        padding: 2px 8px;
+        border-radius: 11px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
+        box-shadow: 0 0 12px rgba(168, 85, 247, 0.55);
+      }
+
+      /* Plans list */
+      .plan-row {
+        display: flex;
+        align-items: center;
+        padding: 0 13px 0 8px;
+        color: #d6d2ff;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .plan-row.p1 { height: 42px; margin-top: 0; }
+      .plan-row.p2 { height: 29px; margin-top: 11px; }
+      .plan-row.p3 { height: 39px; margin-top: 2px; }
+      .plan-row.p4 { height: 42px; margin-top: 12px; }
+
+      .s1 .plan-row {
+        height: 32px;
+        margin-top: 4px;
+        padding: 0 10px;
+      }
+
+      .s1 .plan-row.p1 {
+        margin-top: 0;
+      }
+
+      .s2 .plan-row {
+        color: #a1a1a6;
+      }
+
+      .s3 .plan-row {
+        font-size: 13.5px;
+        font-weight: 400;
+      }
+
+      .dot-wrap {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .dot-wrap .emo {
+        position: absolute;
+        font-size: 12px;
+        opacity: 1;
+      }
+
+      .dot-wrap .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 4px;
+        opacity: 0;
+      }
+
+      .s2 .dot-wrap .emo { opacity: 0; }
+      .s2 .dot-wrap .dot { opacity: 1; }
+
+      .plan-row span.lbl {
+        margin-left: 9px;
+      }
+
+      .plan-pill {
+        margin-left: auto;
+        padding: 2px 9px;
+        border-radius: 11px;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #ffffff;
+        background-color: #7c3aed;
+        box-shadow: 0 0 12px rgba(168, 85, 247, 0.5);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .s2 .plan-pill {
+        background-color: transparent;
+        box-shadow: none;
+        color: #85858b;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 500;
+        padding: 2px 2px;
+      }
+
+      /* Main content panel */
+      .main {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+        padding: 16px 26px 24px 19px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .s1 .main {
+        padding: 20px 28px 28px 28px;
+      }
+
+      .main-wash {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(68% 48% at 86% 0%, rgba(139, 92, 246, 0.44), transparent 70%),
+          radial-gradient(56% 40% at 8% 100%, rgba(59, 130, 246, 0.28), transparent 70%);
+        opacity: 1;
+        pointer-events: none;
+      }
+
+      .s2 .main-wash {
+        opacity: 0;
+      }
+
+      .main > *:not(.main-wash) {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Top breadcrumb */
+      .topbar {
+        display: flex;
+        align-items: center;
+        height: 30px;
+        color: #b7b0f0;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .s2 .topbar {
+        color: #85858b;
+      }
+
+      .s3 .topbar {
+        font-weight: 500;
+        font-size: 13px;
+      }
+
+      .topbar span.lbl {
+        margin-left: 8px;
+      }
+
+      /* Hero Greeting -> Editorial Month Title */
+      .page-title {
+        margin-top: 26px;
+        font-size: 33px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+        color: #e9d5ff;
+      }
+
+      .page-title .from {
+        background: linear-gradient(120deg, #f0abfc 0%, #818cf8 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .s1 .page-title {
+        margin-top: 20px;
+      }
+
+      .s2 .page-title {
+        color: #ededed;
+      }
+
+      .s3 .page-title {
+        font-size: 30px;
+        font-weight: 500;
+        letter-spacing: -0.025em;
+      }
+
+      /* Top Stat Row */
+      .stat-row {
+        margin-top: 29px;
+        display: grid;
+        grid-template-columns: 1.38fr 1fr;
+        gap: 23px;
+      }
+
+      .s1 .stat-row {
+        margin-top: 20px;
+        gap: 16px;
+      }
+
+      .card {
+        position: relative;
+        border-radius: 22px;
+        padding: 23px 20px 18px 25px;
+        background-color: #211d64;
+        border: 1px solid rgba(167, 139, 250, 0.52);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          0 14px 34px rgba(124, 58, 237, 0.4);
+        overflow: hidden;
+      }
+
+      .card-grad {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(115% 85% at 0% 0%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 60%),
+          linear-gradient(118deg, #2b1f6e 0%, #1f2269 48%, #122666 100%);
+        opacity: 1;
+        pointer-events: none;
+      }
+
+      .card > *:not(.card-grad):not(.pay-card) {
+        position: relative;
+        z-index: 1;
+      }
+
+      .s1 .card {
+        padding: 20px 22px;
+      }
+
+      .s2 .card {
+        background-color: #19191b;
+        border-color: rgba(237, 237, 237, 0.08);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      }
+
+      .s2 .card-grad {
+        opacity: 0;
+      }
+
+      .s4 .card {
+        border-radius: 14px;
+      }
+
+      .card-kicker {
+        display: flex;
+        align-items: center;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #b8b0f2;
+      }
+
+      .s2 .card-kicker {
+        color: #85858b;
+      }
+
+      .s3 .card-kicker {
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+
+      .card-kicker .lbl {
+        margin-left: 6px;
+      }
+
+      .s2 .card-kicker .lbl {
+        margin-left: 0;
+      }
+
+      .stat-val {
+        margin-top: 10px;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .s3 .stat-val {
+        font-size: 30px;
+        font-weight: 500;
+        color: #ededed;
+      }
+
+      .stat-delta {
+        margin-top: 9px;
+        display: flex;
+        align-items: center;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #5eead4;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .s2 .stat-delta {
+        color: #4cc38a;
+      }
+
+      .s3 .stat-delta {
+        font-weight: 400;
+        font-size: 12.5px;
+      }
+
+      .stat-delta.warn {
+        color: #fbbf24;
+      }
+
+      .s2 .stat-delta.warn {
+        color: #d97706;
+      }
+
+      /* Signature Moment #1: Realistic Matte Business Card Inside Stat Card */
+      .pay-card {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        margin-top: -36px;
+        width: 116px;
+        height: 72px;
+        z-index: 2;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #38383d 0%, #1d1d21 55%, #111114 100%);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
+        padding: 10px 11px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        transform: translateY(10px) rotate(-3deg);
+      }
+
+      .s4 .pay-card {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+
+      .chip-gold {
+        width: 18px;
+        height: 13px;
+        border-radius: 3px;
+        background: linear-gradient(135deg, #e5b869 0%, #b58435 100%);
+      }
+
+      .card-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        color: rgba(237, 237, 237, 0.72);
+        letter-spacing: 0.08em;
+      }
+
+      /* Main Revenue Chart Card */
+      .chart-card {
+        margin-top: 27px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .s1 .chart-card {
+        margin-top: 16px;
+      }
+
+      .chart-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .chart-legend {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 12px;
+        color: #85858b;
+        opacity: 0;
+      }
+
+      .s4 .chart-legend {
+        opacity: 1;
+      }
+
+      .leg-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .leg-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 4px;
+      }
+
+      .chart-stage {
+        position: relative;
+        flex: 1;
+        margin-top: 20px;
+        min-height: 280px;
+      }
+
+      /* Sloppy Neon Purple Bar Chart (Step 0 -> Fades in Step 4 as Smooth Curves Rise) */
+      .bars-wrap {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 16px 14px 28px 14px;
+        opacity: 1;
+      }
+
+      .s4 .bars-wrap {
+        opacity: 0;
+      }
+
+      .bar-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 58px;
+        height: 100%;
+        justify-content: flex-end;
+      }
+
+      .bar-stick {
+        width: 38px;
+        border-radius: 19px 19px 6px 6px;
+        background: linear-gradient(180deg, #c084fc 0%, #6366f1 100%);
+        box-shadow: 0 0 22px rgba(139, 92, 246, 0.58);
+      }
+
+      .s2 .bar-stick {
+        background: #2c2c30;
+        box-shadow: none;
+      }
+
+      .bar-day {
+        margin-top: 12px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #9a92e0;
+      }
+
+      .s2 .bar-day {
+        color: #6b6b73;
+      }
+
+      /* Signature Moment #2: Crafted Multi-Series Smooth Curve Chart Revealed in Step 4 */
+      .curve-wrap {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      .s4 .curve-wrap {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .curve-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .curve-line {
+        fill: none;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        stroke-dasharray: 820;
+        stroke-dashoffset: 820;
+      }
+
+      .s4 .curve-line {
+        stroke-dashoffset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-slop"></div>
+
+    <div class="shell">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="brand-row" data-gap="sidebar">
+          <div class="logo-tile">
+            <div class="logo-grad"></div>
+            <span class="ico-box" style="position: relative; z-index: 1">
+              <span class="emo">✨</span>
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3L4 9v12h16V9l-8-6z" />
+                <path d="M9 21v-6h6v6" />
+              </svg>
+            </span>
+          </div>
+          <span class="brand-name swap" data-at="3">
+            <span class="from">AlurKas AI</span>
+            <span class="to">AlurKas</span>
+          </span>
+          <span class="pro-badge" data-out="2" data-slop="Glow badge">PRO</span>
+          <span class="bell-emoji" data-out="2">🔔</span>
+        </div>
+
+        <div class="search-box" data-gap="sidebar" data-radius>
+          <span class="ico-box">
+            <span class="emo">🔍</span>
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </span>
+          <span class="search-text swap" data-at="3">
+            <span class="from">Search anything...</span>
+            <span class="to">Cari proyek</span>
+          </span>
+          <span class="kbd-chip">⌘K</span>
+        </div>
+
+        <div class="sec-label" data-gap="sidebar">
+          <span class="swap" data-at="3">
+            <span class="from">NAVIGATION</span>
+            <span class="to">Navigasi</span>
+          </span>
+        </div>
+
+        <nav class="nav-stack" data-gap="sidebar">
+          <a href="#" class="nav-item active n1" data-radius>
+            <div class="active-grad"></div>
+            <span class="ico-box">
+              <span class="emo">🏠</span>
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </span>
+            <span class="lbl">Ringkasan</span>
+          </a>
+
+          <a href="#" class="nav-item n2">
+            <span class="ico-box">
+              <span class="emo">📥</span>
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+              </svg>
+            </span>
+            <span class="lbl">Kotak masuk</span>
+            <span class="count-pill">12</span>
+          </a>
+
+          <a href="#" class="nav-item n3">
+            <span class="ico-box">
+              <span class="emo">🚀</span>
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" />
+              </svg>
+            </span>
+            <span class="lbl">Proyek</span>
+            <span class="new-pill" data-out="2" data-slop="Emoji pill">New ✨</span>
+          </a>
+
+          <a href="#" class="nav-item n4">
+            <span class="ico-box">
+              <span class="emo">👥</span>
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              </svg>
+            </span>
+            <span class="lbl">Klien</span>
+          </a>
+
+          <a href="#" class="nav-item n5">
+            <span class="ico-box">
+              <span class="emo">💸</span>
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="13" y2="17" />
+              </svg>
+            </span>
+            <span class="lbl">Tagihan</span>
+          </a>
+
+          <a href="#" class="nav-item n6">
+            <span class="ico-box">
+              <span class="emo">📊</span>
+              <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18" />
+                <path d="M7 14l4-4 4 3 5-6" />
+              </svg>
+            </span>
+            <span class="lbl">Laporan</span>
+          </a>
+        </nav>
+
+        <div class="sec-label" data-gap="sidebar">
+          <span class="swap" data-at="3">
+            <span class="from">💳 KATEGORI</span>
+            <span class="to">Kategori</span>
+          </span>
+        </div>
+
+        <div class="plans-stack" data-gap="sidebar">
+          <div class="plan-row p1">
+            <span class="dot-wrap">
+              <span class="emo">🏢</span>
+              <span class="dot" style="background: #d97706"></span>
+            </span>
+            <span class="lbl">Retainer</span>
+            <span class="plan-pill">18</span>
+          </div>
+          <div class="plan-row p2">
+            <span class="dot-wrap">
+              <span class="emo">💼</span>
+              <span class="dot" style="background: #4cc38a"></span>
+            </span>
+            <span class="lbl">Studio</span>
+            <span class="plan-pill">64</span>
+          </div>
+          <div class="plan-row p3">
+            <span class="dot-wrap">
+              <span class="emo">⚡</span>
+              <span class="dot" style="background: #60a5fa"></span>
+            </span>
+            <span class="lbl">Sprint</span>
+            <span class="plan-pill">210</span>
+          </div>
+          <div class="plan-row p4">
+            <span class="dot-wrap">
+              <span class="emo">🌱</span>
+              <span class="dot" style="background: #a1a1a6"></span>
+            </span>
+            <span class="lbl">Mandiri</span>
+            <span class="plan-pill">480</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN PANEL -->
+      <main class="main">
+        <div class="main-wash"></div>
+
+        <div class="topbar" data-gap="main">
+          <span class="ico-box">
+            <span class="emo">✨</span>
+            <svg class="svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </span>
+          <span class="lbl">Ringkasan</span>
+        </div>
+
+        <h1 class="page-title swap" data-at="3" data-gap="main" data-slop="Greeting headline">
+          <span class="from">Welcome back, Ray! 👋</span>
+          <span class="to">Oktober 2026</span>
+        </h1>
+
+        <div class="stat-row" data-gap="main">
+          <div class="card" data-radius>
+            <div class="card-grad"></div>
+            <div class="card-kicker">
+              <span class="emo" data-out="2">💰</span>
+              <span class="lbl swap" data-at="3">
+                <span class="from">PAID THIS MONTH</span>
+                <span class="to">Terbayar bulan ini</span>
+              </span>
+            </div>
+            <div class="stat-val">Rp 68,4 jt</div>
+            <div class="stat-delta">
+              <span class="swap" data-at="3">
+                <span class="from">🚀 +14.2%!!</span>
+                <span class="to">+14,2% vs bulan lalu</span>
+              </span>
+            </div>
+            <!-- Signature tactile payment card revealed in step 4 -->
+            <div class="pay-card">
+              <div class="chip-gold"></div>
+              <div class="card-num">•••• 4821</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-grad"></div>
+            <div class="card-kicker">
+              <span class="emo" data-out="2">⚠️</span>
+              <span class="lbl">Menunggu bayar</span>
+            </div>
+            <div class="stat-val">07</div>
+            <div class="stat-delta warn">3 lebih sedikit</div>
+          </div>
+        </div>
+
+        <div class="card chart-card" data-gap="main">
+          <div class="card-grad"></div>
+          <div class="chart-head">
+            <div>
+              <div class="card-kicker">
+                <span class="emo" data-out="2">📈</span>
+                <span class="lbl swap" data-at="3">
+                  <span class="from">REVENUE</span>
+                  <span class="to">Pendapatan bersih</span>
+                </span>
+              </div>
+              <div class="stat-val" style="margin-top: 8px">Rp 184,8 jt</div>
+              <div class="stat-delta">+8,4% vs September</div>
+            </div>
+            <div class="chart-legend" data-in="4">
+              <span class="leg-item"><span class="leg-dot" style="background: #d97706"></span>Retainer</span>
+              <span class="leg-item"><span class="leg-dot" style="background: #4cc38a"></span>Studio</span>
+              <span class="leg-item"><span class="leg-dot" style="background: #60a5fa"></span>Sprint</span>
+            </div>
+          </div>
+
+          <div class="chart-stage">
+            <!-- Step 0 Sloppy Purple Glowing Bars -->
+            <div class="bars-wrap" data-slop="Glowing bars">
+              <div class="bar-col"><div class="bar-stick" style="height: 44%"></div><span class="bar-day">MEI</span></div>
+              <div class="bar-col"><div class="bar-stick" style="height: 62%"></div><span class="bar-day">JUN</span></div>
+              <div class="bar-col"><div class="bar-stick" style="height: 51%"></div><span class="bar-day">JUL</span></div>
+              <div class="bar-col"><div class="bar-stick" style="height: 88%"></div><span class="bar-day">AGU</span></div>
+              <div class="bar-col"><div class="bar-stick" style="height: 70%"></div><span class="bar-day">SEP</span></div>
+              <div class="bar-col"><div class="bar-stick" style="height: 82%"></div><span class="bar-day">OKT</span></div>
+            </div>
+
+            <!-- Step 4 Crafted Editorial Smooth Curve Chart -->
+            <div class="curve-wrap">
+              <svg class="curve-svg" viewBox="0 0 600 280" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="amber-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d97706" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#d97706" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Quiet hairline horizontal grid -->
+                <line x1="36" y1="40" x2="588" y2="40" stroke="rgba(237,237,237,0.06)" stroke-width="1" />
+                <line x1="36" y1="100" x2="588" y2="100" stroke="rgba(237,237,237,0.06)" stroke-width="1" />
+                <line x1="36" y1="160" x2="588" y2="160" stroke="rgba(237,237,237,0.06)" stroke-width="1" />
+                <line x1="36" y1="220" x2="588" y2="220" stroke="rgba(237,237,237,0.08)" stroke-width="1" />
+
+                <!-- Y-axis muted mono labels -->
+                <text x="0" y="44" fill="#6b6b73" font-family="JetBrains Mono, monospace" font-size="11">200jt</text>
+                <text x="0" y="104" fill="#6b6b73" font-family="JetBrains Mono, monospace" font-size="11">140jt</text>
+                <text x="0" y="164" fill="#6b6b73" font-family="JetBrains Mono, monospace" font-size="11">80jt</text>
+                <text x="0" y="224" fill="#6b6b73" font-family="JetBrains Mono, monospace" font-size="11">20jt</text>
+
+                <!-- Area fill under main amber Retainer curve -->
+                <path
+                  d="M 48 188 C 120 178, 160 124, 240 94 C 310 68, 370 46, 446 66 C 504 82, 540 52, 584 44 L 584 220 L 48 220 Z"
+                  fill="url(#amber-fill)"
+                />
+                <!-- Primary Accent Curve (Retainer - Warm Amber) -->
+                <path
+                  class="curve-line"
+                  stroke="#d97706"
+                  d="M 48 188 C 120 178, 160 124, 240 94 C 310 68, 370 46, 446 66 C 504 82, 540 52, 584 44"
+                />
+                <!-- Secondary Curve (Studio - Toned Sage Green) -->
+                <path
+                  class="curve-line"
+                  stroke="#4cc38a"
+                  d="M 48 206 C 126 196, 178 156, 250 132 C 324 108, 386 118, 452 104 C 506 92, 546 86, 584 78"
+                />
+                <!-- Tertiary Quiet Curve (Sprint - Muted Sky) -->
+                <path
+                  class="curve-line"
+                  stroke="#60a5fa"
+                  opacity="0.72"
+                  d="M 48 214 C 134 206, 196 186, 268 168 C 340 150, 404 160, 468 148 C 520 138, 552 132, 584 126"
+                />
+                <!-- Active Highlight Node on October -->
+                <circle cx="584" cy="44" r="5" fill="#d97706" stroke="#19191b" stroke-width="2" />
+
+                <!-- X-axis sentence-case month labels -->
+                <text x="48" y="252" fill="#85858b" font-family="JetBrains Mono, monospace" font-size="11">Mei</text>
+                <text x="152" y="252" fill="#85858b" font-family="JetBrains Mono, monospace" font-size="11">Jun</text>
+                <text x="256" y="252" fill="#85858b" font-family="JetBrains Mono, monospace" font-size="11">Jul</text>
+                <text x="360" y="252" fill="#85858b" font-family="JetBrains Mono, monospace" font-size="11">Agu</text>
+                <text x="464" y="252" fill="#85858b" font-family="JetBrains Mono, monospace" font-size="11">Sep</text>
+                <text x="562" y="252" fill="#ededed" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">Okt</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anchor element for data-gap="main" stack (5 blocks = 4 measured gaps) -->
+        <div data-gap="main" style="height: 1px; margin-top: 12px; opacity: 0"></div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,159 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0b101e;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #f4efe6;
+    }
+    .s5-glow {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: 720px;
+      height: 720px;
+      margin-left: -360px;
+      margin-top: -360px;
+      border-radius: 360px;
+      background: radial-gradient(circle, rgba(245, 166, 35, 0.22) 0%, rgba(232, 69, 60, 0.08) 45%, transparent 72%);
+      pointer-events: none;
+    }
+    .s5-stage {
+      position: absolute;
+      left: 120px;
+      top: 320px;
+      width: 840px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .s5-player {
+      background: #131b30;
+      border: 1.5px solid rgba(245, 166, 35, 0.38);
+      border-radius: 26px;
+      padding: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+    .s5-player-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #f5a623;
+      font-weight: 700;
+    }
+    .s5-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 92px;
+    }
+    .s5-eq {
+      flex: 1;
+      border-radius: 8px;
+      background: #f5a623;
+      transform-origin: bottom center;
+    }
+    .s5-eq.red {
+      background: #e8453c;
+    }
+    .s5-scrub-bg {
+      height: 10px;
+      border-radius: 5px;
+      background: rgba(244, 239, 230, 0.14);
+      overflow: hidden;
+    }
+    .s5-scrub-fill {
+      height: 100%;
+      width: 100%;
+      background: #e8453c;
+      transform-origin: left center;
+    }
+    .s5-question {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 66px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #f4efe6;
+    }
+    .s5-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 30px;
+      border-radius: 16px;
+      background: #e8453c;
+      color: #f4efe6;
+      font-size: 30px;
+      font-weight: 700;
+      width: fit-content;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-outro" data-width="1080" data-height="1920">
+    <div id="s5-glow" class="s5-glow" data-layout-ignore></div>
+
+    <div id="s5-wrap" class="s5-stage">
+      <div id="s5-player" class="s5-player">
+        <div class="s5-player-top">
+          <span>NOW PLAYING • 00:14 WIB</span>
+          <span>28 dB</span>
+        </div>
+
+        <div id="s5-eq-wrap" class="s5-bars" data-layout-ignore>
+          <div class="s5-eq" style="height: 36px"></div>
+          <div class="s5-eq red" style="height: 68px"></div>
+          <div class="s5-eq" style="height: 86px"></div>
+          <div class="s5-eq red" style="height: 54px"></div>
+          <div class="s5-eq" style="height: 92px"></div>
+          <div class="s5-eq red" style="height: 76px"></div>
+          <div class="s5-eq" style="height: 48px"></div>
+          <div class="s5-eq red" style="height: 84px"></div>
+          <div class="s5-eq" style="height: 62px"></div>
+          <div class="s5-eq red" style="height: 40px"></div>
+          <div class="s5-eq" style="height: 74px"></div>
+          <div class="s5-eq red" style="height: 56px"></div>
+        </div>
+
+        <div class="s5-scrub-bg" data-layout-ignore>
+          <div id="s5-scrub" class="s5-scrub-fill"></div>
+        </div>
+      </div>
+
+      <h2 id="s5-q" class="s5-question">
+        Lagu apa yang selalu kamu putar lewat jam 12 malam?
+      </h2>
+
+      <div id="s5-cta" class="s5-cta">
+        Tulis judulnya di komentar
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s5-player", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s5-q", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.35);
+    tl.fromTo("#s5-cta", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" }, 0.8);
+    tl.fromTo("#s5-scrub", { scaleX: 0.18 }, { scaleX: 0.92, duration: 3.6, ease: "none" }, 0.1);
+
+    const eqs = document.querySelectorAll("#s5-eq-wrap .s5-eq");
+    eqs.forEach((bar, i) => {
+      tl.fromTo(
+        bar,
+        { scaleY: 0.38 },
+        { scaleY: 1.08, duration: 0.48 + (i % 3) * 0.1, ease: "sine.inOut", yoyo: true, repeat: 6 },
+        (i % 4) * 0.07,
+      );
+    });
+
+    window.__timelines["s5-outro"] = tl;
+    tl.seek(0);
+  </script>
+</template>

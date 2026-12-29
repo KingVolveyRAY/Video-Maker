@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --paper: #f4efe6;
+        --midnight: #0b101e;
+        --card-dark: #131a2e;
+        --ink-dark: #111520;
+        --ink-light: #f4efe6;
+        --muted-light: #a5b0c8;
+        --vermilion: #e8453c;
+        --amber: #f5a623;
+        --font-display: "Playfair Display", Georgia, serif;
+        --font-sans: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--midnight);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="25"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div
+        id="s1-hook"
+        class="clip scene-host"
+        data-composition-id="s1-hook"
+        data-composition-src="compositions/s1-hook.html"
+        data-start="0"
+        data-duration="4.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="s2-noise"
+        class="clip scene-host"
+        data-composition-id="s2-noise"
+        data-composition-src="compositions/s2-noise.html"
+        data-start="4.5"
+        data-duration="5.5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="s3-brain"
+        class="clip scene-host"
+        data-composition-id="s3-brain"
+        data-composition-src="compositions/s3-brain.html"
+        data-start="10"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3"
+      ></div>
+
+      <div
+        id="s4-comfort"
+        class="clip scene-host"
+        data-composition-id="s4-comfort"
+        data-composition-src="compositions/s4-comfort.html"
+        data-start="16"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4"
+      ></div>
+
+      <div
+        id="s5-outro"
+        class="clip scene-host"
+        data-composition-id="s5-outro"
+        data-composition-src="compositions/s5-outro.html"
+        data-start="21"
+        data-duration="4"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5"
+      ></div>
+
+      <audio
+        id="bgm"
+        class="clip"
+        src="assets/midnight-score.mp3"
+        data-start="0"
+        data-duration="25"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

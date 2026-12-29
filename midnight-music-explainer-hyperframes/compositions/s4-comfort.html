@@ -1,0 +1,142 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0b101e;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #f4efe6;
+    }
+    .s4-stage {
+      position: absolute;
+      left: 120px;
+      top: 292px;
+      width: 840px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .s4-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #f5a623;
+    }
+    .s4-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #f4efe6;
+    }
+    .s4-vinyl-zone {
+      position: relative;
+      height: 295px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s4-vinyl-svg {
+      width: 285px;
+      height: 285px;
+    }
+    .s4-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .s4-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 28px;
+      border-radius: 18px;
+      background: #131b30;
+      border: 1.5px solid rgba(245, 166, 35, 0.3);
+    }
+    .s4-pill-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #f5a623;
+    }
+    .s4-pill-desc {
+      font-size: 28px;
+      font-weight: 500;
+      color: #d6deee;
+    }
+    .s4-takeaway {
+      font-size: 33px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #f4efe6;
+      padding-left: 24px;
+      border-left: 5px solid #e8453c;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-comfort" data-width="1080" data-height="1920">
+    <div id="s4-wrap" class="s4-stage">
+      <div id="s4-kicker" class="s4-kicker">FAKTA 03 / 03 • RUANG AMAN</div>
+      <h2 id="s4-title" class="s4-title">Bukan menyakiti, tapi memeluk.</h2>
+
+      <div class="s4-vinyl-zone" data-layout-ignore>
+        <svg class="s4-vinyl-svg" viewBox="-200 -200 400 400">
+          <!-- Expanding warm resonance rings -->
+          <circle id="s4-ring-1" cx="0" cy="0" r="155" fill="none" stroke="#f5a623" stroke-width="2.5" opacity="0.45" />
+          <circle id="s4-ring-2" cx="0" cy="0" r="178" fill="none" stroke="#e8453c" stroke-width="2" opacity="0.3" />
+          <!-- Spinning Vinyl Disc -->
+          <g id="s4-disc">
+            <circle cx="0" cy="0" r="142" fill="#171e30" stroke="#f4efe6" stroke-width="3" opacity="0.96" />
+            <circle cx="0" cy="0" r="120" fill="none" stroke="rgba(244,239,230,0.16)" stroke-width="2" />
+            <circle cx="0" cy="0" r="98" fill="none" stroke="rgba(244,239,230,0.14)" stroke-width="2" />
+            <circle cx="0" cy="0" r="76" fill="none" stroke="rgba(244,239,230,0.14)" stroke-width="2" />
+            <!-- Editorial Vermilion Center Label -->
+            <circle cx="0" cy="0" r="52" fill="#e8453c" />
+            <circle cx="0" cy="0" r="36" fill="none" stroke="#f5a623" stroke-width="2.5" stroke-dasharray="10 8" />
+            <line x1="0" y1="-52" x2="0" y2="-136" stroke="rgba(245,166,35,0.45)" stroke-width="3" />
+            <circle cx="0" cy="0" r="10" fill="#0b101e" stroke="#f4efe6" stroke-width="2.5" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="s4-pills">
+        <div id="s4-p1" class="s4-pill">
+          <span class="s4-pill-name">PROLAKTIN</span>
+          <span class="s4-pill-desc">Hormon penenang saat sedih</span>
+        </div>
+        <div id="s4-p2" class="s4-pill">
+          <span class="s4-pill-name">EMPATI</span>
+          <span class="s4-pill-desc">Rasa didengar tanpa dihakimi</span>
+        </div>
+      </div>
+
+      <p id="s4-takeaway" class="s4-takeaway">
+        Musik sedih memberi ruang aman bagi otak untuk melepaskan beban harian.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s4-kicker", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s4-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+
+    // Smooth continuous vinyl spin across the 5s scene
+    tl.fromTo("#s4-disc", { rotation: 0, svgOrigin: "0 0" }, { rotation: 240, svgOrigin: "0 0", duration: 4.8, ease: "none" }, 0);
+    tl.fromTo("#s4-ring-1", { scale: 0.94, opacity: 0.25, svgOrigin: "0 0" }, { scale: 1.09, opacity: 0.6, svgOrigin: "0 0", duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.1);
+    tl.fromTo("#s4-ring-2", { scale: 0.96, opacity: 0.15, svgOrigin: "0 0" }, { scale: 1.12, opacity: 0.45, svgOrigin: "0 0", duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.35);
+
+    tl.fromTo("#s4-p1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.75);
+    tl.fromTo("#s4-p2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.15);
+    tl.fromTo("#s4-takeaway", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.8);
+
+    tl.to("#s4-wrap", { opacity: 0, y: -22, duration: 0.35, ease: "power2.in" }, 4.6);
+
+    window.__timelines["s4-comfort"] = tl;
+    tl.seek(0);
+  </script>
+</template>

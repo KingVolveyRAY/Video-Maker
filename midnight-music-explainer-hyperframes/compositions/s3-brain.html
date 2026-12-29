@@ -1,0 +1,176 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0b101e;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+      color: #f4efe6;
+    }
+    .s3-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(244, 239, 230, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(244, 239, 230, 0.05) 1px, transparent 1px);
+      background-size: 90px 90px;
+      pointer-events: none;
+    }
+    .s3-stage {
+      position: absolute;
+      left: 120px;
+      top: 300px;
+      width: 840px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .s3-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #e8453c;
+    }
+    .s3-title {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #f4efe6;
+    }
+    .s3-chart-card {
+      background: #131b30;
+      border: 1.5px solid rgba(244, 239, 230, 0.14);
+      border-radius: 22px;
+      padding: 28px 28px 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s3-legend {
+      display: flex;
+      gap: 28px;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    .s3-leg-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s3-swatch {
+      width: 24px;
+      height: 6px;
+      border-radius: 3px;
+    }
+    .s3-svg {
+      width: 100%;
+      height: 360px;
+      display: block;
+    }
+    .s3-draw {
+      stroke-dasharray: 100 120;
+      stroke-dashoffset: 110;
+    }
+    .s3-takeaway {
+      padding-left: 24px;
+      border-left: 5px solid #f5a623;
+      font-size: 33px;
+      font-weight: 600;
+      line-height: 1.36;
+      color: #f4efe6;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-brain" data-width="1080" data-height="1920">
+    <div class="s3-grid" data-layout-ignore></div>
+
+    <div id="s3-wrap" class="s3-stage">
+      <div id="s3-kicker" class="s3-kicker">FAKTA 02 / 03 • RITME OTAK</div>
+      <h2 id="s3-title" class="s3-title">Logika melambat, memori menyala.</h2>
+
+      <div id="s3-card" class="s3-chart-card">
+        <div class="s3-legend">
+          <span class="s3-leg-item" style="color: #f5a623">
+            <span class="s3-swatch" style="background: #f5a623"></span>
+            Emosi &amp; Memori
+          </span>
+          <span class="s3-leg-item" style="color: #93a3c2">
+            <span class="s3-swatch" style="background: #93a3c2"></span>
+            Korteks Logika
+          </span>
+        </div>
+
+        <svg class="s3-svg" viewBox="0 0 690 360" data-layout-ignore>
+          <!-- Hairline horizontal guides -->
+          <line x1="20" y1="50" x2="670" y2="50" stroke="rgba(244,239,230,0.09)" stroke-width="1.5" />
+          <line x1="20" y1="150" x2="670" y2="150" stroke="rgba(244,239,230,0.09)" stroke-width="1.5" />
+          <line x1="20" y1="250" x2="670" y2="250" stroke="rgba(244,239,230,0.14)" stroke-width="2" />
+          <!-- Midnight vertical guide -->
+          <line x1="610" y1="30" x2="610" y2="275" stroke="#e8453c" stroke-width="2.5" stroke-dasharray="8 8" opacity="0.8" />
+
+          <!-- Logic curve dipping downward toward midnight -->
+          <path
+            id="s3-curve-logic"
+            class="s3-draw"
+            pathLength="100"
+            d="M 40 82 C 180 86, 300 120, 440 176 C 520 208, 570 226, 610 232"
+            fill="none"
+            stroke="#93a3c2"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+
+          <!-- Emotion & Memory curve rising sharply toward midnight -->
+          <path
+            id="s3-curve-emo"
+            class="s3-draw"
+            pathLength="100"
+            d="M 40 226 C 180 218, 300 174, 440 112 C 520 76, 565 56, 610 48"
+            fill="none"
+            stroke="#f5a623"
+            stroke-width="8"
+            stroke-linecap="round"
+          />
+
+          <!-- Peak glowing node at 00:00 -->
+          <circle id="s3-node-halo" cx="610" cy="48" r="24" fill="#f5a623" opacity="0" />
+          <circle id="s3-node-dot" cx="610" cy="48" r="11" fill="#e8453c" stroke="#f4efe6" stroke-width="4" opacity="0" />
+
+          <!-- X-axis time labels -->
+          <text x="40" y="314" fill="#a5b0c8" font-family="JetBrains Mono, monospace" font-size="28">12:00</text>
+          <text x="290" y="314" fill="#a5b0c8" font-family="JetBrains Mono, monospace" font-size="28">18:00</text>
+          <text x="546" y="314" fill="#f5a623" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">00:00</text>
+        </svg>
+      </div>
+
+      <p id="s3-takeaway" class="s3-takeaway">
+        Prefrontal cortex mulai lelah, tapi pusat kenangan justru paling sensitif.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s3-kicker", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+    tl.fromTo("#s3-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s3-card", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.45);
+
+    // Draw both circadian curves smoothly
+    tl.to("#s3-curve-logic", { strokeDashoffset: 0, autoRound: false, duration: 1.5, ease: "power2.inOut" }, 0.85);
+    tl.to("#s3-curve-emo", { strokeDashoffset: 0, autoRound: false, duration: 1.65, ease: "power2.inOut" }, 1.15);
+
+    // Highlight midnight peak
+    tl.fromTo("#s3-node-dot", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 2.7);
+    tl.fromTo("#s3-node-halo", { opacity: 0, scale: 0.6 }, { opacity: 0.34, scale: 1.25, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 2 }, 2.75);
+
+    tl.fromTo("#s3-takeaway", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 2.6);
+    tl.to("#s3-wrap", { opacity: 0, y: -22, duration: 0.35, ease: "power2.in" }, 5.6);
+
+    window.__timelines["s3-brain"] = tl;
+    tl.seek(0);
+  </script>
+</template>
