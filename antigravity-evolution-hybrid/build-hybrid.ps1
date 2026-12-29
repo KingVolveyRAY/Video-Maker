@@ -1,4 +1,5 @@
-# Hybrid Video Pipeline: HyperFrames (UI & Motion Typography) + Remotion (3D, Particles, FFT Master)
+# Hybrid Video Pipeline v2: HyperFrames (60 FPS UI) + Remotion (3D Voxel Arch, Particles, Cinema SFX Master)
+# Evolution: Gemini 3.8 -> Hydrogen -> Argon -> Carbon -> Neon (Official Google Antigravity Identity)
 # Usage: pwsh -File build-hybrid.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -6,9 +7,8 @@ $pub = Join-Path $root "remotion-master\public"
 
 Write-Host "=== STAGE 1: HYPERFRAMES 60 FPS UI SCENES ==="
 $hfJobs = @(
-  @{ dir = "hf-01-prompt"; out = Join-Path $pub "hf_prompt_ui.mp4" },
-  @{ dir = "hf-02-swarm";  out = Join-Path $pub "hf_swarm_tasks.mp4" },
-  @{ dir = "hf-03-studio"; out = Join-Path $pub "hf_studio_meta.mp4" }
+  @{ dir = "hf-01-workspace";     out = Join-Path $pub "hf_workspace_ui.mp4" },
+  @{ dir = "hf-02-hybrid-studio"; out = Join-Path $pub "hf_hybrid_studio.mp4" }
 )
 foreach ($j in $hfJobs) {
   Set-Location (Join-Path $root "hyperframes-scenes\$($j.dir)")

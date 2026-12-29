@@ -11,161 +11,188 @@ import {
 import { sampleFft } from "./data/fftData";
 import { AG, EASE } from "./components/AntigravityEmblem";
 import {
-  Scene01LightIntroEclipse,
-  Scene02ParticleMorph,
-  Scene04TokenCounter,
-  Scene06Voxel3DFromCode,
-  Scene08EmblemFinale,
+  GlobalFloatingStardust,
+  Scene01PorcelainLevitation,
+  Scene02ModelEvolutionCascade,
+  Scene04VoxelAntigravity3D,
+  Scene06WeightlessFinale,
 } from "./components/ProceduralScenes";
 import { FPS } from "./Root";
 
-const FADE = 10; // Crisp 10-frame (0.16s) commercial cross-dissolve
+const X_FADE = 24; // Silky 24-frame (0.40s) momentum-matched crossfade
 
-function windowOpacity(frame: number, startF: number, endF: number, fadeIn = true, fadeOut = true): number {
+function fluidWindow(
+  frame: number,
+  startF: number,
+  endF: number,
+  fadeIn = true,
+  fadeOut = true,
+): { opacity: number; scale: number } {
   const opIn = fadeIn
-    ? interpolate(frame, [startF, startF + FADE], [0, 1], {
+    ? interpolate(frame, [startF, startF + X_FADE], [0, 1], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
         easing: EASE.smooth,
       })
     : 1;
   const opOut = fadeOut
-    ? interpolate(frame, [endF - FADE, endF], [1, 0], {
+    ? interpolate(frame, [endF - X_FADE, endF], [1, 0], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: EASE.inOut,
+      })
+    : 1;
+
+  const scaleIn = fadeIn
+    ? interpolate(frame, [startF, startF + X_FADE + 12], [0.968, 1.0], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
         easing: EASE.smooth,
       })
-    : 1;
-  return Math.min(opIn, opOut);
+    : 1.0;
+  const scaleOut = fadeOut
+    ? interpolate(frame, [endF - X_FADE, endF], [1.0, 1.032], {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: EASE.inOut,
+      })
+    : 1.0;
+
+  return {
+    opacity: Math.min(opIn, opOut),
+    scale: scaleIn * scaleOut,
+  };
 }
 
 /**
- * GOOGLE ANTIGRAVITY 2.0 EVOLUTION COMMERCIAL (HYBRID: HYPERFRAMES + REMOTION 60 FPS)
+ * GOOGLE ANTIGRAVITY EVOLUTION COMMERCIAL v2 (HYBRID: HYPERFRAMES + REMOTION 60 FPS)
  *
- * Architecture:
- * - Remotion procedural acts: Intro Eclipse (0-5.3s), 460-Particle 1.0->2.0 Morph (5.3-9.6s),
- *   1.000.000 Token Counter + Physics Cards (13.8-16.6s), Real 3D Isometric Voxel Prism (19.3-21.8s),
- *   Emblem Spin Finale & Seamless Loop (24.4-28.28s).
- * - HyperFrames pre-rendered 60fps GSAP UI clips composited via <OffthreadVideo>:
- *   Prompt Composer UI (9.6-13.8s), Parallel Subagents Swarm (16.6-19.3s),
- *   Meta Hybrid Studio Window (21.8-24.4s).
+ * Unified Beat-Grid & Multi-Layer Cinema SFX Master (28.283s = 1697 frames @ 60 FPS):
+ * - Act 1 (0.00-5.40s, Remotion): Official Levitating Google Antigravity Logo -> "Dari Gemini 3.8" -> Obsidian Wave (5.00s boom)
+ * - Act 2 (5.07-11.53s, Remotion): 420-Particle Morph 3.8 -> Hydrogen (6.48s) -> Argon (7.28s) -> Carbon (8.08s) -> NEON Drop (8.80s)
+ * - Act 3 (11.20-15.60s, HyperFrames Clip A): Live Antigravity Orchestrator UI (Model Switcher + Typing + 3 Parallel Subagents)
+ * - Act 4 (15.30-19.93s, Remotion): Depth-Sorted 3D Isometric Voxel Sculpture of the Official Antigravity "A" Arch
+ * - Act 5 (19.60-24.00s, HyperFrames Clip B): Dual-Engine HyperFrames + Remotion Studio Timeline
+ * - Act 6 (23.67-28.28s, Remotion): 4-Model Spiral Convergence -> Official Antigravity Finale -> Seamless Porcelain Loop
  */
 export const AntigravityHybridComposition: React.FC = () => {
   const frame = useCurrentFrame();
   const globalSec = frame / FPS;
   const { bands, bass } = sampleFft(frame);
 
-  // Exact frame ranges @ 60fps (total 1697 frames = 28.283s)
-  const s1End = 324;      // 5.40s (overlaps slightly into s2)
-  const s2Start = 316;    // 5.27s
-  const s2End = 582;      // 9.70s
-  const s3Start = 576;    // 9.60s -> HyperFrames Clip A (4.20s = 252f)
-  const s3Dur = 252;      // ends 828 (13.80s)
-  const s4Start = 824;    // 13.73s
-  const s4End = 1002;     // 16.70s
-  const s5Start = 996;    // 16.60s -> HyperFrames Clip B (2.70s = 162f)
-  const s5Dur = 162;      // ends 1158 (19.30s)
-  const s6Start = 1154;   // 19.23s
-  const s6End = 1314;     // 21.90s
-  const s7Start = 1308;   // 21.80s -> HyperFrames Clip C (2.60s = 156f)
-  const s7Dur = 156;      // ends 1464 (24.40s)
-  const s8Start = 1460;   // 24.33s -> ends 1697 (28.28s)
+  // Exact beat-locked frame windows @ 60 FPS (total 1697 frames = 28.283s)
+  const s1End = 324;    // 5.40s (obsidian wave completes at 5.14s on 5.00s boom)
+  const s2Start = 304;  // 5.07s
+  const s2End = 692;    // 11.53s
+  const s3Start = 672;  // 11.20s -> HyperFrames Clip A (4.40s = 264f -> ends 936 = 15.60s)
+  const s3Dur = 264;
+  const s4Start = 918;  // 15.30s -> 3D Voxel Antigravity "A" Arch (hits on 15.62s swoosh + boom)
+  const s4End = 1196;   // 19.93s
+  const s5Start = 1176; // 19.60s -> HyperFrames Clip B (4.40s = 264f -> ends 1440 = 24.00s)
+  const s5Dur = 264;
+  const s6Start = 1420; // 23.67s -> 4-Model Spiral Finale (boom at 24.55s, loop out 27.45-28.28s)
+
+  const w1 = fluidWindow(frame, 0, s1End, false, true);
+  const w2 = fluidWindow(frame, s2Start, s2End, true, true);
+  const w3 = fluidWindow(frame, s3Start, s3Start + s3Dur, true, true);
+  const w4 = fluidWindow(frame, s4Start, s4End, true, true);
+  const w5 = fluidWindow(frame, s5Start, s5Start + s5Dur, true, true);
+  const w6 = fluidWindow(frame, s6Start, 1697, true, false);
 
   return (
     <AbsoluteFill style={{ backgroundColor: AG.darkBg }}>
-      <Audio src={staticFile("ref-audio.mp3")} />
+      {/* Multi-Layer Cinematic Music + 30+ Beat-Locked SFX Mix */}
+      <Audio src={staticFile("antigravity-cinema-mix.mp3")} />
 
-      {/* ACT 1: Remotion Porcelain Halftone -> "Bye, 1.0" -> Dark Eclipse Wipe */}
+      {/* ACT 1: Porcelain Levitation -> Official Antigravity Logo -> "Dari Gemini 3.8" -> Obsidian Wave */}
       {frame <= s1End && (
-        <AbsoluteFill style={{ opacity: windowOpacity(frame, 0, s1End, false, true) }}>
-          <Scene01LightIntroEclipse globalSec={globalSec} bass={bass} bands={bands} />
+        <AbsoluteFill style={{ opacity: w1.opacity }}>
+          <Scene01PorcelainLevitation globalSec={globalSec} bass={bass} bands={bands} />
         </AbsoluteFill>
       )}
 
-      {/* ACT 2: Remotion Procedural 460-Particle Morph (1.0 -> 2.0) */}
+      {/* ACT 2: Real Model Evolution Cascade (3.8 -> Hydrogen -> Argon -> Carbon -> NEON) */}
       {frame >= s2Start && frame <= s2End && (
-        <AbsoluteFill style={{ opacity: windowOpacity(frame, s2Start, s2End, true, true) }}>
-          <Scene02ParticleMorph globalSec={globalSec} bass={bass} bands={bands} />
+        <AbsoluteFill
+          style={{
+            opacity: w2.opacity,
+            transform: `scale(${w2.scale.toFixed(4)})`,
+          }}
+        >
+          <Scene02ModelEvolutionCascade globalSec={globalSec} bass={bass} bands={bands} />
         </AbsoluteFill>
       )}
 
-      {/* ACT 3: HyperFrames 60fps UI Scene A - Antigravity 2.0 Prompt Composer */}
+      {/* ACT 3: HyperFrames 60 FPS UI Clip A - Antigravity Orchestrator Workspace */}
       <Sequence from={s3Start} durationInFrames={s3Dur}>
         <AbsoluteFill
           style={{
-            opacity: windowOpacity(frame, s3Start, s3Start + s3Dur, true, true),
-            transform: `scale(${interpolate(frame, [s3Start, s3Start + s3Dur], [1.0, 1.03], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }).toFixed(4)})`,
+            opacity: w3.opacity,
+            transform: `scale(${(
+              w3.scale *
+              interpolate(frame, [s3Start, s3Start + s3Dur], [0.99, 1.025], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              })
+            ).toFixed(4)})`,
           }}
         >
           <OffthreadVideo
-            src={staticFile("hf_prompt_ui.mp4")}
+            src={staticFile("hf_workspace_ui.mp4")}
             muted
             style={{ width: 1920, height: 1080, objectFit: "cover" }}
           />
         </AbsoluteFill>
       </Sequence>
 
-      {/* ACT 4: Remotion Procedural 1.000.000 Token Counter + Physics Flying Cards */}
+      {/* ACT 4: Procedural 3D Isometric Voxel Google Antigravity "A" Arch */}
       {frame >= s4Start && frame <= s4End && (
-        <AbsoluteFill style={{ opacity: windowOpacity(frame, s4Start, s4End, true, true) }}>
-          <Scene04TokenCounter globalSec={globalSec} bass={bass} bands={bands} />
+        <AbsoluteFill
+          style={{
+            opacity: w4.opacity,
+            transform: `scale(${w4.scale.toFixed(4)})`,
+          }}
+        >
+          <Scene04VoxelAntigravity3D globalSec={globalSec} bass={bass} bands={bands} />
         </AbsoluteFill>
       )}
 
-      {/* ACT 5: HyperFrames 60fps UI Scene B - Multi-Agent Parallel Swarm */}
+      {/* ACT 5: HyperFrames 60 FPS UI Clip B - Dual-Engine HyperFrames + Remotion Studio */}
       <Sequence from={s5Start} durationInFrames={s5Dur}>
         <AbsoluteFill
           style={{
-            opacity: windowOpacity(frame, s5Start, s5Start + s5Dur, true, true),
-            transform: `scale(${interpolate(frame, [s5Start, s5Start + s5Dur], [1.0, 1.025], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }).toFixed(4)})`,
+            opacity: w5.opacity,
+            transform: `scale(${(
+              w5.scale *
+              interpolate(frame, [s5Start, s5Start + s5Dur], [0.99, 1.025], {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              })
+            ).toFixed(4)})`,
           }}
         >
           <OffthreadVideo
-            src={staticFile("hf_swarm_tasks.mp4")}
+            src={staticFile("hf_hybrid_studio.mp4")}
             muted
             style={{ width: 1920, height: 1080, objectFit: "cover" }}
           />
         </AbsoluteFill>
       </Sequence>
 
-      {/* ACT 6: Remotion Procedural 3D Isometric Voxel Antigravity Prism */}
-      {frame >= s6Start && frame <= s6End && (
-        <AbsoluteFill style={{ opacity: windowOpacity(frame, s6Start, s6End, true, true) }}>
-          <Scene06Voxel3DFromCode globalSec={globalSec} bass={bass} bands={bands} />
-        </AbsoluteFill>
-      )}
-
-      {/* ACT 7: HyperFrames 60fps UI Scene C - Meta Hybrid Studio Window ("Video ini juga.") */}
-      <Sequence from={s7Start} durationInFrames={s7Dur}>
+      {/* ACT 6: 4-Model Spiral Convergence -> Official Antigravity Finale -> Porcelain Loop */}
+      {frame >= s6Start && (
         <AbsoluteFill
           style={{
-            opacity: windowOpacity(frame, s7Start, s7Start + s7Dur, true, true),
-            transform: `scale(${interpolate(frame, [s7Start, s7Start + s7Dur], [1.0, 1.03], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }).toFixed(4)})`,
+            opacity: w6.opacity,
+            transform: `scale(${w6.scale.toFixed(4)})`,
           }}
         >
-          <OffthreadVideo
-            src={staticFile("hf_studio_meta.mp4")}
-            muted
-            style={{ width: 1920, height: 1080, objectFit: "cover" }}
-          />
-        </AbsoluteFill>
-      </Sequence>
-
-      {/* ACT 8: Remotion Emblem Spin Finale & Porcelain Loop Out */}
-      {frame >= s8Start && (
-        <AbsoluteFill style={{ opacity: windowOpacity(frame, s8Start, 1697, true, false) }}>
-          <Scene08EmblemFinale globalSec={globalSec} bass={bass} bands={bands} />
+          <Scene06WeightlessFinale globalSec={globalSec} bass={bass} bands={bands} />
         </AbsoluteFill>
       )}
+
+      {/* Continuous Persistent Living Stardust Binding All 6 Hybrid Acts */}
+      <GlobalFloatingStardust globalSec={globalSec} bass={bass} />
     </AbsoluteFill>
   );
 };

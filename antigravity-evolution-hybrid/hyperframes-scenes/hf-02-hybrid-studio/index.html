@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #060913;
+        font-family: "Inter", sans-serif;
+        color: #f8fafc;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #060913;
+      }
+      .aura {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        width: 1280px;
+        height: 820px;
+        margin-left: -640px;
+        margin-top: -410px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(49, 134, 255, 0.2) 0%, rgba(251, 188, 4, 0.07) 42%, transparent 70%);
+        pointer-events: none;
+      }
+      .stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+      }
+      .win {
+        width: 1380px;
+        border-radius: 26px;
+        background: #0d1324;
+        border: 1.5px solid rgba(148, 163, 184, 0.24);
+        box-shadow: 0 38px 100px rgba(2, 6, 23, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .win-head {
+        height: 62px;
+        padding: 0 28px;
+        background: #121a30;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .head-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .ag-mini {
+        width: 30px;
+        height: 30px;
+      }
+      .win-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #e2e8f0;
+      }
+      .win-fps {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #38bdf8;
+      }
+      .win-mid {
+        display: grid;
+        grid-template-columns: 1.55fr 1fr;
+        height: 370px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      }
+      .preview {
+        background: radial-gradient(circle at 50% 50%, #162444 0%, #090e1d 76%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+        border-right: 1px solid rgba(148, 163, 184, 0.16);
+      }
+      .ag-hero {
+        width: 150px;
+        height: 150px;
+      }
+      .prev-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .prev-big {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 74px;
+        font-weight: 700;
+        color: #f8fafc;
+        line-height: 1;
+      }
+      .prev-sub {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 600;
+        color: #7dd3fc;
+      }
+      .side-panel {
+        padding: 30px 32px;
+        background: #0a101f;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .engine-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #fbbc04;
+      }
+      .engine-desc {
+        font-size: 30px;
+        font-weight: 600;
+        color: #e2e8f0;
+        line-height: 1.3;
+        margin-top: 8px;
+      }
+      .eq {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        height: 92px;
+      }
+      .eq-b {
+        flex: 1;
+        border-radius: 6px;
+        transform-origin: bottom center;
+      }
+      /* Synchronized 3-Track Hybrid Timeline */
+      .tracks {
+        position: relative;
+        padding: 24px 28px 28px 28px;
+        background: #080d1a;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .t-row {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .t-name {
+        width: 240px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #cbd5e1;
+      }
+      .t-lane {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1.2fr 1.1fr 1.1fr;
+        gap: 10px;
+      }
+      .t-block {
+        height: 46px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .b-blue { background: #1d4ed8; }
+      .b-green { background: #047857; }
+      .b-red { background: #b91c1c; }
+      .b-off { background: rgba(51, 65, 85, 0.42); color: #94a3b8; }
+      .playhead {
+        position: absolute;
+        top: 12px;
+        bottom: 12px;
+        left: 290px;
+        width: 4px;
+        border-radius: 2px;
+        background: #f8fafc;
+        box-shadow: 0 0 18px rgba(248, 250, 252, 0.9);
+      }
+      .tagline {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 62px;
+        font-weight: 700;
+        color: #f8fafc;
+        letter-spacing: -0.015em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.4" data-width="1920" data-height="1080">
+      <div id="aura" class="aura" data-layout-ignore></div>
+
+      <div id="stage" class="stage">
+        <div id="win" class="win">
+          <div class="win-head">
+            <div class="head-left">
+              <img class="ag-mini" src="assets/antigravity-logo.svg" alt="Antigravity" />
+              <span class="win-label">HyperFrames + Remotion</span>
+            </div>
+            <span class="win-fps">60 FPS SYNC</span>
+          </div>
+
+          <div class="win-mid">
+            <div class="preview">
+              <img id="logo" class="ag-hero" src="assets/antigravity-logo.svg" alt="Antigravity Logo" />
+              <div class="prev-copy">
+                <div class="prev-big">Neon</div>
+                <div class="prev-sub">UI • 3D • SFX</div>
+              </div>
+            </div>
+
+            <div class="side-panel">
+              <div>
+                <div class="engine-badge">DUAL PIPELINE</div>
+                <div class="engine-desc">UI presisi + 3D prosedural dalam satu beat grid.</div>
+              </div>
+              <div id="eq" class="eq" data-layout-ignore>
+                <div class="eq-b" style="height: 36px; background: #3186ff"></div>
+                <div class="eq-b" style="height: 68px; background: #00b95c"></div>
+                <div class="eq-b" style="height: 84px; background: #fbbc04"></div>
+                <div class="eq-b" style="height: 52px; background: #fc413d"></div>
+                <div class="eq-b" style="height: 78px; background: #3186ff"></div>
+                <div class="eq-b" style="height: 60px; background: #00b95c"></div>
+                <div class="eq-b" style="height: 72px; background: #fbbc04"></div>
+                <div class="eq-b" style="height: 44px; background: #fc413d"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tracks" data-layout-ignore>
+            <div class="t-row">
+              <span class="t-name">HYPERFRAMES</span>
+              <div class="t-lane">
+                <span class="t-block b-off">•</span>
+                <span class="t-block b-green">UI App</span>
+                <span class="t-block b-off">•</span>
+                <span class="t-block b-green">Studio</span>
+              </div>
+            </div>
+            <div class="t-row">
+              <span class="t-name">REMOTION 60P</span>
+              <div class="t-lane">
+                <span class="t-block b-blue">3.8 → Neon</span>
+                <span class="t-block b-off">Sync</span>
+                <span class="t-block b-blue">3D Voxel</span>
+                <span class="t-block b-blue">Finale</span>
+              </div>
+            </div>
+            <div class="t-row">
+              <span class="t-name">CINEMA SFX</span>
+              <div class="t-lane">
+                <span class="t-block b-red">Drop</span>
+                <span class="t-block b-red">Keys</span>
+                <span class="t-block b-red">3D Hit</span>
+                <span class="t-block b-red">Chime</span>
+              </div>
+            </div>
+            <div id="ph" class="playhead"></div>
+          </div>
+        </div>
+
+        <h1 id="tag" class="tagline">Satu alur, siap untuk konten apa pun.</h1>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Smooth breathing entrance + weightless logo levitation
+      tl.fromTo("#stage", { scale: 0.94 }, { scale: 1.0, duration: 0.55, ease: "power3.out" }, 0);
+      tl.fromTo("#aura", { scale: 0.92 }, { scale: 1.12, duration: 4.4, ease: "sine.inOut" }, 0);
+      tl.fromTo("#logo", { y: 12 }, { y: -14, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0);
+
+      // Smooth playhead glide synchronized across the 4.4s timeline
+      tl.fromTo("#ph", { x: 0 }, { x: 1020, duration: 4.2, ease: "power1.inOut" }, 0.1);
+
+      // Google 4-color EQ dancing smoothly on beat
+      const eqBars = document.querySelectorAll("#eq .eq-b");
+      eqBars.forEach((b, i) => {
+        tl.fromTo(
+          b,
+          { scaleY: 0.34 },
+          { scaleY: 1.12, duration: 0.42 + (i % 3) * 0.08, ease: "sine.inOut", yoyo: true, repeat: 8 },
+          (i % 4) * 0.07,
+        );
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
