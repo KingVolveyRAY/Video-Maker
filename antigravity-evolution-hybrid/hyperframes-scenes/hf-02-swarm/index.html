@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #070b14;
+        font-family: "Inter", sans-serif;
+        color: #f8fafc;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #070b14;
+      }
+      .bg-halo {
+        position: absolute;
+        left: 60%;
+        top: 50%;
+        width: 1120px;
+        height: 920px;
+        margin-left: -560px;
+        margin-top: -460px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, rgba(14, 165, 233, 0.06) 45%, transparent 72%);
+        pointer-events: none;
+      }
+      .dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(148, 184, 255, 0.11) 1.5px, transparent 1.5px);
+        background-size: 20px 20px;
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .split {
+        position: absolute;
+        inset: 0;
+        padding: 0 180px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 96px;
+      }
+      .left-col {
+        width: 640px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .big-title {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 98px;
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        color: #f8fafc;
+      }
+      .sub-note {
+        font-size: 32px;
+        font-weight: 500;
+        color: #94a3b8;
+      }
+      .task-list {
+        width: 760px;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .task-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 32px;
+        border-radius: 22px;
+        background: rgba(15, 23, 42, 0.86);
+        border: 1.5px solid rgba(96, 165, 250, 0.25);
+        box-shadow: 0 18px 44px rgba(2, 6, 23, 0.65);
+      }
+      .task-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .status-dot {
+        width: 34px;
+        height: 34px;
+        border-radius: 17px;
+        border: 2.5px solid rgba(148, 163, 184, 0.45);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(30, 41, 59, 0.6);
+      }
+      .check-icon {
+        width: 20px;
+        height: 20px;
+        opacity: 0;
+      }
+      .task-name {
+        font-size: 34px;
+        font-weight: 600;
+        color: #f1f5f9;
+      }
+      .task-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 26px;
+        font-weight: 600;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2.7" data-width="1920" data-height="1080">
+      <div class="bg-halo" data-layout-ignore></div>
+      <div class="dots" data-layout-ignore></div>
+
+      <div id="split" class="split">
+        <div id="left" class="left-col">
+          <h1 class="big-title">Kerja<br />paralel.</h1>
+          <p class="sub-note">Subagen &amp; alur kerja otomatis</p>
+        </div>
+
+        <div class="task-list">
+          <div id="t1" class="task-card">
+            <div class="task-left">
+              <div id="d1" class="status-dot">
+                <svg id="c1" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </div>
+              <span class="task-name">Baca codebase &amp; rencana</span>
+            </div>
+            <span id="m1" class="task-meta">agen 1</span>
+          </div>
+
+          <div id="t2" class="task-card">
+            <div class="task-left">
+              <div id="d2" class="status-dot">
+                <svg id="c2" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </div>
+              <span class="task-name">Cari bug &amp; bangun fitur</span>
+            </div>
+            <span id="m2" class="task-meta">agen 2</span>
+          </div>
+
+          <div id="t3" class="task-card">
+            <div class="task-left">
+              <div id="d3" class="status-dot">
+                <svg id="c3" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </div>
+              <span class="task-name">Render UI HyperFrames</span>
+            </div>
+            <span id="m3" class="task-meta">agen 3</span>
+          </div>
+
+          <div id="t4" class="task-card">
+            <div class="task-left">
+              <div id="d4" class="status-dot">
+                <svg id="c4" class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+              </div>
+              <span class="task-name">Komposit &amp; tes 60fps</span>
+            </div>
+            <span id="m4" class="task-meta">agen 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#left", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0);
+
+      const cards = [1, 2, 3, 4];
+      cards.forEach((n, idx) => {
+        const enterAt = 0.08 + idx * 0.14;
+        const doneAt = 0.55 + idx * 0.42;
+        tl.fromTo(`#t${n}`, { opacity: 0, x: 48 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, enterAt);
+        tl.to(`#t${n}`, { borderColor: "rgba(56, 189, 248, 0.72)", backgroundColor: "rgba(18, 32, 58, 0.94)", duration: 0.28, ease: "power2.out" }, doneAt);
+        tl.to(`#d${n}`, { backgroundColor: "#3b82f6", borderColor: "#38bdf8", duration: 0.24, ease: "power2.out" }, doneAt);
+        tl.fromTo(`#c${n}`, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" }, doneAt + 0.04);
+        tl.to(`#m${n}`, { color: "#38bdf8", duration: 0.24 }, doneAt);
+      });
+
+      tl.to("#split", { opacity: 0, scale: 0.96, duration: 0.26, ease: "power2.in" }, 2.42);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

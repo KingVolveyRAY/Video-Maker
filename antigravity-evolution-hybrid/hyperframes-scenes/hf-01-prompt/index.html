@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #070b14;
+        font-family: "Inter", sans-serif;
+        color: #f8fafc;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #070b14;
+      }
+      .bg-halo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 1280px;
+        height: 920px;
+        margin-left: -640px;
+        margin-top: -460px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.24) 0%, rgba(56, 189, 248, 0.08) 42%, transparent 72%);
+        pointer-events: none;
+      }
+      .dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(148, 184, 255, 0.12) 1.5px, transparent 1.5px);
+        background-size: 20px 20px;
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .composer-stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+      }
+      .kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 28px;
+        font-weight: 600;
+        color: #7dd3fc;
+        letter-spacing: 0.01em;
+      }
+      .headline {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 76px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #f8fafc;
+      }
+      .prompt-box {
+        width: 1060px;
+        padding: 34px 36px 28px 36px;
+        border-radius: 28px;
+        background: rgba(15, 23, 42, 0.88);
+        border: 1.5px solid rgba(96, 165, 250, 0.34);
+        box-shadow: 0 32px 90px rgba(2, 6, 23, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+      }
+      .prompt-line {
+        min-height: 52px;
+        display: flex;
+        align-items: center;
+        font-size: 36px;
+        font-weight: 500;
+        color: #f1f5f9;
+        letter-spacing: -0.01em;
+      }
+      .typed-wrap {
+        display: inline-block;
+        overflow: hidden;
+        white-space: nowrap;
+        max-width: 960px;
+      }
+      .cursor {
+        display: inline-block;
+        width: 4px;
+        height: 40px;
+        margin-left: 6px;
+        border-radius: 2px;
+        background: #38bdf8;
+      }
+      .prompt-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .prompt-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        color: #94a3b8;
+      }
+      .prompt-actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .model-pill {
+        padding: 10px 20px;
+        border-radius: 14px;
+        background: rgba(30, 41, 59, 0.9);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 24px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      .send-btn {
+        width: 58px;
+        height: 58px;
+        border-radius: 18px;
+        background: #3b82f6;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 0 28px rgba(59, 130, 246, 0.65);
+      }
+      .chips {
+        display: flex;
+        gap: 28px;
+        font-size: 24px;
+        font-weight: 500;
+        color: #94a3b8;
+      }
+      .chip-active {
+        color: #38bdf8;
+        font-weight: 600;
+      }
+      .working-layer {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .working-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 20px;
+        padding: 26px 46px;
+        border-radius: 999px;
+        background: linear-gradient(125deg, #2563eb 0%, #0ea5e9 52%, #6366f1 100%);
+        box-shadow: 0 0 65px rgba(56, 189, 248, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+        font-size: 38px;
+        font-weight: 600;
+        color: #ffffff;
+        letter-spacing: -0.01em;
+      }
+      .spinner {
+        width: 34px;
+        height: 34px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4.2" data-width="1920" data-height="1080">
+      <div class="bg-halo" data-layout-ignore></div>
+      <div class="dots" data-layout-ignore></div>
+
+      <div id="composer" class="composer-stage">
+        <div id="kicker" class="kicker">
+          <svg width="30" height="30" viewBox="-20 -20 40 40" fill="none">
+            <path d="M 0 -16 L 4 -4 L 16 0 L 4 4 L 0 16 L -4 4 L -16 0 L -4 -4 Z" fill="#38bdf8" />
+          </svg>
+          <span>Antigravity 2.0 udah siap</span>
+        </div>
+
+        <h1 id="headline" class="headline">Kasih kerjaan yang berat.</h1>
+
+        <div id="box" class="prompt-box">
+          <div class="prompt-line">
+            <span id="typed" class="typed-wrap">Bikin video hybrid HyperFrames + Remotion</span>
+            <span id="cursor" class="cursor"></span>
+          </div>
+          <div class="prompt-foot">
+            <span class="prompt-meta">/agent • 60fps</span>
+            <div class="prompt-actions">
+              <span class="model-pill">Gemini Neon</span>
+              <div id="send" class="send-btn">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 19V5" />
+                  <path d="M5 12l7-7 7 7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="chips" class="chips">
+          <span>Tulis kode</span>
+          <span>Riset</span>
+          <span>Subagen paralel</span>
+          <span class="chip-active">Adegan 3D &amp; Video</span>
+        </div>
+      </div>
+
+      <div class="working-layer">
+        <div id="working" class="working-pill">
+          <svg id="spin" class="spinner" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="14" stroke="rgba(255,255,255,0.28)" stroke-width="4" />
+            <path d="M 18 4 A 14 14 0 0 1 32 18" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <span>Lagi dikerjain...</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Stage entrance
+      tl.fromTo("#kicker", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0);
+      tl.fromTo("#headline", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.08);
+      tl.fromTo("#box", { opacity: 0, y: 28, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.16);
+      tl.fromTo("#chips", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.28);
+
+      // Realistic character-by-character typing reveal (0.45s -> 2.15s)
+      tl.fromTo("#typed", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 1.7, ease: "steps(41)" }, 0.45);
+      tl.fromTo("#cursor", { opacity: 1 }, { opacity: 0, duration: 0.28, repeat: 8, yoyo: true, ease: "steps(1)" }, 0.1);
+
+      // Send button click press right at 2.35s
+      tl.fromTo("#send", { scale: 1 }, { scale: 0.84, duration: 0.12, ease: "power2.in" }, 2.32);
+      tl.to("#send", { scale: 1.08, duration: 0.16, ease: "back.out(2)" }, 2.44);
+
+      // Composer collapses smoothly into glowing "Lagi dikerjain..." pill!
+      tl.to("#composer", { opacity: 0, scale: 0.88, duration: 0.35, ease: "power3.in" }, 2.62);
+      tl.fromTo("#working", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1.02, duration: 0.42, ease: "back.out(1.6)" }, 2.78);
+      tl.fromTo("#spin", { rotation: 0 }, { rotation: 540, duration: 1.4, ease: "none" }, 2.78);
+      tl.to("#working", { opacity: 0, scale: 1.12, duration: 0.25, ease: "power2.in" }, 3.92);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #070b14;
+        font-family: "Inter", sans-serif;
+        color: #f8fafc;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #070b14;
+      }
+      .bg-halo {
+        position: absolute;
+        left: 50%;
+        top: 46%;
+        width: 1320px;
+        height: 880px;
+        margin-left: -660px;
+        margin-top: -440px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 72%);
+        pointer-events: none;
+      }
+      .dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgba(148, 184, 255, 0.11) 1.5px, transparent 1.5px);
+        background-size: 20px 20px;
+        opacity: 0.55;
+        pointer-events: none;
+      }
+      .stage {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 34px;
+      }
+      .studio-win {
+        width: 1280px;
+        border-radius: 24px;
+        background: #0d1322;
+        border: 1.5px solid rgba(96, 165, 250, 0.34);
+        box-shadow: 0 36px 96px rgba(2, 6, 23, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .win-bar {
+        height: 52px;
+        padding: 0 22px;
+        background: #11182b;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .traffic {
+        display: flex;
+        gap: 10px;
+      }
+      .t-dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 7px;
+      }
+      .win-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 22px;
+        color: #94a3b8;
+        font-weight: 600;
+      }
+      .win-body {
+        display: grid;
+        grid-template-columns: 1.85fr 1fr;
+        height: 410px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      }
+      .preview-pane {
+        position: relative;
+        background: radial-gradient(circle at 50% 50%, #152544 0%, #090e1c 75%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        border-right: 1px solid rgba(148, 163, 184, 0.14);
+      }
+      .preview-big {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 92px;
+        font-weight: 700;
+        color: #38bdf8;
+        line-height: 1;
+      }
+      .preview-sub {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        font-size: 32px;
+        color: #e2e8f0;
+      }
+      .inspector-pane {
+        padding: 28px 26px;
+        background: #0b101d;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .insp-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        color: #38bdf8;
+        font-weight: 700;
+      }
+      .insp-val {
+        font-size: 30px;
+        font-weight: 700;
+        color: #f8fafc;
+        margin-top: 4px;
+      }
+      .insp-row {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 21px;
+        color: #94a3b8;
+        margin-top: 6px;
+      }
+      .eq-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+        height: 82px;
+      }
+      .eq-bar {
+        flex: 1;
+        border-radius: 5px;
+        background: #3b82f6;
+        transform-origin: bottom center;
+      }
+      .eq-bar.cyan { background: #38bdf8; }
+      .timeline-pane {
+        position: relative;
+        padding: 22px 26px 26px 26px;
+        background: #0a0f1c;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .track-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .track-tag {
+        width: 170px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 19px;
+        font-weight: 700;
+        color: #94a3b8;
+      }
+      .track-clips {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1.4fr 1.2fr 1.3fr 1.1fr 1.1fr 1.2fr;
+        gap: 8px;
+      }
+      .clip-pill {
+        height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 17px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+      .c-rem { background: #1d4ed8; }
+      .c-hf { background: #0369a1; }
+      .c-3d { background: #4338ca; }
+      .c-dim { background: rgba(51, 65, 85, 0.45); color: #94a3b8; }
+      .playhead {
+        position: absolute;
+        top: 10px;
+        bottom: 10px;
+        left: 212px;
+        width: 3px;
+        background: #f8fafc;
+        box-shadow: 0 0 14px rgba(248, 250, 252, 0.9);
+      }
+      .meta-caption {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 68px;
+        font-weight: 700;
+        color: #f8fafc;
+        letter-spacing: -0.02em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="2.6" data-width="1920" data-height="1080">
+      <div class="bg-halo" data-layout-ignore></div>
+      <div class="dots" data-layout-ignore></div>
+
+      <div id="stage" class="stage">
+        <div id="win" class="studio-win">
+          <div class="win-bar">
+            <div class="traffic">
+              <span class="t-dot" style="background: #ef4444"></span>
+              <span class="t-dot" style="background: #f59e0b"></span>
+              <span class="t-dot" style="background: #22c55e"></span>
+            </div>
+            <span class="win-title">Antigravity Hybrid Pipeline • 1920×1080 • 60fps</span>
+            <span class="win-title" style="color: #38bdf8">SYNC OK</span>
+          </div>
+
+          <div class="win-body">
+            <div class="preview-pane">
+              <div id="p-big" class="preview-big">2.0</div>
+              <div class="preview-sub">HyperFrames + Remotion</div>
+            </div>
+            <div class="inspector-pane">
+              <div>
+                <div class="insp-label">ACTIVE ENGINE</div>
+                <div class="insp-val">Hybrid 60 FPS</div>
+                <div class="insp-row">UI: HyperFrames GSAP</div>
+                <div class="insp-row">3D/FX: Remotion React</div>
+              </div>
+              <div id="eq" class="eq-row" data-layout-ignore>
+                <div class="eq-bar" style="height: 30px"></div>
+                <div class="eq-bar cyan" style="height: 58px"></div>
+                <div class="eq-bar" style="height: 76px"></div>
+                <div class="eq-bar cyan" style="height: 44px"></div>
+                <div class="eq-bar" style="height: 72px"></div>
+                <div class="eq-bar cyan" style="height: 52px"></div>
+                <div class="eq-bar" style="height: 64px"></div>
+                <div class="eq-bar cyan" style="height: 36px"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-pane">
+            <div class="track-row">
+              <span class="track-tag" style="color: #38bdf8">HYPERFRAMES</span>
+              <div class="track-clips">
+                <span class="clip-pill c-dim">•</span>
+                <span class="clip-pill c-dim">•</span>
+                <span class="clip-pill c-hf">Prompt UI</span>
+                <span class="clip-pill c-dim">•</span>
+                <span class="clip-pill c-hf">Swarm UI</span>
+                <span class="clip-pill c-hf">Studio UI</span>
+              </div>
+            </div>
+            <div class="track-row">
+              <span class="track-tag" style="color: #60a5fa">REMOTION 60P</span>
+              <div class="track-clips">
+                <span class="clip-pill c-rem">Intro 1.0</span>
+                <span class="clip-pill c-3d">Particle 2.0</span>
+                <span class="clip-pill c-dim">Composite</span>
+                <span class="clip-pill c-rem">1M Tokens</span>
+                <span class="clip-pill c-3d">3D Voxel</span>
+                <span class="clip-pill c-rem">Finale</span>
+              </div>
+            </div>
+            <div id="playhead" class="playhead"></div>
+          </div>
+        </div>
+
+        <h1 id="cap" class="meta-caption">Video ini juga.</h1>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#win", { opacity: 0, scale: 0.9, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0);
+      tl.fromTo("#cap", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.25);
+
+      // Playhead glides smoothly across the hybrid HyperFrames + Remotion timeline!
+      tl.fromTo("#playhead", { x: 0 }, { x: 960, duration: 2.35, ease: "none" }, 0.1);
+      tl.fromTo("#p-big", { scale: 0.94 }, { scale: 1.04, duration: 1.1, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.15);
+
+      const bars = document.querySelectorAll("#eq .eq-bar");
+      bars.forEach((b, i) => {
+        tl.fromTo(b, { scaleY: 0.35 }, { scaleY: 1.1, duration: 0.36 + (i % 3) * 0.08, ease: "sine.inOut", yoyo: true, repeat: 5 }, (i % 4) * 0.06);
+      });
+
+      tl.to("#stage", { opacity: 0, scale: 0.95, duration: 0.24, ease: "power2.in" }, 2.34);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
