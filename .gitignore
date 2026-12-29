@@ -5,11 +5,19 @@ dist/
 .remotion/
 **/.hyperframes/
 
-# OS & environment files
+# OS, secrets, credentials & local-only agent configs (STRICTLY RESTRICTED)
 .DS_Store
 Thumbs.db
 .env
 .env.*
+*.key
+*.pem
+*.p12
+*secret*
+*credential*
+mcp_config.json
+.gemini/
+.claude/
 *.log
 
 # Avoid duplicating the full 6MB audio copy already kept in die-for-you-typography/
