@@ -15,7 +15,7 @@ Ubah audio lagu, lirik, atau rekaman mentah menjadi konten visual *beat-synced*,
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-141016?style=for-the-badge&logo=typescript&logoColor=FFB038&labelColor=0B0A0D&color=271C20)
 ![Three.js](https://img.shields.io/badge/Three.js-3D%20Cel--Shaded-141016?style=for-the-badge&logo=threedotjs&logoColor=F6F2EB&labelColor=0B0A0D&color=271C20)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-H.264%20BT.709-141016?style=for-the-badge&logo=ffmpeg&logoColor=22C55E&labelColor=0B0A0D&color=271C20)
-![Ready Videos](https://img.shields.io/badge/Ready%20Reels-17%20MP4-141016?style=for-the-badge&labelColor=0B0A0D&color=FFB038)
+![Ready Videos](https://img.shields.io/badge/Ready%20Reels-18%20MP4-141016?style=for-the-badge&labelColor=0B0A0D&color=FFB038)
 
 <br />
 
@@ -88,7 +88,8 @@ Repository ini berfungsi sebagai **modular content maker**: setiap folder proyek
 | **7. 2D Character Storytelling** | Ilustrasi karakter 2D bercerita lintas babak kontinu tanpa *jump cut*, karaoke per kata + terjemahan Indonesia | Kamera & partikel kontinu berbasis `globalSec`, transisi *cubic dissolve* | [`negoro-angin-lagu-jadi-cerita/`](./negoro-angin-lagu-jadi-cerita/), [`kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/`](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/) |
 | **8. 3D Cel-Shaded Cinema** | Mecha & pesawat tempur 3D bergaya anime/cel-shaded di `@remotion/three`, *voice acting* multi-karakter TTS, skor orkestra | *Camera rig* sinematik + subtitle drama layar lebar | [`pesawat-futuristic-indonesia/`](./pesawat-futuristic-indonesia/) |
 | **9. 35mm Anamorphic Montage** | *Velocity edits*, *dynamic letterbox*, panel triptych 2/3 layar, dan *beat-locked cuts* dari rekaman asli | 60 FPS *beat-locked* dengan inspeksi CFR & rotasi `ffprobe` | [`arak-arakan-wisudawan-cinematic/`](./arak-arakan-wisudawan-cinematic/) |
-| **10. Music UI & 3D Kinetic Type** | *Dark ↔ Light* player ala After Effects, piringan hitam berputar, *3D Code-Editor* dengan equalizer spektrum | 30 / 60 FPS real-time FFT visualizer | [`merry-christmas-music-ui/`](./merry-christmas-music-ui/), [`die-for-you-typography/`](./die-for-you-typography/) |
+| **10. 3D Memory Gallery & Beat-Locked Recap (60 FPS)** | Intro matriks LED sub-piksel RGB (*honeycomb zoom-out*), ruangan galeri memori 3D melingkar (38 bingkai foto hidup + kolom bokeh depan) mengapit video utama, ditutup montase *beat-locked* penuh + split 3-panel triptych & bokeh `Thank YOU` | 60 FPS mulus, *spectral flux beat sync* (`50` potongan sinkron ketukan audio asli) | [`recap-2026-in-frames/`](./recap-2026-in-frames/) |
+| **11. Music UI & 3D Kinetic Type** | *Dark ↔ Light* player ala After Effects, piringan hitam berputar, *3D Code-Editor* dengan equalizer spektrum | 30 / 60 FPS real-time FFT visualizer | [`merry-christmas-music-ui/`](./merry-christmas-music-ui/), [`die-for-you-typography/`](./die-for-you-typography/) |
 
 ---
 
@@ -116,23 +117,24 @@ Seluruh file di bawah sudah melalui normalisasi `H.264 High Profile`, `yuv420p`,
 
 | # | Judul & Link Download | Engine / Gaya Visual | Durasi | FPS | Ukuran |
 | :-: | :--- | :--- | :-: | :-: | :-: |
-| 1 | **[LANY-Stuck-Dream-Pop-Story-IG-60fps.mp4](./lany-stuck-dream-pop-story/LANY-Stuck-Dream-Pop-Story-IG-60fps.mp4)** | Malibu Dream-Pop Handcrafted Anime Story (14 Babak, 60 FPS) | 110.0 dtk | 60 | 29.2 MB |
-| 2 | **[Same-Old-Song-Noir-Story-IG-60fps.mp4](./same-old-song-noir-story/Same-Old-Song-Noir-Story-IG-60fps.mp4)** | XO Trilogy Noir Handcrafted Anime Story (12 Babak, 60 FPS) | 108.0 dtk | 60 | 29.0 MB |
-| 3 | **[Kisah-Kasih-Di-Sekolah-Story-IG-60fps.mp4](./kisah-kasih-di-sekolah-story/Kisah-Kasih-Di-Sekolah-Story-IG-60fps.mp4)** | Retro Putih Abu-Abu '87 Storybook + Request Penonton (12 Babak, 60 FPS) | 81.0 dtk | 60 | 25.3 MB |
-| 4 | **[Akad-Payung-Teduh-Story-IG-60fps.mp4](./akad-payung-teduh-story/Akad-Payung-Teduh-Story-IG-60fps.mp4)** | Sunlit Botanical Storybook + Request Penonton (13 Babak, 60 FPS) | 84.0 dtk | 60 | 22.5 MB |
-| 5 | **[Snooze-Lofi-Story-IG-60fps.mp4](./snooze-sza-lofi-story/Snooze-Lofi-Story-IG-60fps.mp4)** | 90s Lofi Golden-Hour R&B Anime Story (14 Babak, 60 FPS) | 77.0 dtk | 60 | 21.6 MB |
-| 6 | **[Moth-To-A-Flame-Interactive-POV-IG.mp4](./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Webtoon Editorial Character Story + 3AM Interactive POV (18 Babak) | 115.0 dtk | 30 | 32.5 MB |
-| 7 | **[Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4](./negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4)** | 2D Dutch Winter LDR Storytelling (8 Adegan) | 124.0 dtk | 30 | 37.6 MB |
-| 8 | **[Kota-Ini-Tak-Sama-Tanpamu-IG.mp4](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/Kota-Ini-Tak-Sama-Tanpamu-IG.mp4)** | 2D Romantic City Storytelling (8 Adegan) | 120.0 dtk | 30 | 36.9 MB |
-| 9 | **[Pulang-Lagu-Jadi-Cerita-IG.mp4](./pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
-| 10 | **[Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4](./untuk-siapa-lagu-jadi-cerita/Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Full Song (12 Adegan) | 190.0 dtk | 30 | 40.8 MB |
-| 11 | **[Duka-Lagu-Jadi-Cerita-IG-60fps.mp4](./duka-lagu-jadi-cerita/Duka-Lagu-Jadi-Cerita-IG-60fps.mp4)** | 2D Character Storytelling (10 Adegan Kontinu) | 120.0 dtk | 60 | 39.5 MB |
-| 12 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
-| 13 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
-| 14 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
-| 15 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
-| 16 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
-| 17 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
+| 1 | **[Recap-2026-In-Frames-60fps.mp4](./recap-2026-in-frames/Recap-2026-In-Frames-60fps.mp4)** | 2026 In Frames: RGB LED Mosaic + 3D Memory Room + Beat Triptych (16:9, 60 FPS) | 28.1 dtk | 60 | 39.7 MB |
+| 2 | **[LANY-Stuck-Dream-Pop-Story-IG-60fps.mp4](./lany-stuck-dream-pop-story/LANY-Stuck-Dream-Pop-Story-IG-60fps.mp4)** | Malibu Dream-Pop Handcrafted Anime Story (14 Babak, 60 FPS) | 110.0 dtk | 60 | 29.2 MB |
+| 3 | **[Same-Old-Song-Noir-Story-IG-60fps.mp4](./same-old-song-noir-story/Same-Old-Song-Noir-Story-IG-60fps.mp4)** | XO Trilogy Noir Handcrafted Anime Story (12 Babak, 60 FPS) | 108.0 dtk | 60 | 29.0 MB |
+| 4 | **[Kisah-Kasih-Di-Sekolah-Story-IG-60fps.mp4](./kisah-kasih-di-sekolah-story/Kisah-Kasih-Di-Sekolah-Story-IG-60fps.mp4)** | Retro Putih Abu-Abu '87 Storybook + Request Penonton (12 Babak, 60 FPS) | 81.0 dtk | 60 | 25.3 MB |
+| 5 | **[Akad-Payung-Teduh-Story-IG-60fps.mp4](./akad-payung-teduh-story/Akad-Payung-Teduh-Story-IG-60fps.mp4)** | Sunlit Botanical Storybook + Request Penonton (13 Babak, 60 FPS) | 84.0 dtk | 60 | 22.5 MB |
+| 6 | **[Snooze-Lofi-Story-IG-60fps.mp4](./snooze-sza-lofi-story/Snooze-Lofi-Story-IG-60fps.mp4)** | 90s Lofi Golden-Hour R&B Anime Story (14 Babak, 60 FPS) | 77.0 dtk | 60 | 21.6 MB |
+| 7 | **[Moth-To-A-Flame-Interactive-POV-IG.mp4](./moth-to-a-flame-interactive-pov/Moth-To-A-Flame-Interactive-POV-IG.mp4)** | Webtoon Editorial Character Story + 3AM Interactive POV (18 Babak) | 115.0 dtk | 30 | 32.5 MB |
+| 8 | **[Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4](./negoro-angin-lagu-jadi-cerita/Negoro-Angin-Lagu-Jadi-Cerita-IG.mp4)** | 2D Dutch Winter LDR Storytelling (8 Adegan) | 124.0 dtk | 30 | 37.6 MB |
+| 9 | **[Kota-Ini-Tak-Sama-Tanpamu-IG.mp4](./kota-ini-tak-sama-tanpamu-lagu-jadi-cerita/Kota-Ini-Tak-Sama-Tanpamu-IG.mp4)** | 2D Romantic City Storytelling (8 Adegan) | 120.0 dtk | 30 | 36.9 MB |
+| 10 | **[Pulang-Lagu-Jadi-Cerita-IG.mp4](./pulang-lagu-jadi-cerita/Pulang-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Klimaks (8 Adegan) | 120.0 dtk | 30 | 36.7 MB |
+| 11 | **[Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4](./untuk-siapa-lagu-jadi-cerita/Untuk-Siapa-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling Full Song (12 Adegan) | 190.0 dtk | 30 | 40.8 MB |
+| 12 | **[Duka-Lagu-Jadi-Cerita-IG-60fps.mp4](./duka-lagu-jadi-cerita/Duka-Lagu-Jadi-Cerita-IG-60fps.mp4)** | 2D Character Storytelling (10 Adegan Kontinu) | 120.0 dtk | 60 | 39.5 MB |
+| 13 | **[Keraton-Langit-Nusantara-2099-IG.mp4](./pesawat-futuristic-indonesia/Keraton-Langit-Nusantara-2099-IG.mp4)** | 3D Cel-Shaded Sci-Fi (Three.js + TTS) | 120.0 dtk | 30 | 40.7 MB |
+| 14 | **[Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4](./merry-christmas-lagu-jadi-cerita/Merry-Christmas-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (Winter-Noir) | 59.5 dtk | 30 | 21.4 MB |
+| 15 | **[Serana-Lagu-Jadi-Cerita-IG.mp4](./serana-lagu-jadi-cerita/Serana-Lagu-Jadi-Cerita-IG.mp4)** | 2D Character Storytelling (8 Adegan) | 60.0 dtk | 30 | 22.2 MB |
+| 16 | **[Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4](./arak-arakan-wisudawan-cinematic/Arak-Arakan-Wisudawan-Cinematic-IG-60fps.mp4)** | 35mm Anamorphic Phonk Cinema Montage | 32.5 dtk | 60 | 31.0 MB |
+| 17 | **[Merry-Christmas-Music-UI-IG-60fps.mp4](./Merry-Christmas-Music-UI-IG-60fps.mp4)** | Multi-UI Music Visualizer ala AE | 28.0 dtk | 60 | 8.9 MB |
+| 18 | **[Die-For-You-Typography-IG.mp4](./Die-For-You-Typography-IG.mp4)** | 3D Code-Editor Kinetic Typography | 30.0 dtk | 30 | 16.3 MB |
 
 > [!TIP]
 > **Download langsung ke HP:** Tap link `.mp4` di atas melalui aplikasi GitHub Mobile atau browser HP, lalu pilih **Download** atau **View raw** agar video tersimpan dengan kualitas penuh tanpa kompresi ulang.
@@ -191,8 +193,11 @@ Seluruh file di bawah sudah melalui normalisasi `H.264 High Profile`, `yuv420p`,
 </details>
 
 <details>
-<summary><b>4. Montage Sinematik 60 FPS &amp; Music UI / Kinetic Typography (3 Projects)</b></summary>
+<summary><b>4. Montage Sinematik 60 FPS &amp; Music UI / Kinetic Typography (4 Projects)</b></summary>
 <br />
+
+- **2026 In Frames (Recap 2026)** (`recap-2026-in-frames/`)  
+  Video recap sinematik **60 FPS** (`1920×1080`, `28,1 detik` / `1.686 frame`) menggunakan 100% foto dan video asli tanpa gambar buatan AI. Dibuka dengan animasi matriks LED sub-piksel RGB (*honeycomb zoom-out*) di balik judul `ONE YEAR / COUNTLESS MEMORIES / 2026`, menarik kamera mundur secara kontinu ke ruangan galeri memori 3D melingkar berisi 38 bingkai foto hidup + kolom bokeh depan yang mengapit video utama siluet berjalan, meledak tepat pada *drop* orkestra (`13,52 dtk`) ke 50 potongan montase cepat sinkron ketukan audio (*full-frame*, 3-panel triptych bertingkat, dan split 2-kolom) bertuliskan `Thank YOU`, lalu berakhir lembut dalam bokeh *out-of-focus*.
 
 - **Please Welcome: Arak-Arakan Wisudawan** (`arak-arakan-wisudawan-cinematic/`)  
   *35mm Anamorphic Phonk Cinema Montage* 60 FPS dengan *dynamic letterbox*, *beat-locked velocity cuts*, triptych 2/3 panel, dan penutup *golden-smoke*.
@@ -263,6 +268,7 @@ Video-Maker/
 ├── docs/                                        # Hero banner SVG & galeri preview README
 │   ├── banner.svg
 │   └── previews/
+├── recap-2026-in-frames/                        # 2026 In Frames: RGB LED Mosaic + 3D Memory Room + Beat Triptych (60 FPS, 28.1s)
 ├── lany-stuck-dream-pop-story/                  # Malibu Dream-Pop Handcrafted Anime 60 FPS (1m50s) - LANY
 ├── same-old-song-noir-story/                    # XO Trilogy Noir Handcrafted Anime 60 FPS (1m48s) - The Weeknd
 ├── kisah-kasih-di-sekolah-story/                # Retro 80s School Notebook & Chalkboard 60 FPS (1m21s, Request Penonton) - Obbie Messakh
