@@ -433,7 +433,7 @@ export const JahimShowcasePosterCard: React.FC = () => {
             marginTop: 2,
           }}
         >
-          SATU JIWA, SATU NYAWA • MMIX
+          SATU JIWA, SATU NYAWA • MMIV
         </div>
       </div>
 

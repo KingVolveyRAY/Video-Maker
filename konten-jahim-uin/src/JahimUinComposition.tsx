@@ -681,13 +681,13 @@ export const JahimUinComposition: React.FC = () => {
                     src={staticFile("squad_7.png")}
                     style={{
                       position: "absolute",
-                      left: 170,
-                      top: 250,
-                      width: 1580,
-                      height: 840,
+                      left: 90,
+                      top: 390,
+                      width: 1740,
+                      height: 690,
                       objectFit: "contain",
                       objectPosition: "50% 100%",
-                      filter: "drop-shadow(0 24px 38px rgba(255,228,50,0.42))",
+                      filter: "drop-shadow(0 24px 38px rgba(56,189,248,0.42))",
                     }}
                   />
                 )}
@@ -792,29 +792,29 @@ export const JahimUinComposition: React.FC = () => {
             {/* STAGE 3 GRAND ALL-SQUAD FINALE (20.18 - 22.06s): NEW 7-BOY SQUAD (jahim_08) + 4-BOY SQUAD (jahim_09)! */}
             {isStage3 && (
               <>
-                {/* LEFT-CENTER: jahim_08 (All 7 Arms-Crossed Informatics Boys!) */}
+                {/* LEFT-CENTER: jahim_08 (All 7 Arms-Crossed Informatics Boys — Flush Studio Base!) */}
                 <Img
                   src={staticFile("squad_7.png")}
                   style={{
                     position: "absolute",
-                    left: 18,
-                    top: 395 + Math.sin(sec * 3.0) * 5,
-                    width: 1090,
-                    height: 685,
+                    left: 14,
+                    top: 575 + Math.sin(sec * 3.0) * 4,
+                    width: 1180,
+                    height: 510,
                     objectFit: "contain",
                     objectPosition: "50% 100%",
                     filter: "drop-shadow(0 20px 32px rgba(2,6,23,0.78))",
                   }}
                 />
-                {/* RIGHT: jahim_09 (All 4 Campfire Peace-Sign Boys!) */}
+                {/* RIGHT: jahim_09 (All 4 Studio-Graded Peace-Sign Boys — Flush Studio Base!) */}
                 <Img
                   src={staticFile("squad_4.png")}
                   style={{
                     position: "absolute",
-                    left: 1110,
-                    top: 300 + Math.sin(sec * 3.0 + 1.0) * 5,
-                    width: 785,
-                    height: 780,
+                    left: 1175,
+                    top: 570 + Math.sin(sec * 3.0 + 1.0) * 4,
+                    width: 730,
+                    height: 515,
                     objectFit: "contain",
                     objectPosition: "50% 100%",
                     filter: "drop-shadow(0 20px 32px rgba(2,6,23,0.78))",
