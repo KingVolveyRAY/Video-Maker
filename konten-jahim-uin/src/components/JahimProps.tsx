@@ -3,18 +3,20 @@ import { Img, staticFile } from "remotion";
 import { FONTS } from "../fonts";
 
 /**
- * 1. Hanging Vintage Marquee Sign ("WE ARE / INFORMATICS")
- * Matches ref_jahim.mp4's top-left hanging "We're OPEN" board with the exact bright neon flash pulse!
+ * 1. Hanging Vintage Marquee Sign ("Coming Soon / JAHIM DAY" on Stage 1, "Get Ready / INFORMATICS" on Stage 2)
+ * Matches ref_jahim.mp4's hanging neon-flash board with crisp generous padding!
  */
 export const HangingInformaticsSign: React.FC<{
-  flashIntensity: number; // 0..1 bright glow pulse on Beat 3
+  topLine: string;
+  mainLine: string;
+  flashIntensity: number; // 0..1 bright glow pulse
   swayDeg: number;
-}> = ({ flashIntensity, swayDeg }) => {
+}> = ({ topLine, mainLine, flashIntensity, swayDeg }) => {
   const glow = Math.max(0, Math.min(1, flashIntensity));
-  const bg = glow > 0.35 ? "#E0F2FE" : "#0B2545";
   const borderCol = glow > 0.35 ? "#FFFFFF" : "#38BDF8";
   const textMain = glow > 0.35 ? "#08203E" : "#F8FAFC";
   const textSub = glow > 0.35 ? "#0369A1" : "#BAE6FD";
+  const mainSize = mainLine.length > 9 ? 74 : 88;
 
   return (
     <div
@@ -25,12 +27,11 @@ export const HangingInformaticsSign: React.FC<{
         transformOrigin: "50% 0%",
         transform: `rotate(${(-5.5 + swayDeg).toFixed(2)}deg)`,
         filter:
-          glow > 0.05
-            ? `drop-shadow(0 0 ${(22 + glow * 45).toFixed(1)}px rgba(186, 230, 253, ${(0.55 + glow * 0.45).toFixed(2)})) drop-shadow(0 18px 28px rgba(2, 6, 23, 0.55))`
-            : "drop-shadow(0 18px 28px rgba(2, 6, 23, 0.55))",
+          glow > 0.08
+            ? `drop-shadow(0 0 ${(20 + glow * 42).toFixed(1)}px rgba(186, 230, 253, ${(0.55 + glow * 0.45).toFixed(2)}))`
+            : "drop-shadow(0 16px 24px rgba(2, 6, 23, 0.5))",
       }}
     >
-      {/* Hanging metallic chains */}
       <div
         style={{
           position: "absolute",
@@ -54,7 +55,6 @@ export const HangingInformaticsSign: React.FC<{
         }}
       />
 
-      {/* Enamel Board Body */}
       <div
         style={{
           position: "absolute",
@@ -70,10 +70,9 @@ export const HangingInformaticsSign: React.FC<{
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          padding: "16px 24px",
+          padding: "22px 26px 14px 26px",
         }}
       >
-        {/* Inner vintage corner accent frame */}
         <div
           style={{
             position: "absolute",
@@ -86,25 +85,25 @@ export const HangingInformaticsSign: React.FC<{
         <div
           style={{
             fontFamily: FONTS.script,
-            fontSize: 54,
+            fontSize: 46,
             fontWeight: 700,
             color: textSub,
-            lineHeight: 0.95,
-            marginBottom: 6,
+            lineHeight: 0.96,
+            marginBottom: 8,
           }}
         >
-          We&apos;re
+          {topLine}
         </div>
         <div
           style={{
             fontFamily: FONTS.display,
-            fontSize: 74,
-            letterSpacing: 1.8,
+            fontSize: mainSize,
+            letterSpacing: 2,
             color: textMain,
             lineHeight: 0.95,
           }}
         >
-          INFORMATICS
+          {mainLine}
         </div>
       </div>
     </div>
@@ -112,14 +111,17 @@ export const HangingInformaticsSign: React.FC<{
 };
 
 /**
- * 2. 3D Angled Two-Arrow Street Signpost ("TEKNIK INFORMATIKA" + "UIN JAKARTA")
- * Matches ref_jahim.mp4's iconic bottom-left directional signpost & Beat 5 letter-by-letter reveal!
+ * 2. 3D Angled Two-Arrow Street Signpost ("JAHIM DAY" + "COMING SOON")
+ * Mirrors ref_jahim.mp4's iconic directional street signpost & Beat 5 letter-by-letter sweep!
  */
 export const StreetSignpost: React.FC<{
-  bottomLettersVisible: number; // 0..11 characters revealed during Beat 5 sweep (11 = full)
+  bottomLettersVisible: number; // 0..11 characters revealed during Beat 5A
 }> = ({ bottomLettersVisible }) => {
-  const bottomText = "UIN JAKARTA";
-  const visibleText = bottomText.slice(0, Math.max(0, Math.min(bottomText.length, Math.round(bottomLettersVisible))));
+  const bottomText = "COMING SOON";
+  const visibleText = bottomText.slice(
+    0,
+    Math.max(0, Math.min(bottomText.length, Math.round(bottomLettersVisible))),
+  );
 
   return (
     <div
@@ -127,10 +129,9 @@ export const StreetSignpost: React.FC<{
         position: "relative",
         width: 560,
         height: 410,
-        filter: "drop-shadow(0 18px 28px rgba(2, 6, 23, 0.65))",
+        filter: "drop-shadow(0 16px 24px rgba(2, 6, 23, 0.62))",
       }}
     >
-      {/* Metallic Street Pole extending cleanly to bottom edge */}
       <div
         style={{
           position: "absolute",
@@ -144,7 +145,7 @@ export const StreetSignpost: React.FC<{
         }}
       />
 
-      {/* Top Arrow Sign (Pointing Left, tilted -7deg): TEKNIK INFORMATIKA */}
+      {/* Top Arrow Sign pointing Left: JAHIM DAY • UIN */}
       <div
         style={{
           position: "absolute",
@@ -171,19 +172,19 @@ export const StreetSignpost: React.FC<{
           />
           <text
             x={268}
-            y={64}
+            y={66}
             textAnchor="middle"
             fill="#F8FAFC"
             fontFamily={FONTS.display}
-            fontSize={44}
-            letterSpacing={2.2}
+            fontSize={52}
+            letterSpacing={3.2}
           >
-            TEKNIK INFORMATIKA
+            JAHIM DAY
           </text>
         </svg>
       </div>
 
-      {/* Bottom Arrow Sign (Pointing Right, tilted +8deg): UIN JAKARTA */}
+      {/* Bottom Arrow Sign pointing Right: COMING SOON */}
       <div
         style={{
           position: "absolute",
@@ -212,10 +213,10 @@ export const StreetSignpost: React.FC<{
             x={236}
             y={68}
             textAnchor="middle"
-            fill="#FFFFFF"
+            fill="#FFE432"
             fontFamily={FONTS.display}
             fontSize={52}
-            letterSpacing={3.2}
+            letterSpacing={3.4}
           >
             {visibleText}
           </text>
@@ -227,12 +228,12 @@ export const StreetSignpost: React.FC<{
 
 /**
  * 3. Comic Starburst + Popping Exclamation Marks (!!!)
- * Matches ref_jahim.mp4's spinning red starburst behind the right subject — natively themed Navy/Teal/Gold!
  */
 export const ComicStarburstAndBang: React.FC<{
   spinDeg: number;
-  bangPop: number; // 0..1 spring scale for !!!
-}> = ({ spinDeg, bangPop }) => {
+  bangPop: number;
+  accentColor?: string;
+}> = ({ spinDeg, bangPop, accentColor = "#0F4C81" }) => {
   const rays = 14;
   const pts: string[] = [];
   for (let i = 0; i < rays * 2; i++) {
@@ -249,12 +250,12 @@ export const ComicStarburstAndBang: React.FC<{
         viewBox="0 0 660 660"
         style={{
           transform: `rotate(${spinDeg.toFixed(2)}deg)`,
-          filter: "drop-shadow(0 12px 24px rgba(2, 6, 23, 0.45))",
+          filter: "drop-shadow(0 12px 22px rgba(2, 6, 23, 0.42))",
         }}
       >
         <polygon
           points={pts.join(" ")}
-          fill="#0F4C81"
+          fill={accentColor}
           stroke="#F8FAFC"
           strokeWidth={8}
           strokeLinejoin="miter"
@@ -262,7 +263,6 @@ export const ComicStarburstAndBang: React.FC<{
         <circle cx={330} cy={330} r={116} fill="#08203E" />
       </svg>
 
-      {/* Bold Popping Comic Exclamation Marks (!!!) */}
       <svg
         width={260}
         height={240}
@@ -273,7 +273,7 @@ export const ComicStarburstAndBang: React.FC<{
           top: 30,
           transform: `scale(${Math.max(0.01, bangPop).toFixed(3)}) rotate(-12deg)`,
           transformOrigin: "80% 85%",
-          filter: "drop-shadow(0 10px 16px rgba(2, 6, 23, 0.55))",
+          filter: "drop-shadow(0 10px 14px rgba(2, 6, 23, 0.52))",
         }}
       >
         {[
@@ -298,7 +298,7 @@ export const ComicStarburstAndBang: React.FC<{
 };
 
 /**
- * 4. Essential Handcrafted Vector Megaphone (Crisp monochrome/navy pop-art sticker style matching ref!)
+ * 4. Essential Handcrafted Vector Megaphone
  */
 export const EssentialMegaphone: React.FC<{ bassPulse: number }> = ({ bassPulse }) => {
   const sc = 1 + bassPulse * 0.08;
@@ -309,15 +309,12 @@ export const EssentialMegaphone: React.FC<{ bassPulse: number }> = ({ bassPulse 
       viewBox="0 0 290 240"
       style={{
         transform: `rotate(-14deg) scale(${sc.toFixed(3)})`,
-        filter: "drop-shadow(0 14px 22px rgba(2, 6, 23, 0.6))",
+        filter: "drop-shadow(0 12px 18px rgba(2, 6, 23, 0.55))",
       }}
     >
-      {/* Soundwave lines popping out of megaphone bell */}
       <path d="M226 52 L268 24" stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.9} />
       <path d="M238 94 L280 90" stroke="#38BDF8" strokeWidth={8} strokeLinecap="round" opacity={0.95} />
       <path d="M226 138 L266 158" stroke="#FFFFFF" strokeWidth={8} strokeLinecap="round" opacity={0.9} />
-
-      {/* Handle */}
       <path
         d="M84 132 L106 208 L138 198 L120 128 Z"
         fill="#1E293B"
@@ -325,18 +322,7 @@ export const EssentialMegaphone: React.FC<{ bassPulse: number }> = ({ bassPulse 
         strokeWidth={6}
         strokeLinejoin="round"
       />
-      {/* Back cap */}
-      <rect
-        x={28}
-        y={84}
-        width={46}
-        height={56}
-        rx={12}
-        fill="#0B2545"
-        stroke="#FFFFFF"
-        strokeWidth={6}
-      />
-      {/* Horn cone */}
+      <rect x={28} y={84} width={46} height={56} rx={12} fill="#0B2545" stroke="#FFFFFF" strokeWidth={6} />
       <polygon
         points="68,84 206,36 206,166 68,140"
         fill="#0F4C81"
@@ -344,24 +330,14 @@ export const EssentialMegaphone: React.FC<{ bassPulse: number }> = ({ bassPulse 
         strokeWidth={7}
         strokeLinejoin="round"
       />
-      {/* Metallic bell rim */}
-      <ellipse
-        cx={208}
-        cy={101}
-        rx={18}
-        ry={65}
-        fill="#08203E"
-        stroke="#FFFFFF"
-        strokeWidth={7}
-      />
+      <ellipse cx={208} cy={101} rx={18} ry={65} fill="#08203E" stroke="#FFFFFF" strokeWidth={7} />
       <ellipse cx={208} cy={101} rx={7} ry={26} fill="#38BDF8" />
     </svg>
   );
 };
 
 /**
- * 5. Floating Tilted Jahim Showcase Poster Card (Uses user's REAL front & back jacket + real flag + Chill Guy!)
- * Replaces the UMY brochure prop in Beat 2 with authentic HIMTI UIN Jakarta Jahim design!
+ * 5. Floating Tilted Jahim Showcase Poster Card (Real Hornet Flag + Official UIN Logo + Real Front/Back Jahim!)
  */
 export const JahimShowcasePosterCard: React.FC = () => {
   return (
@@ -374,13 +350,12 @@ export const JahimShowcasePosterCard: React.FC = () => {
         overflow: "hidden",
         background: "linear-gradient(155deg, #0B2545 0%, #071529 100%)",
         border: "5px solid #FFFFFF",
-        boxShadow: "0 22px 44px rgba(2, 6, 23, 0.72)",
+        boxShadow: "0 20px 38px rgba(2, 6, 23, 0.68)",
         transform: "rotate(11deg)",
         display: "flex",
         flexDirection: "column",
       }}
     >
-      {/* Top Banner Header: Real INFORMATIKA Hornet Flag Photo Strip */}
       <div style={{ position: "relative", height: 128, overflow: "hidden", borderBottom: "3px solid #38BDF8" }}>
         <Img
           src={staticFile("flag_banner.jpg")}
@@ -418,18 +393,17 @@ export const JahimShowcasePosterCard: React.FC = () => {
         </div>
       </div>
 
-      {/* Middle Headline */}
       <div style={{ padding: "10px 12px 2px 12px", textAlign: "center" }}>
         <div
           style={{
             fontFamily: FONTS.display,
             fontSize: 30,
-            color: "#FFFFFF",
-            letterSpacing: 1.2,
+            color: "#FFE432",
+            letterSpacing: 1.4,
             lineHeight: 1.02,
           }}
         >
-          JAHIM INFORMATICS
+          JAHIM DAY • SOON
         </div>
         <div
           style={{
@@ -445,7 +419,6 @@ export const JahimShowcasePosterCard: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Real Front & Back Jahim Design Cutouts (from jahim_02.jpg!) */}
       <div
         style={{
           flex: 1,
@@ -459,6 +432,38 @@ export const JahimShowcasePosterCard: React.FC = () => {
         <Img src={staticFile("jahim_front.png")} style={{ width: 136, height: 152, objectFit: "contain" }} />
         <Img src={staticFile("jahim_back.png")} style={{ width: 136, height: 152, objectFit: "contain" }} />
       </div>
+    </div>
+  );
+};
+
+/**
+ * 6. Framed Real INFORMATIKA Hornet Flag Banner (Mounted cleanly on the brick wall behind Stage 2 Arms-Crossed Duo!)
+ */
+export const FramedHornetFlagBanner: React.FC<{ swayDeg: number }> = ({ swayDeg }) => {
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: 470,
+        height: 410,
+        borderRadius: 18,
+        overflow: "hidden",
+        border: "6px solid #FFFFFF",
+        boxShadow: "0 20px 36px rgba(2, 6, 23, 0.58)",
+        transform: `rotate(${(4.5 + swayDeg).toFixed(2)}deg)`,
+      }}
+    >
+      <Img
+        src={staticFile("hornet_flag_full.jpg")}
+        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "linear-gradient(180deg, transparent 62%, rgba(8, 28, 54, 0.72) 100%)",
+        }}
+      />
     </div>
   );
 };

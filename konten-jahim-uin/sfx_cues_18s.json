@@ -1,0 +1,159 @@
+{
+  "cues": [
+    {
+      "sfx": "pop_small",
+      "at": 0.16,
+      "gain_db": -8.5
+    },
+    {
+      "sfx": "whoosh_fast_hard",
+      "at": 0.88,
+      "align": "peak",
+      "gain_db": -6.5
+    },
+    {
+      "sfx": "boom_hit_med",
+      "at": 0.92,
+      "gain_db": -6.5,
+      "duck_db": 2.0
+    },
+    {
+      "type": "transition_whoosh",
+      "at": 1.85,
+      "intensity": "med",
+      "gain_db": -6.5
+    },
+    {
+      "type": "transition_whoosh",
+      "at": 3.15,
+      "intensity": "hard",
+      "gain_db": -6.0
+    },
+    {
+      "sfx": "camera_shutter",
+      "at": 3.55,
+      "gain_db": -7.5
+    },
+    {
+      "type": "transition_whoosh",
+      "at": 4.55,
+      "intensity": "hard",
+      "gain_db": -6.0
+    },
+    {
+      "sfx": "pop_med",
+      "at": 4.78,
+      "gain_db": -7.5
+    },
+    {
+      "type": "transition_whoosh",
+      "at": 5.95,
+      "intensity": "hard",
+      "gain_db": -6.0
+    },
+    {
+      "sfx": "swipe_fast_firm",
+      "at": 6.8,
+      "gain_db": -7.5
+    },
+    {
+      "type": "transition_whoosh",
+      "at": 7.8,
+      "intensity": "med",
+      "gain_db": -6.5
+    },
+    {
+      "sfx": "rev_whoosh_short",
+      "at": 8.85,
+      "align": "end",
+      "gain_db": -6.5
+    },
+    {
+      "sfx": "boom_drop_med",
+      "at": 8.85,
+      "gain_db": -4.5,
+      "duck_db": 3.0
+    },
+    {
+      "type": "transition_whoosh",
+      "at": 9.1,
+      "intensity": "med",
+      "gain_db": -6.5
+    },
+    {
+      "sfx": "camera_shutter",
+      "at": 9.55,
+      "gain_db": -7.5
+    },
+    {
+      "type": "transition_whoosh",
+      "at": 10.5,
+      "intensity": "med",
+      "gain_db": -6.5
+    },
+    {
+      "sfx": "pop_small",
+      "at": 10.75,
+      "gain_db": -7.5,
+      "pan": -0.35
+    },
+    {
+      "sfx": "pop_small",
+      "at": 10.92,
+      "gain_db": -7.5,
+      "pan": 0.35,
+      "rate": 1.08
+    },
+    {
+      "type": "transition_whoosh",
+      "at": 11.95,
+      "intensity": "hard",
+      "gain_db": -6.0
+    },
+    {
+      "sfx": "impact_med",
+      "at": 12.15,
+      "gain_db": -7.5
+    },
+    {
+      "sfx": "pop_med",
+      "at": 12.45,
+      "gain_db": -8.0,
+      "pan": 0.35
+    },
+    {
+      "type": "transition_whoosh",
+      "at": 13.5,
+      "intensity": "med",
+      "gain_db": -6.0
+    },
+    {
+      "sfx": "boom_hit_med",
+      "at": 13.85,
+      "gain_db": -5.5,
+      "duck_db": 2.5
+    },
+    {
+      "sfx": "shimmer_short",
+      "at": 13.9,
+      "gain_db": -9.0
+    },
+    {
+      "sfx": "whoosh_fast_hard",
+      "at": 15.92,
+      "align": "peak",
+      "gain_db": -6.0
+    },
+    {
+      "sfx": "pop_small",
+      "at": 16.12,
+      "gain_db": -8.5
+    },
+    {
+      "sfx": "swish_soft",
+      "at": 17.02,
+      "align": "peak",
+      "gain_db": -9.5
+    }
+  ]
+}

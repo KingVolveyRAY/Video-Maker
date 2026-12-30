@@ -3,7 +3,7 @@ import { Composition } from "remotion";
 import { JahimUinComposition } from "./JahimUinComposition";
 
 export const FPS = 60;
-export const TOTAL_FRAMES = 600; // Exact 10.00s seamless loop matching ref_jahim.mp4!
+export const TOTAL_FRAMES = 1080; // Exact 18.00s seamless loop ("Coming Soon • Jahim Day", all 8/8 real photos!)
 
 export const RemotionRoot: React.FC = () => {
   return (

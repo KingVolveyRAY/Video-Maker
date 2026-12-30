@@ -28,7 +28,7 @@
       </a>
       <br />
       <b>Konten Jahim HIMTI UIN</b><br />
-      <sub>3D Whip-Pan Loop · 16:9 · 60 FPS</sub>
+      <sub>Coming Soon Jahim Day · 16:9 · 60 FPS</sub>
     </td>
     <td align="center" width="50%">
       <a href="https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/antigravity-evolution-hybrid/Antigravity-2.0-Evolution-Hybrid-60fps.mp4">
@@ -86,7 +86,7 @@
 
 | Video | Gaya | Spec | File |
 | :--- | :--- | :--- | :---: |
-| **Konten Jahim HIMTI UIN** | 3D Whip-Pan Cutout Loop | `16:9` · `60 FPS` · `10s` · `10.2 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/konten-jahim-uin/Konten-Jahim-Informatics-UIN-60fps.mp4) |
+| **Konten Jahim HIMTI UIN** | Coming Soon Jahim Day Loop | `16:9` · `60 FPS` · `18s` · `19.5 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/konten-jahim-uin/Konten-Jahim-Informatics-UIN-60fps.mp4) |
 | **Google Antigravity Periodic v3** | Hybrid HyperFrames + Remotion | `16:9` · `60 FPS` · `28s` · `11.8 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/antigravity-evolution-hybrid/Antigravity-2.0-Evolution-Hybrid-60fps.mp4) |
 | **Midnight Music Explainer** | Motion Editorial Explainer | `9:16` · `60 FPS` · `25s` · `2.3 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/midnight-music-explainer-hyperframes/Midnight-Music-Explainer-IG-60fps.mp4) |
 | **Unslop UI Transformation** | UI Redline Motion Frames | `9:16` · `60 FPS` · `17s` · `4.2 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/unslop-ui-transformation-story/Unslop-UI-Transformation-IG-60fps.mp4) |
