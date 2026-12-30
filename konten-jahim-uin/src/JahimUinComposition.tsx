@@ -322,6 +322,18 @@ export const JahimUinComposition: React.FC = () => {
     designOut,
   );
 
+  // Stage 3 Floating Hero Front & Back Jahim pop-in (fills center cyberpunk ring above 7-boy squad!)
+  const stage3JahimL = interpolate(sec, [20.22, 20.52], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE_SNAP,
+  });
+  const stage3JahimR = interpolate(sec, [20.32, 20.62], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE_SNAP,
+  });
+
   // Stage 3 Grand All-Squad Climax Stamp (20.36s -> 21.88s)
   const stampIn = interpolate(sec, [20.36, 20.66], [0, 1], {
     extrapolateLeft: "clamp",
@@ -458,7 +470,7 @@ export const JahimUinComposition: React.FC = () => {
                     boxShadow: "0 14px 32px rgba(2, 6, 23, 0.65), 0 0 24px rgba(56, 189, 248, 0.35)",
                   }}
                 >
-                  COMING SOON • JAHIM DAY
+                  COMING SOON JAHIM DAY!!
                 </div>
               )}
             </div>
@@ -546,7 +558,7 @@ export const JahimUinComposition: React.FC = () => {
                       style={{
                         position: "absolute",
                         left: 658,
-                        top: 118 + Math.sin(sec * 3.6) * 7,
+                        top: (isStage3 ? 92 : 118) + Math.sin(sec * 3.6) * 7,
                         width: 148,
                         height: 236,
                         objectFit: "contain",
@@ -789,9 +801,42 @@ export const JahimUinComposition: React.FC = () => {
               </>
             )}
 
-            {/* STAGE 3 GRAND ALL-SQUAD FINALE (20.18 - 22.06s): NEW 7-BOY SQUAD (jahim_08) + 4-BOY SQUAD (jahim_09)! */}
+            {/* STAGE 3 GRAND ALL-SQUAD FINALE (20.18 - 22.06s): FLOATING FRONT/BACK JAHIM + 7-BOY SQUAD + 4-BOY SQUAD! */}
             {isStage3 && (
               <>
+                {/* CENTER CYBER SHOWCASE: Floating Official Front & Back Jahim filling center space above squad! */}
+                {stage3JahimL > 0.01 && (
+                  <Img
+                    src={staticFile("jahim_front.png")}
+                    style={{
+                      position: "absolute",
+                      left: 488,
+                      top: 356 + Math.sin(sec * 3.4) * 7,
+                      width: 324,
+                      height: 324,
+                      objectFit: "contain",
+                      opacity: stage3JahimL,
+                      transform: `scale(${(0.76 + stage3JahimL * 0.24).toFixed(3)}) rotate(-8deg)`,
+                      filter: "drop-shadow(0 18px 32px rgba(56, 189, 248, 0.52))",
+                    }}
+                  />
+                )}
+                {stage3JahimR > 0.01 && (
+                  <Img
+                    src={staticFile("jahim_back.png")}
+                    style={{
+                      position: "absolute",
+                      left: 824,
+                      top: 350 + Math.sin(sec * 3.4 + 1.1) * 7,
+                      width: 324,
+                      height: 324,
+                      objectFit: "contain",
+                      opacity: stage3JahimR,
+                      transform: `scale(${(0.76 + stage3JahimR * 0.24).toFixed(3)}) rotate(8deg)`,
+                      filter: "drop-shadow(0 18px 32px rgba(56, 189, 248, 0.52))",
+                    }}
+                  />
+                )}
                 {/* LEFT-CENTER: jahim_08 (All 7 Arms-Crossed Informatics Boys — Flush Studio Base!) */}
                 <Img
                   src={staticFile("squad_7.png")}
@@ -899,19 +944,19 @@ export const JahimUinComposition: React.FC = () => {
                       lineHeight: 1.0,
                     }}
                   >
-                    COMING SOON • JAHIM DAY
+                    COMING SOON JAHIM DAY!!
                   </div>
                   <div
                     style={{
                       fontFamily: FONTS.sans,
-                      fontSize: 18,
+                      fontSize: 20,
                       fontWeight: 800,
                       color: "#E0F2FE",
-                      letterSpacing: 1.8,
-                      marginTop: 4,
+                      letterSpacing: 3.2,
+                      marginTop: 5,
                     }}
                   >
-                    HIMTI • TEKNIK INFORMATIKA UIN JAKARTA
+                    HIMTI UIN JAKARTA
                   </div>
                 </div>
                 <Img src={staticFile("himti_logo.png")} style={{ width: 60, height: 60, objectFit: "contain" }} />
