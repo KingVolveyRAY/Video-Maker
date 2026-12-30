@@ -3,7 +3,7 @@ import { Composition } from "remotion";
 import { JahimUinComposition } from "./JahimUinComposition";
 
 export const FPS = 60;
-export const TOTAL_FRAMES = 1410; // 23.50 seconds @ 60 FPS — uncut full-song radio edit + 1:1 locked SFX
+export const TOTAL_FRAMES = 1407; // 23.45s main cyberpunk body -> seamlessly concatenated with 5.50s official HIMTI closing bumper = 28.95s master!
 
 export const RemotionRoot: React.FC = () => {
   return (
