@@ -4,12 +4,11 @@ import { FONTS } from "../fonts";
 
 /**
  * 1. Hanging Vintage Marquee Sign ("Coming Soon / JAHIM DAY" on Stage 1, "Get Ready / INFORMATICS" on Stage 2)
- * Matches ref_jahim.mp4's hanging neon-flash board with crisp generous padding!
  */
 export const HangingInformaticsSign: React.FC<{
   topLine: string;
   mainLine: string;
-  flashIntensity: number; // 0..1 bright glow pulse
+  flashIntensity: number; // 0..1 bright glow pulse synced to mech_switch SFX
   swayDeg: number;
 }> = ({ topLine, mainLine, flashIntensity, swayDeg }) => {
   const glow = Math.max(0, Math.min(1, flashIntensity));
@@ -112,16 +111,16 @@ export const HangingInformaticsSign: React.FC<{
 
 /**
  * 2. 3D Angled Two-Arrow Street Signpost ("JAHIM DAY" + "COMING SOON")
- * Mirrors ref_jahim.mp4's iconic directional street signpost & Beat 5 letter-by-letter sweep!
+ * Left-anchored typing reveal with authentic blinking caret locked 1:1 to mechanical keystrokes!
  */
 export const StreetSignpost: React.FC<{
   bottomLettersVisible: number; // 0..11 characters revealed during Beat 5A
-}> = ({ bottomLettersVisible }) => {
+  showCaret?: boolean;
+  caretOpacity?: number;
+}> = ({ bottomLettersVisible, showCaret = false, caretOpacity = 1 }) => {
   const bottomText = "COMING SOON";
-  const visibleText = bottomText.slice(
-    0,
-    Math.max(0, Math.min(bottomText.length, Math.round(bottomLettersVisible))),
-  );
+  const count = Math.max(0, Math.min(bottomText.length, Math.round(bottomLettersVisible)));
+  const visibleText = bottomText.slice(0, count);
 
   return (
     <div
@@ -145,7 +144,7 @@ export const StreetSignpost: React.FC<{
         }}
       />
 
-      {/* Top Arrow Sign pointing Left: JAHIM DAY • UIN */}
+      {/* Top Arrow Sign pointing Left: JAHIM DAY */}
       <div
         style={{
           position: "absolute",
@@ -184,7 +183,7 @@ export const StreetSignpost: React.FC<{
         </svg>
       </div>
 
-      {/* Bottom Arrow Sign pointing Right: COMING SOON */}
+      {/* Bottom Arrow Sign pointing Right: COMING SOON (left-anchored so letters type cleanly L->R without shifting!) */}
       <div
         style={{
           position: "absolute",
@@ -210,15 +209,20 @@ export const StreetSignpost: React.FC<{
             strokeLinejoin="round"
           />
           <text
-            x={236}
+            x={72}
             y={68}
-            textAnchor="middle"
+            textAnchor="start"
             fill="#FFE432"
             fontFamily={FONTS.display}
             fontSize={52}
             letterSpacing={3.4}
           >
             {visibleText}
+            {showCaret && (
+              <tspan fill="#FFFFFF" opacity={caretOpacity}>
+                |
+              </tspan>
+            )}
           </text>
         </svg>
       </div>
@@ -227,13 +231,13 @@ export const StreetSignpost: React.FC<{
 };
 
 /**
- * 3. Comic Starburst + Popping Exclamation Marks (!!!)
+ * 3. Comic Starburst + 3 Sequential Popping Exclamation Marks (!!! locked 1:1 to 3 ascending pop SFX!)
  */
 export const ComicStarburstAndBang: React.FC<{
   spinDeg: number;
-  bangPop: number;
+  bangPops: [number, number, number];
   accentColor?: string;
-}> = ({ spinDeg, bangPop, accentColor = "#0F4C81" }) => {
+}> = ({ spinDeg, bangPops, accentColor = "#0F4C81" }) => {
   const rays = 14;
   const pts: string[] = [];
   for (let i = 0; i < rays * 2; i++) {
@@ -241,6 +245,12 @@ export const ComicStarburstAndBang: React.FC<{
     const ang = (i * Math.PI) / rays;
     pts.push(`${(330 + Math.cos(ang) * r).toFixed(1)},${(330 + Math.sin(ang) * r).toFixed(1)}`);
   }
+
+  const bangs = [
+    { x: 58, y: 120, rot: -22, sc: 0.92, col: "#0F4C81" },
+    { x: 124, y: 98, rot: -5, sc: 1.08, col: "#0284C7" },
+    { x: 186, y: 122, rot: 14, sc: 0.88, col: "#0B2545" },
+  ];
 
   return (
     <div style={{ position: "relative", width: 660, height: 660 }}>
@@ -271,27 +281,31 @@ export const ComicStarburstAndBang: React.FC<{
           position: "absolute",
           left: -72,
           top: 30,
-          transform: `scale(${Math.max(0.01, bangPop).toFixed(3)}) rotate(-12deg)`,
+          transform: "rotate(-12deg)",
           transformOrigin: "80% 85%",
           filter: "drop-shadow(0 10px 14px rgba(2, 6, 23, 0.52))",
         }}
       >
-        {[
-          { x: 58, y: 120, rot: -22, sc: 0.92, col: "#0F4C81" },
-          { x: 124, y: 98, rot: -5, sc: 1.08, col: "#0284C7" },
-          { x: 186, y: 122, rot: 14, sc: 0.88, col: "#0B2545" },
-        ].map((b, i) => (
-          <g key={i} transform={`translate(${b.x}, ${b.y}) rotate(${b.rot}) scale(${b.sc})`}>
-            <polygon
-              points="-16,-78 16,-78 9,10 -9,10"
-              fill={b.col}
-              stroke="#FFFFFF"
-              strokeWidth={6}
-              strokeLinejoin="round"
-            />
-            <circle cx={0} cy={36} r={14} fill={b.col} stroke="#FFFFFF" strokeWidth={6} />
-          </g>
-        ))}
+        {bangs.map((b, i) => {
+          const pop = Math.max(0, bangPops[i]);
+          if (pop <= 0.01) return null;
+          return (
+            <g
+              key={i}
+              transform={`translate(${b.x}, ${b.y}) rotate(${b.rot}) scale(${(b.sc * pop).toFixed(3)})`}
+              opacity={Math.min(1, pop * 1.4)}
+            >
+              <polygon
+                points="-16,-78 16,-78 9,10 -9,10"
+                fill={b.col}
+                stroke="#FFFFFF"
+                strokeWidth={6}
+                strokeLinejoin="round"
+              />
+              <circle cx={0} cy={36} r={14} fill={b.col} stroke="#FFFFFF" strokeWidth={6} />
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
@@ -337,7 +351,7 @@ export const EssentialMegaphone: React.FC<{ bassPulse: number }> = ({ bassPulse 
 };
 
 /**
- * 5. Floating Tilted Jahim Showcase Poster Card (Real Hornet Flag + Official UIN Logo + Real Front/Back Jahim!)
+ * 5. Floating Tilted Jahim Showcase Poster Card (Real Hornet Flag + BOTH Official UIN & HIMTI Logos + Real Front/Back Jahim!)
  */
 export const JahimShowcasePosterCard: React.FC = () => {
   return (
@@ -365,31 +379,35 @@ export const JahimShowcasePosterCard: React.FC = () => {
           style={{
             position: "absolute",
             inset: 0,
-            background: "linear-gradient(180deg, rgba(8,28,54,0.12) 0%, rgba(8,28,54,0.85) 100%)",
+            background: "linear-gradient(180deg, rgba(8,28,54,0.12) 0%, rgba(8,28,54,0.88) 100%)",
           }}
         />
         <div
           style={{
             position: "absolute",
-            left: 12,
+            left: 10,
+            right: 10,
             bottom: 8,
             display: "flex",
             alignItems: "center",
-            gap: 8,
+            justifyContent: "space-between",
           }}
         >
-          <Img src={staticFile("uin_logo.png")} style={{ width: 28, height: 28, objectFit: "contain" }} />
-          <span
-            style={{
-              fontFamily: FONTS.sans,
-              fontSize: 13,
-              fontWeight: 800,
-              color: "#E0F2FE",
-              letterSpacing: 1.4,
-            }}
-          >
-            HIMTI UIN JAKARTA
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+            <Img src={staticFile("uin_logo.png")} style={{ width: 28, height: 28, objectFit: "contain" }} />
+            <Img src={staticFile("himti_logo.png")} style={{ width: 30, height: 30, objectFit: "contain" }} />
+            <span
+              style={{
+                fontFamily: FONTS.sans,
+                fontSize: 12.5,
+                fontWeight: 800,
+                color: "#E0F2FE",
+                letterSpacing: 1.2,
+              }}
+            >
+              HIMTI UIN JAKARTA
+            </span>
+          </div>
         </div>
       </div>
 
@@ -437,7 +455,7 @@ export const JahimShowcasePosterCard: React.FC = () => {
 };
 
 /**
- * 6. Framed Real INFORMATIKA Hornet Flag Banner (Mounted cleanly on the brick wall behind Stage 2 Arms-Crossed Duo!)
+ * 6. Framed Real INFORMATIKA Hornet Flag Banner (Mounted cleanly behind Stage 2 Arms-Crossed Duo!)
  */
 export const FramedHornetFlagBanner: React.FC<{ swayDeg: number }> = ({ swayDeg }) => {
   return (

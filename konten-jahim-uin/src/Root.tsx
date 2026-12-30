@@ -3,7 +3,7 @@ import { Composition } from "remotion";
 import { JahimUinComposition } from "./JahimUinComposition";
 
 export const FPS = 60;
-export const TOTAL_FRAMES = 1080; // Exact 18.00s seamless loop ("Coming Soon • Jahim Day", all 8/8 real photos!)
+export const TOTAL_FRAMES = 1410; // 23.50 seconds @ 60 FPS — uncut full-song radio edit + 1:1 locked SFX
 
 export const RemotionRoot: React.FC = () => {
   return (

@@ -23,6 +23,14 @@ import { FPS } from "./Root";
 const EASE_SNAP = Easing.bezier(0.22, 1, 0.36, 1);
 const EASE_WHIP = Easing.bezier(0.76, 0, 0.24, 1);
 
+// EXACT 1:1 SHARED TIMESTAMPS with sfx_cues_23_5s.json (ZERO drift, ZERO early typing SFX!)
+const COMING_SOON_CHAR_TIMES = [
+  9.62, 9.73, 9.84, 9.95, 10.06, 10.17, 10.3, 10.45, 10.57, 10.69, 10.81,
+];
+
+const SIGN_FLASH_TIMES_S1 = [5.9, 6.35, 6.8];
+const SIGN_FLASH_TIMES_S2 = [15.3, 15.75, 16.2];
+
 interface CamState {
   x: number;
   y: number;
@@ -31,63 +39,66 @@ interface CamState {
 }
 
 /**
- * 18.0-SECOND SEAMLESS LOOP — "COMING SOON • JAHIM DAY" (ALL 8/8 REAL PHOTOS + OFFICIAL UIN LOGO!)
+ * 23.50-SECOND UNCUT FULL-SONG MASTER — "COMING SOON • JAHIM DAY"
+ * ALL 8/8 REAL PHOTOS + BOTH OFFICIAL LOGOS (UIN JAKARTA × HIMTI UIN JAKARTA) + 1:1 LOCKED STUDIO SFX
  *
- * STAGE 1 (0.85s - 8.85s): jahim_04 (Left), jahim_00 (Center), jahim_07 (Right Shaka Duo), jahim_02 (Poster), jahim_03 (Chill Guy)
- * - 0.00-0.88s: Clean Campus Brick Wall + Official UIN Logo 3D Flip-In
- * - 0.88-1.85s: Snap Zoom-Out -> Full Wide Stage 1
- * - 1.85-3.15s: Whip Right -> Megaphone + Jahim Day Poster (jahim_02) + Chill Guy (jahim_03)
- * - 3.15-4.55s: Whip Left  -> Cap Guy (jahim_04) + Flashing "Coming Soon / JAHIM DAY" Marquee Sign
- * - 4.55-5.95s: Whip Right -> Shaka Duo (jahim_07) + Spinning Starburst + Popping !!!
- * - 5.95-7.80s: Whip Tight -> Street Signpost "JAHIM DAY / COMING SOON" (letter-by-letter sweep + dual reveal)
- * - 7.80-8.85s: Wide Pull-Back -> Whip-Drop Punch into Stage 2!
- *
- * STAGE 2 (8.85s - 16.05s): jahim_05 (Left Side Profile), jahim_01 (Center Snap Pose), jahim_06 (Right Arms-Crossed Duo + Hornet Flag!)
- * - 8.85-10.50s: Whip Left   -> Cap Side Profile (jahim_05) + Flashing "Get Ready / INFORMATICS" Sign
- * - 10.50-11.95s: Whip Center -> Cool Snap Pose (jahim_01) flanked by Floating Real Front & Back Jahim (jahim_02)
- * - 11.95-13.50s: Whip Right  -> Arms-Crossed Duo (jahim_06) + Giant Real INFORMATIKA Hornet Flag + Chill Guy
- * - 13.50-15.85s: Grand Final Pull-Back -> Full Stage 2 Squad + Bold "COMING SOON • JAHIM DAY" Stamp!
- * - 15.85-18.00s: Whip-Zoom Through Center -> Official UIN Logo 3D Flip-Out -> Clean Wall Seamless Loop!
+ * - 0.00-1.45s: Clean Campus Wall + Official UIN × HIMTI Dual Logo 3D Flip-In ("Honorable...")
+ * - 1.45-3.50s: Stage 1 Wide Establishing Shot (jahim_04, jahim_00, jahim_07, jahim_02 poster, jahim_03)
+ * - 3.50-5.46s: Whip Right -> Poster + Megaphone + Chill Guy ("Uh-huh!" #1)
+ * - 5.46-7.24s: Whip Left  -> Cap Guy (jahim_04) + 3x Neon Flashing "Coming Soon / JAHIM DAY" Sign
+ * - 7.24-9.16s: Whip Right -> Shaka Duo (jahim_07) + Starburst + 3x Sequential Popping !!! ("Uh-huh!" #2)
+ * - 9.16-12.02s: Whip Tight -> Exact 1:1 Mechanical Keystroke Typing "COMING SOON" (9.62-10.96s) -> Pull-Back Both Arrows!
+ * - 12.02-14.75s: Wide Pull-Back -> Rhythmic "1 (13.40s) - 2 (13.85s) - 3 (14.30s)!" Punch-Zoom -> MASSIVE "WE ON GO!" DROP (14.75s)!
+ * - 14.75-16.48s: Stage 2 Left -> Cap Side Profile (jahim_05) + 3x Neon Flashing "Get Ready / INFORMATICS" Sign
+ * - 16.48-18.32s: Stage 2 Center -> Snap-Finger Hero (jahim_01) + Popping Front/Back Jahim (jahim_02, zips away at 18.24s)
+ * - 18.32-20.14s: Stage 2 Right -> Arms-Crossed Duo (jahim_06) + Giant Real INFORMATIKA Hornet Flag + 3x Popping !!!
+ * - 20.14-21.82s: Grand Final Wide Pull-Back -> Full Stage 2 Squad + Official Dual-Logo "COMING SOON • JAHIM DAY" Stamp!
+ * - 21.82-23.50s: Center Zoom-Through -> Official UIN × HIMTI Outro Lockup + Pill -> 3D Flip-Out on Natural Reverb Tail!
  */
 const CAM_KEYS: Array<{ t: number; cam: CamState }> = [
   { t: 0.0,   cam: { x: 960,  y: 540, scale: 1.0,  rot: 0.0 } },
-  { t: 0.84,  cam: { x: 960,  y: 540, scale: 2.35, rot: 0.0 } },
-  { t: 1.08,  cam: { x: 960,  y: 540, scale: 1.02, rot: 0.0 } },
-  { t: 1.82,  cam: { x: 960,  y: 540, scale: 1.0,  rot: 0.0 } },
-  // Beat 2: Whip Right -> Megaphone + Jahim Day Poster + Chill Guy
-  { t: 2.06,  cam: { x: 1475, y: 745, scale: 2.06, rot: 2.2 } },
-  { t: 3.12,  cam: { x: 1495, y: 735, scale: 2.14, rot: 2.6 } },
-  // Beat 3: Whip Left -> jahim_04 + Flashing "Coming Soon / JAHIM DAY" Sign
-  { t: 3.36,  cam: { x: 455,  y: 385, scale: 1.88, rot: -2.0 } },
-  { t: 4.52,  cam: { x: 472,  y: 378, scale: 1.96, rot: -1.4 } },
-  // Beat 4: Whip Right -> jahim_07 Shaka Duo + Spinning Starburst + !!!
-  { t: 4.76,  cam: { x: 1455, y: 405, scale: 1.86, rot: 1.8 } },
-  { t: 5.92,  cam: { x: 1440, y: 398, scale: 1.94, rot: 2.2 } },
-  // Beat 5A: Tight sweep across Bottom Arrow Sign ("COMING SOON" letter-by-letter!)
-  { t: 6.16,  cam: { x: 255,  y: 830, scale: 3.05, rot: -5.2 } },
-  { t: 6.78,  cam: { x: 465,  y: 845, scale: 2.88, rot: -3.0 } },
-  // Beat 5B: Frame BOTH Street Signs cleanly centered ("JAHIM DAY" / "COMING SOON")
-  { t: 7.02,  cam: { x: 365,  y: 775, scale: 2.1,  rot: 0.0 } },
-  { t: 7.78,  cam: { x: 372,  y: 770, scale: 2.15, rot: 0.4 } },
-  // Beat 6: Wide Pull-Back -> Whip-Drop Punch at 8.85s into Stage 2!
-  { t: 8.08,  cam: { x: 960,  y: 540, scale: 1.02, rot: 0.0 } },
-  { t: 8.68,  cam: { x: 960,  y: 540, scale: 1.05, rot: 0.0 } },
-  { t: 8.88,  cam: { x: 960,  y: 540, scale: 1.38, rot: -1.5 } },
-  // Beat 7 (Stage 2): Whip Left -> jahim_05 Side Profile + Flashing "Get Ready / INFORMATICS" Sign
-  { t: 9.22,  cam: { x: 460,  y: 385, scale: 1.88, rot: -2.0 } },
-  { t: 10.46, cam: { x: 478,  y: 378, scale: 1.96, rot: -1.4 } },
-  // Beat 8 (Stage 2): Whip Center -> jahim_01 Snap-Finger Hero + Floating Front & Back Jahim Design!
-  { t: 10.72, cam: { x: 960,  y: 525, scale: 1.56, rot: 0.6 } },
-  { t: 11.92, cam: { x: 960,  y: 515, scale: 1.64, rot: -0.4 } },
-  // Beat 9 (Stage 2): Whip Right -> jahim_06 Arms-Crossed Duo + Giant INFORMATIKA Hornet Flag + Chill Guy!
-  { t: 12.16, cam: { x: 1475, y: 420, scale: 1.66, rot: 1.6 } },
-  { t: 13.46, cam: { x: 1465, y: 412, scale: 1.72, rot: 2.0 } },
-  // Beat 10: Grand Final Wide Pull-Back -> Full Stage 2 Squad + "COMING SOON • JAHIM DAY" Ribbon Stamp!
-  { t: 13.78, cam: { x: 960,  y: 540, scale: 1.03, rot: 0.0 } },
-  { t: 15.82, cam: { x: 960,  y: 540, scale: 1.0,  rot: 0.0 } },
-  // Beat 11: Fast Zoom-Through straight into Center -> Outro Official UIN Logo Loop!
-  { t: 16.08, cam: { x: 960,  y: 500, scale: 3.3,  rot: 0.0 } },
-  { t: 18.0,  cam: { x: 960,  y: 540, scale: 1.0,  rot: 0.0 } },
+  { t: 1.24,  cam: { x: 960,  y: 540, scale: 2.35, rot: 0.0 } },
+  { t: 1.48,  cam: { x: 960,  y: 540, scale: 1.02, rot: 0.0 } },
+  { t: 3.48,  cam: { x: 960,  y: 540, scale: 1.0,  rot: 0.0 } },
+  // Beat 2: Whip Right -> Poster + Megaphone + Chill Guy (midpoint 3.60s)
+  { t: 3.72,  cam: { x: 1475, y: 745, scale: 2.06, rot: 2.2 } },
+  { t: 5.44,  cam: { x: 1495, y: 735, scale: 2.14, rot: 2.6 } },
+  // Beat 3: Whip Left -> jahim_04 + 3x Flashing "Coming Soon / JAHIM DAY" Sign (midpoint 5.56s)
+  { t: 5.68,  cam: { x: 455,  y: 385, scale: 1.88, rot: -2.0 } },
+  { t: 7.24,  cam: { x: 472,  y: 378, scale: 1.96, rot: -1.4 } },
+  // Beat 4: Whip Right -> jahim_07 Shaka Duo + Starburst + 3x Sequential !!! (midpoint 7.36s)
+  { t: 7.48,  cam: { x: 1455, y: 405, scale: 1.86, rot: 1.8 } },
+  { t: 9.16,  cam: { x: 1440, y: 398, scale: 1.94, rot: 2.2 } },
+  // Beat 5A: Whip Tight onto EMPTY bottom arrow (midpoint 9.28s, lands cleanly at 9.42s BEFORE typing starts at 9.62s!)
+  { t: 9.42,  cam: { x: 265,  y: 825, scale: 2.75, rot: -4.6 } },
+  { t: 10.96, cam: { x: 450,  y: 842, scale: 2.68, rot: -2.6 } },
+  // Beat 5B: Pull-Back to frame BOTH Street Signs cleanly centered ("JAHIM DAY" / "COMING SOON")
+  { t: 11.22, cam: { x: 365,  y: 775, scale: 2.1,  rot: 0.0 } },
+  { t: 12.02, cam: { x: 372,  y: 770, scale: 2.15, rot: 0.4 } },
+  // Beat 6: Wide Pull-Back (midpoint 12.14s) -> Rhythmic "1 (13.40) - 2 (13.85) - 3 (14.30)!" Punch-Zoom -> DROP (14.75)!
+  { t: 12.28, cam: { x: 960,  y: 540, scale: 1.0,  rot: 0.0 } },
+  { t: 13.34, cam: { x: 960,  y: 540, scale: 1.02, rot: 0.0 } },
+  { t: 13.48, cam: { x: 960,  y: 535, scale: 1.13, rot: -0.8 } },
+  { t: 13.78, cam: { x: 960,  y: 535, scale: 1.11, rot: -0.5 } },
+  { t: 13.93, cam: { x: 960,  y: 530, scale: 1.24, rot: 0.8 } },
+  { t: 14.23, cam: { x: 960,  y: 530, scale: 1.22, rot: 0.5 } },
+  { t: 14.38, cam: { x: 960,  y: 525, scale: 1.38, rot: -1.2 } },
+  { t: 14.75, cam: { x: 960,  y: 525, scale: 1.44, rot: -1.6 } },
+  // Beat 7 (Stage 2): Whip Left -> jahim_05 Side Profile + 3x Flashing "Get Ready / INFORMATICS" Sign (midpoint 14.96s)
+  { t: 15.10, cam: { x: 460,  y: 385, scale: 1.88, rot: -2.0 } },
+  { t: 16.48, cam: { x: 478,  y: 378, scale: 1.96, rot: -1.4 } },
+  // Beat 8 (Stage 2): Whip Center -> jahim_01 Snap-Finger Hero + Floating Front & Back Jahim (midpoint 16.60s)
+  { t: 16.72, cam: { x: 960,  y: 525, scale: 1.56, rot: 0.6 } },
+  { t: 18.32, cam: { x: 960,  y: 515, scale: 1.64, rot: -0.4 } },
+  // Beat 9 (Stage 2): Whip Right -> jahim_06 Arms-Crossed Duo + Giant INFORMATIKA Hornet Flag + 3x !!! (midpoint 18.44s)
+  { t: 18.56, cam: { x: 1475, y: 420, scale: 1.66, rot: 1.6 } },
+  { t: 20.14, cam: { x: 1465, y: 412, scale: 1.72, rot: 2.0 } },
+  // Beat 10 (Stage 2): Grand Final Wide Pull-Back + Dual-Logo "COMING SOON • JAHIM DAY" Ribbon Stamp (midpoint 20.26s)
+  { t: 20.42, cam: { x: 960,  y: 540, scale: 1.03, rot: 0.0 } },
+  { t: 21.82, cam: { x: 960,  y: 540, scale: 1.0,  rot: 0.0 } },
+  // Beat 11: Fast Center Zoom-Through -> Outro Official UIN × HIMTI Logo + Pill -> Clean Wall Finish!
+  { t: 22.06, cam: { x: 960,  y: 500, scale: 3.3,  rot: 0.0 } },
+  { t: 23.5,  cam: { x: 960,  y: 540, scale: 1.0,  rot: 0.0 } },
 ];
 
 function evalCam(sec: number): CamState {
@@ -98,7 +109,7 @@ function evalCam(sec: number): CamState {
     if (sec >= a.t && sec <= b.t) {
       const span = Math.max(0.001, b.t - a.t);
       const raw = (sec - a.t) / span;
-      const t = span <= 0.36 ? EASE_WHIP(raw) : EASE_SNAP(raw);
+      const t = span <= 0.32 ? EASE_WHIP(raw) : EASE_SNAP(raw);
       return {
         x: a.cam.x + (b.cam.x - a.cam.x) * t,
         y: a.cam.y + (b.cam.y - a.cam.y) * t,
@@ -108,6 +119,28 @@ function evalCam(sec: number): CamState {
     }
   }
   return CAM_KEYS[CAM_KEYS.length - 1].cam;
+}
+
+function evalPulse(sec: number, triggers: number[], dur = 0.2): number {
+  let peak = 0;
+  for (const t0 of triggers) {
+    if (sec >= t0 && sec <= t0 + dur) {
+      const p = (sec - t0) / dur;
+      const val = p < 0.25 ? p / 0.25 : 1 - (p - 0.25) / 0.75;
+      if (val > peak) peak = val;
+    }
+  }
+  return peak;
+}
+
+function evalBangPop(sec: number, startSec: number, triggerSec: number): number {
+  if (sec < startSec) return 0.92;
+  if (sec < triggerSec) return 0;
+  return interpolate(sec, [triggerSec, triggerSec + 0.08, triggerSec + 0.18], [0.05, 1.24, 1.0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EASE_SNAP,
+  });
 }
 
 export const JahimUinComposition: React.FC = () => {
@@ -121,135 +154,139 @@ export const JahimUinComposition: React.FC = () => {
   const vy = Math.abs(cam.y - prevCam.y) * FPS;
   const vs = Math.abs(cam.scale - prevCam.scale) * FPS;
 
-  const isCollageActive = sec >= 0.84 && sec <= 16.08;
-  const isStage2 = sec >= 8.85;
+  const isCollageActive = sec >= 1.24 && sec <= 22.06;
+  const isStage2 = sec >= 14.75;
 
-  // Apply SVG directional blur ONLY during rapid camera whips (fast 60 FPS render + authentic AE whip blur!)
-  const blurX = isCollageActive ? Math.min(26, vx * 0.0072 + vs * 2.1) : 0;
-  const blurY = isCollageActive ? Math.min(9, vy * 0.0038 + vs * 1.4) : 0;
+  // Apply SVG directional whip blur ONLY during rapid camera whips
+  const blurX = isCollageActive ? Math.min(24, vx * 0.0068 + vs * 2.0) : 0;
+  const blurY = isCollageActive ? Math.min(9, vy * 0.0036 + vs * 1.3) : 0;
   const useWhipBlur = blurX > 2.2 || blurY > 2.2;
 
   const collageOp =
-    sec < 0.84 || sec > 16.08
+    sec < 1.24 || sec > 22.06
       ? 0
       : Math.min(
-          interpolate(sec, [0.84, 0.94], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
-          interpolate(sec, [15.96, 16.08], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          interpolate(sec, [1.24, 1.36], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
+          interpolate(sec, [21.92, 22.06], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
         );
 
-  // Intro UIN Logo 3D Flip-In (0.14s -> 0.44s) & Zoom-Out Punch (0.78s -> 0.92s)
-  const introLogoVisible = sec >= 0.14 && sec <= 0.92;
-  const introRotY = interpolate(sec, [0.14, 0.44], [90, 0], {
+  // Intro Official Dual Logo (UIN × HIMTI) 3D Flip-In (0.14s -> 0.48s) & Zoom-Out Punch (1.18s -> 1.34s)
+  const introLogoVisible = sec >= 0.14 && sec <= 1.34;
+  const introRotY = interpolate(sec, [0.14, 0.48], [90, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_SNAP,
   });
   const introScale =
-    sec < 0.78
-      ? interpolate(sec, [0.14, 0.36, 0.48], [0.75, 1.07, 1.0], {
+    sec < 1.18
+      ? interpolate(sec, [0.14, 0.38, 0.52], [0.76, 1.06, 1.0], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
           easing: EASE_SNAP,
         })
-      : interpolate(sec, [0.78, 0.92], [1.0, 2.6], {
+      : interpolate(sec, [1.18, 1.34], [1.0, 2.55], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
           easing: EASE_WHIP,
         });
-  const introOp = interpolate(sec, [0.8, 0.92], [1, 0], {
+  const introOp = interpolate(sec, [1.2, 1.34], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Outro UIN Logo Pop-In (16.00s) + "COMING SOON • JAHIM DAY" Tag -> 3D Flip-Out (16.95s -> 17.28s) -> Clean Wall Loop!
-  const outroLogoVisible = sec >= 16.0 && sec <= 17.3;
-  const outroRotY = interpolate(sec, [16.95, 17.28], [0, -90], {
+  // Outro Official Dual Logo (UIN × HIMTI) + "COMING SOON • JAHIM DAY" Pill -> 3D Flip-Out (22.92s -> 23.26s)
+  const outroLogoVisible = sec >= 21.96 && sec <= 23.28;
+  const outroRotY = interpolate(sec, [22.92, 23.26], [0, -90], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_WHIP,
   });
-  const outroScale = interpolate(sec, [16.0, 16.24], [1.62, 1.0], {
+  const outroScale = interpolate(sec, [21.96, 22.2], [1.58, 1.0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_SNAP,
   });
-  const outroOp = interpolate(sec, [16.0, 16.12], [0, 1], {
+  const outroOp = interpolate(sec, [21.96, 22.08], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const outroTagOp = interpolate(sec, [16.18, 16.38, 16.82, 17.0], [0, 1, 1, 0], {
+  const outroTagOp = interpolate(sec, [22.14, 22.34, 22.8, 22.98], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Prop micro-animations synced to beats
-  const signFlash =
-    (sec >= 3.48 && sec <= 4.12)
-      ? Math.max(0, Math.sin(((sec - 3.48) / 0.19) * Math.PI))
-      : (sec >= 9.38 && sec <= 10.02)
-        ? Math.max(0, Math.sin(((sec - 9.38) / 0.19) * Math.PI))
-        : bass * 0.12;
+  // Hanging marquee neon flashes locked 1:1 to mech_switch SFX (5.90, 6.35, 6.80 | 15.30, 15.75, 16.20)
+  const signFlash = Math.max(
+    evalPulse(sec, isStage2 ? SIGN_FLASH_TIMES_S2 : SIGN_FLASH_TIMES_S1, 0.22),
+    bass * 0.1,
+  );
   const signSway = Math.sin(sec * 2.8) * 1.3;
   const starburstSpin = sec * 28;
 
-  const bangPop =
-    sec < 4.72
-      ? 0.92 + bass * 0.08
-      : interpolate(sec, [4.72, 4.9, 5.08], [0.55, 1.18, 1.0], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-          easing: EASE_SNAP,
-        });
+  // 3x Sequential Exclamation Marks (!!! locked 1:1 to 3 ascending pop SFX in Beat 4 & Beat 9!)
+  const bangPops: [number, number, number] = !isStage2
+    ? [
+        evalBangPop(sec, 7.24, 7.58),
+        evalBangPop(sec, 7.24, 7.76),
+        evalBangPop(sec, 7.24, 7.94),
+      ]
+    : [
+        evalBangPop(sec, 18.32, 18.82),
+        evalBangPop(sec, 18.32, 18.98),
+        evalBangPop(sec, 18.32, 19.14),
+      ];
 
-  const bottomLetters =
-    sec >= 5.95 && sec <= 6.82
-      ? interpolate(sec, [6.12, 6.76], [0, 11], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        })
-      : 11;
+  // EXACT 1:1 TYPING SYNC FOR "COMING SOON" (locked to COMING_SOON_CHAR_TIMES + blinking caret!)
+  const isTypingWindow = sec >= 9.16 && sec < 10.96;
+  const bottomLetters = isTypingWindow
+    ? COMING_SOON_CHAR_TIMES.filter((t) => sec >= t).length
+    : 11;
+  const showCaret = sec >= 9.42 && sec < 10.96;
+  const caretOpacity = Math.sin(sec * 22) > -0.25 ? 1 : 0.15;
 
-  // Stage 2 Beat 8 floating Jahim Front/Back design pop around jahim_01 (zips out cleanly before Beat 9!)
-  const designOut = interpolate(sec, [11.86, 12.08], [1, 0], {
+  // Stage 2 Beat 8 floating Jahim Front/Back design pop (locked to pop_med at 16.86s & 17.12s, zip_out at 18.24s!)
+  const designOut = interpolate(sec, [18.22, 18.4], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const designPopL =
-    Math.min(
-      interpolate(sec, [10.62, 10.92], [0, 1], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-        easing: EASE_SNAP,
-      }),
-      designOut,
-    );
-  const designPopR =
-    Math.min(
-      interpolate(sec, [10.78, 11.08], [0, 1], {
-        extrapolateLeft: "clamp",
-        extrapolateRight: "clamp",
-        easing: EASE_SNAP,
-      }),
-      designOut,
-    );
+  const designPopL = Math.min(
+    interpolate(sec, [16.84, 17.08], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: EASE_SNAP,
+    }),
+    designOut,
+  );
+  const designPopR = Math.min(
+    interpolate(sec, [17.1, 17.34], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+      easing: EASE_SNAP,
+    }),
+    designOut,
+  );
 
-  // Stage 2 Beat 10 Grand "COMING SOON • JAHIM DAY" Final Ribbon Stamp (13.80s -> 15.80s)!
-  const stampIn = interpolate(sec, [13.78, 14.08], [0, 1], {
+  // Stage 2 Beat 10 Grand Dual-Logo "COMING SOON • JAHIM DAY" Final Ribbon Stamp (20.40s -> 21.85s)
+  const stampIn = interpolate(sec, [20.4, 20.68], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_SNAP,
   });
-  const stampOut = interpolate(sec, [15.65, 15.88], [1, 0], {
+  const stampOut = interpolate(sec, [21.66, 21.88], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   const stampOp = Math.min(stampIn, stampOut);
 
-  // Brief bright transition flash right on the 8.85s Stage 1 -> Stage 2 swap!
-  const swapFlash = interpolate(sec, [8.76, 8.86, 9.0], [0, 0.45, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  // Brief bright transition flash on "1-2-3" hits & MASSIVE 14.75s "WE ON GO!" drop!
+  const countdownFlash = evalPulse(sec, [13.4, 13.85, 14.3], 0.12) * 0.14;
+  const swapFlash = Math.max(
+    countdownFlash,
+    interpolate(sec, [14.68, 14.76, 14.92], [0, 0.52, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    }),
+  );
 
   const layerTransform = (depth: number) => {
     const dx = (960 - cam.x) * depth;
@@ -260,7 +297,7 @@ export const JahimUinComposition: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#081424", overflow: "hidden" }}>
-      <Audio src={staticFile("jahim-coming-soon-18s.mp3")} />
+      <Audio src={staticFile("jahim-coming-soon-23s.mp3")} />
 
       <svg width={0} height={0} style={{ position: "absolute" }}>
         <defs>
@@ -270,9 +307,9 @@ export const JahimUinComposition: React.FC = () => {
         </defs>
       </svg>
 
-      {/* INTRO / OUTRO CLEAN CAMPUS BRICK WALL + 3D FLIP OFFICIAL UIN LOGO */}
+      {/* INTRO / OUTRO CLEAN CAMPUS BRICK WALL + 3D FLIP OFFICIAL UIN × HIMTI DUAL LOGO LOCKUP */}
       {collageOp < 0.99 && (
-        <AbsoluteFill style={{ perspective: 1100 }}>
+        <AbsoluteFill style={{ perspective: 1200 }}>
           <Img
             src={staticFile("campus_bg.jpg")}
             style={{
@@ -295,70 +332,116 @@ export const JahimUinComposition: React.FC = () => {
             <div
               style={{
                 position: "absolute",
-                left: 960 - 210,
-                top: 540 - 210,
-                width: 420,
-                height: 420,
+                inset: 0,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
                 opacity: introOp,
                 transform: `scale(${introScale.toFixed(4)}) rotateY(${introRotY.toFixed(2)}deg)`,
-                filter: "drop-shadow(0 18px 28px rgba(2, 6, 23, 0.48))",
               }}
             >
-              <Img src={staticFile("uin_logo.png")} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 44,
+                  filter: "drop-shadow(0 18px 28px rgba(2, 6, 23, 0.48))",
+                }}
+              >
+                <Img src={staticFile("uin_logo.png")} style={{ width: 320, height: 320, objectFit: "contain" }} />
+                <div
+                  style={{
+                    fontFamily: FONTS.display,
+                    fontSize: 78,
+                    color: "#FFFFFF",
+                    textShadow: "0 6px 18px rgba(8, 28, 54, 0.65)",
+                  }}
+                >
+                  ×
+                </div>
+                <Img src={staticFile("himti_logo.png")} style={{ width: 325, height: 325, objectFit: "contain" }} />
+              </div>
+              <div
+                style={{
+                  marginTop: 22,
+                  padding: "10px 30px",
+                  borderRadius: 999,
+                  background: "rgba(8, 28, 54, 0.88)",
+                  border: "3px solid #FFFFFF",
+                  fontFamily: FONTS.sans,
+                  fontSize: 24,
+                  fontWeight: 800,
+                  letterSpacing: 3.5,
+                  color: "#E0F2FE",
+                  boxShadow: "0 10px 22px rgba(2, 6, 23, 0.45)",
+                }}
+              >
+                HIMTI UIN SYARIF HIDAYATULLAH JAKARTA
+              </div>
             </div>
           )}
 
           {outroLogoVisible && (
-            <>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                opacity: outroOp,
+                transform: `scale(${outroScale.toFixed(4)}) rotateY(${outroRotY.toFixed(2)}deg)`,
+              }}
+            >
               <div
                 style={{
-                  position: "absolute",
-                  left: 960 - 205,
-                  top: 495 - 205,
-                  width: 410,
-                  height: 410,
-                  opacity: outroOp,
-                  transform: `scale(${outroScale.toFixed(4)}) rotateY(${outroRotY.toFixed(2)}deg)`,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 42,
                   filter: "drop-shadow(0 18px 28px rgba(2, 6, 23, 0.48))",
                 }}
               >
-                <Img src={staticFile("uin_logo.png")} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                <Img src={staticFile("uin_logo.png")} style={{ width: 305, height: 305, objectFit: "contain" }} />
+                <div
+                  style={{
+                    fontFamily: FONTS.display,
+                    fontSize: 74,
+                    color: "#FFFFFF",
+                    textShadow: "0 6px 18px rgba(8, 28, 54, 0.65)",
+                  }}
+                >
+                  ×
+                </div>
+                <Img src={staticFile("himti_logo.png")} style={{ width: 310, height: 310, objectFit: "contain" }} />
               </div>
+
               {outroTagOp > 0.01 && (
                 <div
                   style={{
-                    position: "absolute",
-                    left: 0,
-                    right: 0,
-                    top: 726,
-                    display: "flex",
-                    justifyContent: "center",
+                    marginTop: 26,
                     opacity: outroTagOp,
+                    padding: "14px 42px",
+                    borderRadius: 999,
+                    background: "rgba(8, 28, 54, 0.92)",
+                    border: "3.5px solid #FFFFFF",
+                    fontFamily: FONTS.display,
+                    fontSize: 44,
+                    letterSpacing: 4,
+                    color: "#FFE432",
+                    boxShadow: "0 12px 24px rgba(2, 6, 23, 0.52)",
                   }}
                 >
-                  <div
-                    style={{
-                      padding: "14px 40px",
-                      borderRadius: 999,
-                      background: "rgba(8, 28, 54, 0.92)",
-                      border: "3.5px solid #FFFFFF",
-                      fontFamily: FONTS.display,
-                      fontSize: 42,
-                      letterSpacing: 4,
-                      color: "#FFE432",
-                      boxShadow: "0 12px 24px rgba(2, 6, 23, 0.52)",
-                    }}
-                  >
-                    COMING SOON • JAHIM DAY
-                  </div>
+                  COMING SOON • JAHIM DAY
                 </div>
               )}
-            </>
+            </div>
           )}
         </AbsoluteFill>
       )}
 
-      {/* MAIN 3D LAYERED PARALLAX COLLAGE WORLD (STAGE 1: 0.84-8.85s | STAGE 2: 8.85-16.08s) */}
+      {/* MAIN 3D LAYERED PARALLAX COLLAGE WORLD (STAGE 1: 1.24-14.75s | STAGE 2: 14.75-22.06s) */}
       {collageOp > 0.01 && (
         <AbsoluteFill
           style={{
@@ -387,14 +470,13 @@ export const JahimUinComposition: React.FC = () => {
 
             {!isStage2 ? (
               <div style={{ position: "absolute", left: 1165, top: 68 }}>
-                <ComicStarburstAndBang spinDeg={starburstSpin} bangPop={bangPop} />
+                <ComicStarburstAndBang spinDeg={starburstSpin} bangPops={bangPops} />
               </div>
             ) : (
               <>
-                <div style={{ position: "absolute", left: 1165, top: 68, opacity: 0.85 }}>
-                  <ComicStarburstAndBang spinDeg={starburstSpin} bangPop={1} accentColor="#0B2545" />
+                <div style={{ position: "absolute", left: 1165, top: 68, opacity: 0.92 }}>
+                  <ComicStarburstAndBang spinDeg={starburstSpin} bangPops={bangPops} accentColor="#0B2545" />
                 </div>
-                {/* Stage 2 Hero Backdrop: Real INFORMATIKA Hornet Flag Banner behind Arms-Crossed Duo! */}
                 <div style={{ position: "absolute", left: 1255, top: 96 }}>
                   <FramedHornetFlagBanner swayDeg={Math.sin(sec * 2.2) * 1.1} />
                 </div>
@@ -402,11 +484,11 @@ export const JahimUinComposition: React.FC = () => {
             )}
           </AbsoluteFill>
 
-          {/* DEPTH PLANE 2: Real Cutout Subjects (Stage 1: jahim_04, jahim_00, jahim_07 | Stage 2: jahim_05, jahim_01, jahim_06!) */}
+          {/* DEPTH PLANE 2: All 8/8 Real Photo Cutout Subjects */}
           <AbsoluteFill style={{ transformOrigin: "0 0", transform: layerTransform(1.0) }}>
             {!isStage2 ? (
               <>
-                {/* STAGE 1 LEFT: jahim_04 (Cap guy looking right) */}
+                {/* STAGE 1 LEFT: jahim_04 */}
                 <Img
                   src={staticFile("person_left.png")}
                   style={{
@@ -420,7 +502,7 @@ export const JahimUinComposition: React.FC = () => {
                     filter: "drop-shadow(0 16px 24px rgba(2,6,23,0.5))",
                   }}
                 />
-                {/* STAGE 1 RIGHT: jahim_07 (Shaka Duo 🤙) */}
+                {/* STAGE 1 RIGHT: jahim_07 */}
                 <Img
                   src={staticFile("person_duo.png")}
                   style={{
@@ -434,7 +516,7 @@ export const JahimUinComposition: React.FC = () => {
                     filter: "drop-shadow(0 16px 24px rgba(2,6,23,0.5))",
                   }}
                 />
-                {/* STAGE 1 CENTER: jahim_00 (Glasses hero) */}
+                {/* STAGE 1 CENTER: jahim_00 */}
                 <Img
                   src={staticFile("person_center.png")}
                   style={{
@@ -451,7 +533,7 @@ export const JahimUinComposition: React.FC = () => {
               </>
             ) : (
               <>
-                {/* STAGE 2 LEFT: jahim_05 (Sharp Cap Side Profile!) */}
+                {/* STAGE 2 LEFT: jahim_05 */}
                 <Img
                   src={staticFile("person_side.png")}
                   style={{
@@ -465,7 +547,7 @@ export const JahimUinComposition: React.FC = () => {
                     filter: "drop-shadow(0 16px 24px rgba(2,6,23,0.5))",
                   }}
                 />
-                {/* STAGE 2 RIGHT: jahim_06 (Arms-Crossed Duo under the Real Hornet Flag!) */}
+                {/* STAGE 2 RIGHT: jahim_06 */}
                 <Img
                   src={staticFile("person_duo_arms.png")}
                   style={{
@@ -479,7 +561,7 @@ export const JahimUinComposition: React.FC = () => {
                     filter: "drop-shadow(0 16px 24px rgba(2,6,23,0.52))",
                   }}
                 />
-                {/* STAGE 2 BEAT 8 FLOATING FRONT & BACK JAHIM DESIGNS (jahim_02.jpg) flanking Center Hero! */}
+                {/* STAGE 2 BEAT 8 FLOATING FRONT & BACK JAHIM (jahim_02, zips cleanly away before Beat 9!) */}
                 {designPopL > 0.01 && (
                   <Img
                     src={staticFile("jahim_front.png")}
@@ -512,7 +594,7 @@ export const JahimUinComposition: React.FC = () => {
                     }}
                   />
                 )}
-                {/* STAGE 2 CENTER: jahim_01 (Cool Snap-Finger Glasses Pose!) */}
+                {/* STAGE 2 CENTER: jahim_01 */}
                 <Img
                   src={staticFile("person_alt.png")}
                   style={{
@@ -533,10 +615,14 @@ export const JahimUinComposition: React.FC = () => {
           {/* DEPTH PLANE 3: Foreground 3D Props */}
           <AbsoluteFill style={{ transformOrigin: "0 0", transform: layerTransform(1.14) }}>
             <div style={{ position: "absolute", left: 100, top: 585 }}>
-              <StreetSignpost bottomLettersVisible={bottomLetters} />
+              <StreetSignpost
+                bottomLettersVisible={bottomLetters}
+                showCaret={showCaret}
+                caretOpacity={caretOpacity}
+              />
             </div>
 
-            {/* Playful Chill Guy Jahim (jahim_03.jpg) visible in BOTH Stage 1 & Stage 2! */}
+            {/* Chill Guy (jahim_03) visible in BOTH Stage 1 & Stage 2! */}
             <Img
               src={staticFile("chill_guy.png")}
               style={{
@@ -563,7 +649,7 @@ export const JahimUinComposition: React.FC = () => {
             )}
           </AbsoluteFill>
 
-          {/* GRAND STAGE 2 CLIMAX STAMP (Beat 10: 13.78s - 15.88s) — Clear of Signpost (left) & Chill Guy (right)! */}
+          {/* GRAND STAGE 2 CLIMAX STAMP (Beat 10: 20.40s - 21.88s) — BOTH Official UIN & HIMTI Logos! */}
           {stampOp > 0.01 && (
             <div
               style={{
@@ -581,20 +667,20 @@ export const JahimUinComposition: React.FC = () => {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  gap: 20,
-                  padding: "14px 32px",
+                  gap: 18,
+                  padding: "14px 28px",
                   borderRadius: 22,
                   background: "linear-gradient(135deg, rgba(8,28,54,0.95) 0%, rgba(15,76,129,0.94) 100%)",
                   border: "4px solid #FFFFFF",
                   boxShadow: "0 20px 44px rgba(2, 6, 23, 0.72)",
                 }}
               >
-                <Img src={staticFile("uin_logo.png")} style={{ width: 60, height: 60, objectFit: "contain" }} />
-                <div>
+                <Img src={staticFile("uin_logo.png")} style={{ width: 58, height: 58, objectFit: "contain" }} />
+                <div style={{ textAlign: "center" }}>
                   <div
                     style={{
                       fontFamily: FONTS.display,
-                      fontSize: 48,
+                      fontSize: 46,
                       color: "#FFE432",
                       letterSpacing: 3,
                       lineHeight: 1.0,
@@ -605,21 +691,22 @@ export const JahimUinComposition: React.FC = () => {
                   <div
                     style={{
                       fontFamily: FONTS.sans,
-                      fontSize: 19,
+                      fontSize: 18,
                       fontWeight: 800,
                       color: "#E0F2FE",
-                      letterSpacing: 2.0,
+                      letterSpacing: 1.8,
                       marginTop: 4,
                     }}
                   >
-                    TEKNIK INFORMATIKA • UIN SYARIF HIDAYATULLAH JAKARTA
+                    HIMTI • TEKNIK INFORMATIKA UIN JAKARTA
                   </div>
                 </div>
+                <Img src={staticFile("himti_logo.png")} style={{ width: 60, height: 60, objectFit: "contain" }} />
               </div>
             </div>
           )}
 
-          {/* Crisp Brief White Flash on Stage 1 -> Stage 2 Beat Swap (8.85s) */}
+          {/* Crisp Brief Flash on 1-2-3 Buildup & Massive 14.75s "WE ON GO!" Drop! */}
           {swapFlash > 0.01 && (
             <AbsoluteFill style={{ backgroundColor: "#E0F2FE", opacity: swapFlash }} />
           )}
