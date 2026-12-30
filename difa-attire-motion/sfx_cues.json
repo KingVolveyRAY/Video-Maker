@@ -1,0 +1,69 @@
+{
+  "cues": [
+    { "sfx": "pop_small", "at": 0.14, "gain_db": -8.0 },
+    { "sfx": "key_firm", "at": 0.44, "align": "onset", "gain_db": -3.5, "pan": -0.22, "rate": 1.00 },
+    { "sfx": "key_med", "at": 0.52, "align": "onset", "gain_db": -3.8, "pan": 0.14, "rate": 1.04 },
+    { "sfx": "key_soft", "at": 0.60, "align": "onset", "gain_db": -3.8, "pan": -0.10, "rate": 0.98 },
+    { "sfx": "key_firm", "at": 0.68, "align": "onset", "gain_db": -3.5, "pan": -0.26, "rate": 1.02 },
+    { "sfx": "key_med", "at": 0.76, "align": "onset", "gain_db": -3.8, "pan": -0.24, "rate": 1.05 },
+    { "sfx": "key_soft", "at": 0.84, "align": "onset", "gain_db": -3.8, "pan": -0.04, "rate": 0.97 },
+    { "sfx": "key_firm", "at": 0.92, "align": "onset", "gain_db": -3.5, "pan": -0.04, "rate": 1.03 },
+    { "sfx": "key_med", "at": 1.00, "align": "onset", "gain_db": -3.8, "pan": 0.16, "rate": 1.01 },
+    { "sfx": "key_soft", "at": 1.08, "align": "onset", "gain_db": -3.8, "pan": -0.12, "rate": 0.99 },
+    { "sfx": "key_firm", "at": 1.16, "align": "onset", "gain_db": -3.5, "pan": -0.16, "rate": 1.04 },
+    { "sfx": "key_med", "at": 1.26, "align": "onset", "gain_db": -3.5, "pan": 0.24, "rate": 1.00 },
+    { "sfx": "key_soft", "at": 1.35, "align": "onset", "gain_db": -3.8, "pan": 0.02, "rate": 0.98 },
+    { "sfx": "key_firm", "at": 1.43, "align": "onset", "gain_db": -3.5, "pan": 0.16, "rate": 1.05 },
+    { "sfx": "key_med", "at": 1.51, "align": "onset", "gain_db": -3.8, "pan": -0.20, "rate": 1.01 },
+    { "sfx": "key_soft", "at": 1.60, "align": "onset", "gain_db": -3.5, "pan": 0.24, "rate": 0.99 },
+    { "sfx": "key_firm", "at": 1.69, "align": "onset", "gain_db": -3.5, "pan": 0.16, "rate": 1.04 },
+    { "sfx": "key_med", "at": 1.77, "align": "onset", "gain_db": -3.5, "pan": -0.18, "rate": 1.00 },
+    { "sfx": "key_enter", "at": 1.90, "align": "onset", "gain_db": -2.5, "pan": 0.24, "rate": 1.00 },
+
+    { "sfx": "whoosh_fast_soft", "at": 2.02, "align": "peak", "gain_db": -5.5 },
+    { "sfx": "shimmer_short", "at": 2.12, "gain_db": -8.0 },
+    { "sfx": "pop_small", "at": 2.75, "gain_db": -7.5, "pan": -0.25, "rate": 0.98 },
+    { "sfx": "pop_small", "at": 3.00, "gain_db": -7.5, "pan": 0.00, "rate": 1.05 },
+    { "sfx": "pop_small", "at": 3.25, "gain_db": -7.5, "pan": 0.25, "rate": 1.12 },
+
+    { "sfx": "whoosh_med_soft", "at": 4.38, "align": "peak", "gain_db": -5.5 },
+    { "sfx": "pop_small", "at": 4.82, "gain_db": -6.0, "pan": -0.20, "rate": 0.98 },
+    { "sfx": "pop_small", "at": 5.55, "gain_db": -6.0, "pan": 0.00, "rate": 1.05 },
+    { "sfx": "pop_med", "at": 6.28, "gain_db": -5.5, "pan": 0.20, "rate": 1.12 },
+    { "sfx": "ui_click_soft", "at": 7.12, "gain_db": -4.5, "pan": -0.25, "rate": 0.98 },
+    { "sfx": "ui_click_soft", "at": 7.62, "gain_db": -4.5, "pan": 0.00, "rate": 1.05 },
+    { "sfx": "ui_click_med", "at": 8.12, "gain_db": -4.0, "pan": 0.25, "rate": 1.12 },
+
+    { "sfx": "whoosh_fast_med", "at": 8.74, "align": "peak", "gain_db": -5.0 },
+    { "sfx": "boom_hit_med", "at": 8.76, "gain_db": -7.0, "duck_db": 1.8 },
+    { "sfx": "mouse_click", "at": 9.82, "gain_db": -3.5, "pan": 0.12 },
+    { "sfx": "notif_confirm", "at": 10.02, "gain_db": -5.5 },
+
+    { "sfx": "swipe_fast_soft", "at": 10.94, "gain_db": -5.0 },
+    { "sfx": "ui_click_med", "at": 11.62, "gain_db": -4.0, "pan": -0.15 },
+    { "sfx": "ui_latch", "at": 12.26, "gain_db": -4.0, "pan": 0.15 },
+    { "sfx": "notif_confirm", "at": 12.48, "gain_db": -6.0, "rate": 1.05 },
+
+    { "sfx": "swipe_fast_soft", "at": 13.12, "gain_db": -5.0 },
+    { "sfx": "ui_click_firm", "at": 13.78, "gain_db": -4.0, "pan": -0.10 },
+    { "sfx": "notif_confirm", "at": 14.36, "gain_db": -4.5 },
+    { "sfx": "shimmer_short", "at": 14.42, "gain_db": -7.5 },
+
+    { "sfx": "swipe_fast_soft", "at": 15.30, "gain_db": -5.0 },
+    { "sfx": "pop_small", "at": 15.62, "gain_db": -5.5, "pan": -0.30, "rate": 0.96 },
+    { "sfx": "pop_small", "at": 16.12, "gain_db": -5.5, "pan": 0.00, "rate": 1.06 },
+    { "sfx": "pop_med", "at": 16.62, "gain_db": -5.0, "pan": 0.30, "rate": 1.16 },
+
+    { "sfx": "whoosh_fast_med", "at": 17.46, "align": "peak", "gain_db": -5.0 },
+    { "sfx": "boom_hit_med", "at": 17.48, "gain_db": -6.0, "duck_db": 2.0 },
+    { "sfx": "shimmer_short", "at": 17.56, "gain_db": -8.0 },
+    { "sfx": "pop_small", "at": 18.22, "gain_db": -5.5, "pan": 0.20, "rate": 0.98 },
+    { "sfx": "pop_small", "at": 19.00, "gain_db": -5.5, "pan": 0.20, "rate": 1.05 },
+    { "sfx": "pop_med", "at": 19.78, "gain_db": -5.0, "pan": 0.20, "rate": 1.12 },
+
+    { "sfx": "whoosh_med_soft", "at": 21.84, "align": "peak", "gain_db": -5.0 },
+    { "sfx": "logo_sting_minimal", "at": 22.02, "gain_db": -6.0 },
+    { "sfx": "shimmer_soft", "at": 22.25, "gain_db": -7.5 },
+    { "sfx": "pop_small", "at": 23.10, "gain_db": -6.5 }
+  ]
+}
