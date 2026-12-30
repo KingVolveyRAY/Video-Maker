@@ -960,21 +960,21 @@ export const JahimUinComposition: React.FC = () => {
             />
           </div>
 
-          {/* BOTTOM-RIGHT OFFICIAL WHITE HIMTI WATERMARK (Clean, proportional, non-destructive!) */}
+          {/* BOTTOM-RIGHT OFFICIAL WHITE HIMTI WATERMARK (Larger official scale, clean & non-destructive!) */}
           <div
             style={{
               position: "absolute",
-              right: 42,
-              bottom: 24,
-              opacity: hudOp * 0.56,
+              right: 34,
+              bottom: 18,
+              opacity: hudOp * 0.64,
               zIndex: 25,
               pointerEvents: "none",
-              filter: "drop-shadow(0 2px 10px rgba(0, 0, 0, 0.72))",
+              filter: "drop-shadow(0 3px 12px rgba(0, 0, 0, 0.78))",
             }}
           >
             <Img
               src={staticFile("himti_wm.png")}
-              style={{ width: 255, height: 90, objectFit: "contain" }}
+              style={{ width: 385, height: 136, objectFit: "contain" }}
             />
           </div>
         </>
