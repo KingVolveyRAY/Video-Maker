@@ -1,0 +1,18 @@
+{
+  "cues": [
+    { "sfx": "pop_small", "at": 0.16, "gain_db": -9.0 },
+    { "sfx": "whoosh_fast_hard", "at": 0.88, "align": "peak", "gain_db": -7.5 },
+    { "sfx": "impact_med", "at": 0.94, "gain_db": -8.5 },
+    { "type": "transition_whoosh", "at": 1.48, "intensity": "med", "gain_db": -7.5 },
+    { "type": "transition_whoosh", "at": 2.18, "intensity": "hard", "gain_db": -7.0 },
+    { "sfx": "camera_shutter", "at": 2.48, "gain_db": -8.5 },
+    { "type": "transition_whoosh", "at": 3.22, "intensity": "hard", "gain_db": -7.0 },
+    { "sfx": "pop_med", "at": 3.50, "gain_db": -8.0 },
+    { "type": "transition_whoosh", "at": 4.28, "intensity": "hard", "gain_db": -7.0 },
+    { "sfx": "swipe_fast_firm", "at": 5.12, "gain_db": -8.0 },
+    { "type": "transition_whoosh", "at": 6.18, "intensity": "med", "gain_db": -7.0 },
+    { "sfx": "whoosh_fast_hard", "at": 7.86, "align": "peak", "gain_db": -6.5 },
+    { "sfx": "pop_small", "at": 8.08, "gain_db": -9.0 },
+    { "sfx": "swish_soft", "at": 8.95, "align": "peak", "gain_db": -10.0 }
+  ]
+}
