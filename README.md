@@ -9,7 +9,7 @@
 
 <br />
 
-![Videos](https://img.shields.io/badge/Videos-24%20MP4-141016?style=for-the-badge&labelColor=0B0A0D&color=FFB038)
+![Videos](https://img.shields.io/badge/Videos-25%20MP4-141016?style=for-the-badge&labelColor=0B0A0D&color=FFB038)
 ![FPS](https://img.shields.io/badge/Motion-60%20FPS%20CFR-141016?style=for-the-badge&labelColor=0B0A0D&color=E8283B)
 ![Stack](https://img.shields.io/badge/Stack-Remotion%20%2B%20HyperFrames-141016?style=for-the-badge&labelColor=0B0A0D&color=271C20)
 ![Mastering](https://img.shields.io/badge/Master-H.264%20BT.709-141016?style=for-the-badge&labelColor=0B0A0D&color=22C55E)
@@ -87,6 +87,7 @@
 | Video | Gaya | Spec | File |
 | :--- | :--- | :--- | :---: |
 | **Difa Attire - Kebaya Rental** | Editorial Website & Cara Sewa Motion | `9:16` · `60 FPS` · `26s` · `5.5 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/difa-attire-motion/Difa-Attire-Website-Motion-IG-60fps.mp4) |
+| **Teaser Kepo Jahim HIMTI UIN** | Tengil Fake-Out Coming Soon (`@himtiuinjkt` + Bumper) | `9:16` · `60 FPS` · `23s` · `11.2 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/konten-jahim-uin/Teaser-Coming-Soon-Kepo-Jahim-UIN-IG-60fps.mp4) |
 | **Konten Jahim HIMTI UIN** | Cyberpunk Jahim Day (11 Foto + Tibee + Bumper) | `16:9` · `60 FPS` · `29s` · `30.5 MB` | [⬇️ Video](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/konten-jahim-uin/Konten-Jahim-Informatics-UIN-60fps.mp4) · [🖼️ Cover 9:16](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/konten-jahim-uin/Cover-Jahim-Day-IG-Reels-9x16.png) · [🖼️ 4:5](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/konten-jahim-uin/Cover-Jahim-Day-IG-Feed-4x5.png) |
 | **Google Antigravity Periodic v3** | Hybrid HyperFrames + Remotion | `16:9` · `60 FPS` · `28s` · `11.8 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/antigravity-evolution-hybrid/Antigravity-2.0-Evolution-Hybrid-60fps.mp4) |
 | **Midnight Music Explainer** | Motion Editorial Explainer | `9:16` · `60 FPS` · `25s` · `2.3 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/midnight-music-explainer-hyperframes/Midnight-Music-Explainer-IG-60fps.mp4) |
