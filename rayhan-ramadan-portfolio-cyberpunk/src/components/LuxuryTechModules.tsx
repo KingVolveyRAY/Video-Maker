@@ -326,57 +326,59 @@ export const LuxuryExhibitionCard: React.FC<{
  * 4. BESPOKE CUSTOM LUXURY CLOSING BUMPER (5.50s: 30.50s -> 36.00s)
  * Crafted exclusively for Muhammad Rayhan Ramadhan (R. rayhan.) — Zero Jedag-Jedug, Pure Agency Cinema!
  */
-export const LuxuryCustomClosingBumper: React.FC<{ localSec: number; localFrame: number }> = ({
-  localSec,
-  localFrame,
-}) => {
+export const LuxuryCustomClosingBumper: React.FC<{
+  localSec: number;
+  localFrame: number;
+  lockAtSec?: number;
+  totalSec?: number;
+}> = ({ localSec, localFrame, lockAtSec = 1.92, totalSec = 5.5 }) => {
   const bgFade = interpolate(localSec, [0.0, 0.45], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
   // Platinum-cyan horizon laser draws symmetrically from center
-  const beamW = interpolate(localSec, [0.35, 1.35], [0, 860], {
+  const beamW = interpolate(localSec, [0.3, Math.max(1.1, lockAtSec - 0.5)], [0, 860], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_LUXURY,
   });
-  const beamOp = interpolate(localSec, [0.35, 0.8, 2.2, 3.0], [0, 0.9, 0.45, 0.25], {
+  const beamOp = interpolate(localSec, [0.3, 0.75, 2.2, 3.0], [0, 0.9, 0.45, 0.25], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
-  // Emblem SVG stroke draw-on -> solid titanium lock at localSec = 1.95s (global 32.45s logo_sting_tech!)
-  const strokeDraw = interpolate(localSec, [0.55, 1.85], [1, 0], {
+  // Emblem SVG stroke draw-on -> solid titanium lock synced 1:1 with lockAtSec!
+  const strokeDraw = interpolate(localSec, [0.45, Math.max(1.2, lockAtSec - 0.05)], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_LUXURY,
   });
   const emblemLock = spring({
-    frame: Math.max(0, localFrame - Math.round(1.92 * FPS)),
+    frame: Math.max(0, localFrame - Math.round(lockAtSec * FPS)),
     fps: FPS,
-    config: { damping: 24, stiffness: 160, mass: 1.0 },
+    config: { damping: 24, stiffness: 165, mass: 0.95 },
   });
-  const sheenX = interpolate(localSec, [1.95, 2.95], [-180, 260], {
+  const sheenX = interpolate(localSec, [lockAtSec, lockAtSec + 1.0], [-180, 260], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_LUXURY,
   });
-  const textEnter = interpolate(localSec, [2.05, 2.85], [0, 1], {
+  const textEnter = interpolate(localSec, [lockAtSec + 0.1, lockAtSec + 0.85], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_LUXURY,
   });
-  const pillEnter = interpolate(localSec, [2.75, 3.55], [0, 1], {
+  const pillEnter = interpolate(localSec, [lockAtSec + 0.75, lockAtSec + 1.5], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_LUXURY,
   });
-  const footerEnter = interpolate(localSec, [3.2, 3.95], [0, 1], {
+  const footerEnter = interpolate(localSec, [lockAtSec + 1.2, lockAtSec + 1.9], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: EASE_LUXURY,
   });
-  const endDip = interpolate(localSec, [5.12, 5.5], [1, 0], {
+  const endDip = interpolate(localSec, [totalSec - 0.42, totalSec - 0.04], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -605,12 +607,12 @@ export const LuxuryCustomClosingBumper: React.FC<{ localSec: number; localFrame:
           }}
         >
           <div style={{ display: "inline-flex", alignItems: "center", gap: 12 }}>
-            <Img src={staticFile("assets/logos/github.svg")} style={{ width: 22, height: 22, objectFit: "contain" }} />
-            <span style={{ fontFamily: FONTS.mono, fontSize: 17, fontWeight: 700, color: "#CBD5E1" }}>
+            <Img src={staticFile("assets/logos/github.svg")} style={{ width: 24, height: 24, objectFit: "contain" }} />
+            <span style={{ fontFamily: FONTS.mono, fontSize: 18, fontWeight: 700, color: "#E2E8F0" }}>
               @KingVolveyRAY · LinkedIn · rayhanramadan402@gmail.com
             </span>
           </div>
-          <div style={{ fontFamily: FONTS.mono, fontSize: 14, color: "#64748B", letterSpacing: 2.2 }}>
+          <div style={{ fontFamily: FONTS.mono, fontSize: 15, color: "#94A3B8", letterSpacing: 2.2 }}>
             UIN SYARIF HIDAYATULLAH JAKARTA · JAKARTA, INDONESIA
           </div>
         </div>

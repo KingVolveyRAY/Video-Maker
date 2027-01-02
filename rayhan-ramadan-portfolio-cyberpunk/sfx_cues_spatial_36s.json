@@ -1,0 +1,61 @@
+{
+  "cues": [
+    { "sfx": "lux_glass_chime_c", "at": 0.16, "gain_db": -9.0 },
+    { "sfx": "lux_silk_glide_3", "at": 4.10, "align": "peak", "gain_db": -4.2 },
+    { "sfx": "lux_sub_bloom", "at": 4.25, "gain_db": -4.8, "duck_db": 1.6 },
+    { "sfx": "lux_glass_chime_e", "at": 5.05, "gain_db": -8.5, "pan": -0.25 },
+    { "sfx": "lux_glass_chime_g", "at": 5.45, "gain_db": -8.5, "pan": 0.25 },
+
+    { "sfx": "lux_silk_glide_2", "at": 9.15, "align": "peak", "gain_db": -4.0, "pan": -0.28 },
+    { "sfx": "lux_servo_whir_soft", "at": 9.45, "gain_db": -3.8, "pan": -0.22 },
+    { "sfx": "lux_servo_lock", "at": 10.05, "gain_db": -4.2, "pan": -0.18 },
+    { "sfx": "lux_servo_lock", "at": 10.65, "gain_db": -4.2, "pan": 0.18, "rate": 1.08 },
+    { "sfx": "lux_silk_glide_3", "at": 12.15, "align": "peak", "gain_db": -6.0 },
+
+    { "sfx": "lux_silk_glide_1", "at": 14.55, "align": "peak", "gain_db": -4.0, "pan": 0.28 },
+    { "sfx": "lux_glass_chime_c", "at": 14.85, "gain_db": -7.5, "pan": 0.20 },
+    { "sfx": "lux_silk_glide_3", "at": 16.35, "align": "peak", "gain_db": -5.5 },
+
+    { "sfx": "lux_crystal_key_1", "at": 17.85, "align": "onset", "gain_db": -3.8, "pan": -0.20, "rate": 0.98 },
+    { "sfx": "lux_crystal_key_2", "at": 17.90, "align": "onset", "gain_db": -4.0, "pan": 0.14, "rate": 1.02 },
+    { "sfx": "lux_crystal_key_1", "at": 17.95, "align": "onset", "gain_db": -3.8, "pan": -0.12, "rate": 1.04 },
+    { "sfx": "lux_crystal_key_2", "at": 18.00, "align": "onset", "gain_db": -4.0, "pan": 0.18, "rate": 0.99 },
+    { "sfx": "lux_crystal_key_1", "at": 18.05, "align": "onset", "gain_db": -3.8, "pan": -0.16, "rate": 1.01 },
+    { "sfx": "lux_crystal_key_2", "at": 18.10, "align": "onset", "gain_db": -4.0, "pan": 0.10, "rate": 1.05 },
+    { "sfx": "lux_crystal_key_1", "at": 18.15, "align": "onset", "gain_db": -3.8, "pan": -0.18, "rate": 0.97 },
+    { "sfx": "lux_crystal_key_2", "at": 18.20, "align": "onset", "gain_db": -4.0, "pan": 0.14, "rate": 1.03 },
+    { "sfx": "lux_crystal_key_1", "at": 18.25, "align": "onset", "gain_db": -3.8, "pan": -0.10, "rate": 1.00 },
+    { "sfx": "lux_crystal_key_2", "at": 18.30, "align": "onset", "gain_db": -4.0, "pan": 0.16, "rate": 1.06 },
+    { "sfx": "lux_crystal_key_1", "at": 18.35, "align": "onset", "gain_db": -3.8, "pan": -0.14, "rate": 0.99 },
+    { "sfx": "lux_crystal_key_2", "at": 18.40, "align": "onset", "gain_db": -4.0, "pan": 0.12, "rate": 1.02 },
+    { "sfx": "lux_crystal_key_1", "at": 18.45, "align": "onset", "gain_db": -3.8, "pan": -0.12, "rate": 1.05 },
+    { "sfx": "lux_crystal_key_2", "at": 18.50, "align": "onset", "gain_db": -4.0, "pan": 0.18, "rate": 1.01 },
+    { "sfx": "lux_crystal_key_1", "at": 18.55, "align": "onset", "gain_db": -3.8, "pan": -0.14, "rate": 0.98 },
+    { "sfx": "lux_crystal_key_2", "at": 18.60, "align": "onset", "gain_db": -4.0, "pan": 0.14, "rate": 1.04 },
+    { "sfx": "lux_crystal_key_1", "at": 18.65, "align": "onset", "gain_db": -3.8, "pan": -0.16, "rate": 1.02 },
+    { "sfx": "lux_crystal_key_2", "at": 18.70, "align": "onset", "gain_db": -4.0, "pan": 0.10, "rate": 0.99 },
+    { "sfx": "lux_crystal_key_1", "at": 18.75, "align": "onset", "gain_db": -3.8, "pan": -0.12, "rate": 1.05 },
+    { "sfx": "lux_crystal_key_2", "at": 18.80, "align": "onset", "gain_db": -4.0, "pan": 0.16, "rate": 1.01 },
+    { "sfx": "lux_crystal_key_1", "at": 18.85, "align": "onset", "gain_db": -3.8, "pan": -0.08, "rate": 1.00 },
+    { "sfx": "lux_crystal_key_2", "at": 18.90, "align": "onset", "gain_db": -4.0, "pan": 0.12, "rate": 1.06 },
+    { "sfx": "lux_crystal_confirm", "at": 19.04, "gain_db": -3.5 },
+
+    { "sfx": "lux_iris_swell", "at": 19.70, "align": "end", "gain_db": -4.5 },
+    { "sfx": "lux_sub_bloom", "at": 19.70, "gain_db": -2.8, "duck_db": 1.8 },
+    { "sfx": "lux_silk_glide_2", "at": 19.72, "align": "peak", "gain_db": -4.8 },
+    { "sfx": "lux_glass_chime_c", "at": 20.30, "gain_db": -7.8, "pan": -0.30 },
+    { "sfx": "lux_glass_chime_e", "at": 20.75, "gain_db": -7.8, "pan": 0.30 },
+    { "sfx": "lux_glass_chime_g", "at": 21.20, "gain_db": -7.8, "pan": 0.00 },
+
+    { "sfx": "lux_silk_glide_1", "at": 25.30, "align": "peak", "gain_db": -4.2 },
+    { "sfx": "lux_servo_lock", "at": 25.70, "gain_db": -5.0, "pan": -0.22 },
+    { "sfx": "lux_glass_chime_e", "at": 26.20, "gain_db": -7.5, "pan": 0.22 },
+    { "sfx": "lux_crystal_confirm", "at": 27.30, "gain_db": -6.0 },
+
+    { "sfx": "lux_silk_glide_3", "at": 30.80, "align": "peak", "gain_db": -4.5 },
+    { "sfx": "lux_iris_swell", "at": 32.55, "align": "end", "gain_db": -3.5 },
+    { "sfx": "lux_bumper_signature", "at": 32.55, "gain_db": -1.2 },
+    { "sfx": "lux_sub_bloom", "at": 32.55, "gain_db": -4.8 },
+    { "sfx": "lux_glass_chime_g", "at": 34.20, "gain_db": -7.5 }
+  ]
+}
