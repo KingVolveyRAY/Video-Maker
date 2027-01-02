@@ -86,7 +86,7 @@
 
 | Video | Gaya | Spec | File |
 | :--- | :--- | :--- | :---: |
-| **Rayhan Dev Universe (3D Parallax)** | Orbital Planet Opening + 3D Camera Whips (User Song) | `9:16` · `60 FPS` · `23s` · `28.1 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/rayhan-ramadan-portfolio-cyberpunk/Rayhan-Ramadan-Dev-Universe-IG-60fps.mp4) |
+| **Rayhan Ramadhan Luxury Portfolio** | Orbital Core + 21 Official Logos + Custom Bumper (`36s`) | `9:16` · `60 FPS` · `36s` · `18.6 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/rayhan-ramadan-portfolio-cyberpunk/Rayhan-Ramadan-Luxury-Portfolio-IG-60fps.mp4) |
 | **Rayhan Ramadhan Portfolio** | Cyberpunk Motion Frames (`rayhanramadan.my.id/id`) | `9:16` · `60 FPS` · `28s` · `16.1 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/rayhan-ramadan-portfolio-cyberpunk/Rayhan-Ramadan-Portfolio-Cyberpunk-IG-60fps.mp4) |
 | **Difa Attire - Kebaya Rental** | Editorial Website & Cara Sewa Motion | `9:16` · `60 FPS` · `26s` · `5.5 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/difa-attire-motion/Difa-Attire-Website-Motion-IG-60fps.mp4) |
 | **Teaser Kepo Jahim HIMTI UIN** | Tengil Fake-Out Coming Soon (`@himtiuinjkt` + Bumper) | `9:16` · `60 FPS` · `23s` · `11.2 MB` | [⬇️ Download](https://raw.githubusercontent.com/KingVolveyRAY/Video-Maker/main/konten-jahim-uin/Teaser-Coming-Soon-Kepo-Jahim-UIN-IG-60fps.mp4) |
